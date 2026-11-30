@@ -1,0 +1,23 @@
+name: Archive new paper versions
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/**'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish archive releases for newly added versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python3 _scripts/archive_papers.py "$BEFORE" "$AFTER"
