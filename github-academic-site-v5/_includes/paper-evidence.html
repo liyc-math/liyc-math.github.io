@@ -1,9 +1,0 @@
-{% assign release_tag = 'paper-' | append: page.paper_id | append: '-v' | append: page.version_number %}
-{% assign history_path = 'https://github.com/liyc-math/liyc-math.github.io/commits/main/papers/' | append: page.paper_id | append: '/v' | append: page.version_number | append: '/record.md' %}
-<details class="evidence" data-release-tag="{{ release_tag | escape }}">
-  <summary>Archive evidence and file verification</summary>
-  <p>First archive record (declared date): {{ first_record.release_date | default: page.release_date | date: '%Y-%m-%d' }}. This version: {{ page.release_date | date: '%Y-%m-%d' }}.</p>
-  <p class="links"><a href="{{ history_path | escape }}">GitHub file history</a> <a href="https://github.com/liyc-math/liyc-math.github.io/releases/tag/{{ release_tag | escape }}">GitHub Release (if available)</a></p>
-  <p class="meta evidence-status" role="status">The release, when available, contains the archived files, a SHA-256 manifest and a link to the source commit. Older versions may have no release.</p>
-  <p class="meta">GitHub release publication time is a platform-recorded time, not proof of the earliest public disclosure or an independent certified timestamp. Archive dates above are supplied by the author.</p>
-</details>
