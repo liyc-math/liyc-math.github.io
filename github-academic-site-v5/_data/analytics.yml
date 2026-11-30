@@ -1,0 +1,7 @@
+# Register at https://www.goatcounter.com/ and enter ONLY your own site code.
+# Example: if your dashboard is https://example.goatcounter.com/, use "example".
+# Leave blank to disable analytics. Do not enter a password or API key.
+goatcounter_code: ""
+# Optional: requires enabling public visitor counts in GoatCounter settings.
+# This shows homepage views, not total website visitors.
+show_homepage_counter: false

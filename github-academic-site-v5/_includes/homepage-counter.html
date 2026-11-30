@@ -1,0 +1,4 @@
+{% assign analytics_code = site.data.analytics.goatcounter_code | default: '' | strip %}
+{% if analytics_code != '' and site.data.analytics.show_homepage_counter == true %}
+<span>Homepage views: <img src="https://{{ analytics_code | escape }}.goatcounter.com/counter//.svg?no_branding=1" alt="Homepage visit count" loading="lazy" style="vertical-align:middle;max-width:100%;height:auto"></span>
+{% endif %}

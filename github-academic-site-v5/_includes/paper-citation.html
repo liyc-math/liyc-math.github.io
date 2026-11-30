@@ -1,0 +1,13 @@
+{%- assign cite = include.record -%}
+{%- assign cite_first = include.first | default: cite -%}
+{%- assign cite_kind = cite.kind | default: 'local' -%}
+{%- assign cite_year = cite.publication_date | slice: 0, 4 -%}
+{%- if cite_kind == 'local' -%}{%- assign cite_year = cite_first.release_date | date: '%Y' -%}{%- endif -%}
+{%- assign cite_url = cite.url | prepend: 'https://liyc-math.github.io' -%}
+{%- if cite_kind == 'arxiv' and cite.arxiv_id != nil and cite.arxiv_id != '' -%}{%- assign cite_url = cite.arxiv_id | prepend: 'https://arxiv.org/abs/' -%}{%- endif -%}
+{%- if cite_kind == 'journal' -%}{%- if cite.doi and cite.doi != '' -%}{%- assign cite_url = cite.doi | prepend: 'https://doi.org/' -%}{%- elsif cite.external_url and cite.external_url != '' -%}{%- assign cite_url = cite.external_url -%}{%- endif -%}{%- endif -%}
+<details class="citation-box" data-bibtex data-id="{{ cite.paper_id | escape }}" data-version="{{ cite.version_number | escape }}" data-kind="{{ cite_kind | escape }}" data-title="{{ cite.title | escape }}" data-authors="{{ cite.bib_authors | default: cite.authors | escape }}" data-year="{{ cite_year | escape }}" data-journal="{{ cite.journal | escape }}" data-arxiv="{{ cite.arxiv_id | escape }}" data-doi="{{ cite.doi | escape }}" data-url="{{ cite_url | escape }}">
+  <summary>Citation</summary>
+  <p class="citation">{{ cite.authors | escape }}. “{{ cite.title | escape }}.” {% if cite_kind == 'journal' %}{{ cite.journal | default: 'Journal article' | escape }}{% elsif cite_kind == 'arxiv' %}arXiv:{{ cite.arxiv_id | escape }}{% else %}Independent preprint, version {{ cite.version_number }}{% endif %}{% if cite_year != '' and cite_year != nil %}, {{ cite_year }}{% endif %}. <a href="{{ cite_url | escape }}">{{ cite_url | escape }}</a></p>
+  <pre class="bibtex" hidden></pre><button type="button" class="copy-bibtex" hidden>Copy BibTeX</button><span class="copy-status meta" role="status"></span>
+</details>
