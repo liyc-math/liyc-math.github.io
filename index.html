@@ -1,10 +1,23 @@
+---
+layout: null
+permalink: /
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="YangchengLi — mathematical research and preprints in algebraic coding theory, combinatorics, finite fields and algebra.">
-<title>Yangcheng Li | Mathematical Research</title>
+<meta name="description" content="Academic homepage of Yangcheng Li (李阳成), School of Mathematical Sciences, South China Normal University. Research in algebraic coding theory, combinatorics and finite fields.">
+<title>Yangcheng Li (李阳成) | Coding Theory, Combinatorics and Finite Fields</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yangcheng Li (李阳成) | Mathematical Research">
+<meta property="og:description" content="Research papers and preprints in algebraic coding theory, combinatorics and finite fields.">
+<meta property="og:url" content="https://liyc-math.github.io/">
+<meta property="og:site_name" content="Yangcheng Li — Mathematical Research">
+<link rel="stylesheet" href="/assets/archive.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://liyc-math.github.io/#person","name":"Yangcheng Li","alternateName":"李阳成","url":"https://liyc-math.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"South China Normal University"},"sameAs":["https://github.com/liyc-math"],"knowsAbout":["Algebraic coding theory","Combinatorics","Finite fields"]},{"@type":"WebSite","@id":"https://liyc-math.github.io/#website","name":"Yangcheng Li — Mathematical Research","url":"https://liyc-math.github.io/","publisher":{"@id":"https://liyc-math.github.io/#person"}}]}
+</script>
 <link rel="canonical" href="https://liyc-math.github.io/">
 <style>
 :root {
@@ -101,7 +114,8 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 <header class="top">
   <div class="wrap">
     <nav aria-label="Main navigation">
-      <a href="#preprints">Papers</a>
+      <a href="#research">Research</a>
+      <a href="/papers.html">Papers</a>
       <a href="#problems">Open Problems</a>
       <a href="#resources">Resources</a>
     </nav>
@@ -110,8 +124,9 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 <section class="hero" aria-labelledby="site-title">
   <div class="wrap">
     <p class="kicker">Academic Website &middot; Research Archive</p>
-    <h1 id="site-title">Mathematical Research</h1>
-    <p class="intro">Algebraic coding theory, combinatorics, finite fields and algebraic structures.</p>
+    <h1 id="site-title">Yangcheng Li <span lang="zh-CN" style="font-size:.55em;letter-spacing:0">李阳成</span></h1>
+    <p class="intro">Mathematical research in algebraic coding theory, combinatorics, finite fields and algebraic structures.</p>
+    <p class="intro" style="font-size:16px;margin-top:10px">School of Mathematical Sciences, South China Normal University</p>
     <div class="links">
       <a href="#preprints">Browse papers <span aria-hidden="true">&rarr;</span></a>
       <a href="https://github.com/liyc-math">GitHub profile <span aria-hidden="true">&#8599;</span></a>
@@ -120,14 +135,16 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 </section>
 <div class="wrap layout">
   <main>
+    <section class="section" id="research">
+      <h2>Research interests</h2>
+      <p>My research focuses on algebraic coding theory and combinatorics over finite fields. The archive includes research on cyclic codes, cyclically covering subspaces, additive perfect codes, MDS and GRS codes, generalized Hamming weights, and related algebraic structures.</p>
+      <p><a href="/papers.html">Explore the complete paper index</a>.</p>
+    </section>
     <section class="section" id="preprints">
       <h2>Papers</h2>
       <p>Preprints, published articles and research manuscripts.</p>
       <p class="archive-link"><a href="papers.html">Complete paper index</a></p>
-      <div id="preprint-list" aria-live="polite">
-        <p class="empty" id="preprint-status">No papers are listed yet.</p>
-      </div>
-      <noscript><p class="empty">View the <a href="papers.html">complete paper index</a>.</p></noscript>
+      {% include paper-catalog.html %}
     </section>
     <section class="section" id="problems">
       <h2>Open Problems</h2>
@@ -156,41 +173,12 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 </div>
 <footer>
   <div class="wrap">
-    <span>YangchengLi &middot; Mathematical Research</span>
+    <span>Yangcheng Li &middot; Mathematical Research</span>
     <span>Hosted on GitHub Pages</span>
+    {% include homepage-counter.html %}
   </div>
 </footer>
-<script>
-(() => {
-'use strict';
-const list=document.getElementById('preprint-list'),status=document.getElementById('preprint-status');
-const home='https://liyc-math.github.io/';
-const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'});
-const fmt=d=>{if(!d)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)))return dateFmt.format(new Date(d+'T00:00:00Z'));return d;};
-function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
-function link(url,text,download=false,cls){const a=el('a',text,cls);a.href=url;if(download)a.download='';return a;}
-function detail(name,children){const d=el('details');d.append(el('summary',name),...children);return d;}
-function safeExternal(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href:'';}catch(_){return '';}}
-function cleanTitle(s){return String(s||'').replace(/Pl(?:\{)?\\"\{?u\}?(?:\})?cker/g,'Plücker');}
-function valid(r){return r&&typeof r.paper_id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.paper_id)&&Number.isInteger(r.version_number)&&r.version_number>0&&r.version_number<=9999&&typeof r.title==='string'&&typeof r.authors==='string'&&typeof r.release_date==='string';}
-const path=(r,ext)=>`papers/${r.paper_id}/v${r.version_number}/paper.${ext}`;
-const articlePath=r=>r.detail?`papers/${r.paper_id}/v${r.version_number}/record.html`:'';
-const arxivId=r=>String(r.arxiv_id||'').match(/^(?:\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.\-]*\/\d{7})(?:v[1-9]\d*)?$/)?r.arxiv_id:'';
-const arxivUrl=r=>arxivId(r)?'https://arxiv.org/abs/'+arxivId(r):'';
-const doiUrl=r=>/^10\.\d{4,9}\/\S+$/i.test(r.doi||'')?'https://doi.org/'+encodeURIComponent(r.doi).replace(/%2F/gi,'/'):'';
-const journalUrl=r=>doiUrl(r)||safeExternal(r.external_url);
-const kind=r=>['arxiv','journal'].includes(r.kind)?r.kind:'local';
-const bestUrl=r=>kind(r)==='journal'?(journalUrl(r)||arxivUrl(r)||home+(articlePath(r)||path(r,'pdf'))):kind(r)==='arxiv'?(arxivUrl(r)||home+(articlePath(r)||path(r,'pdf'))):home+(articlePath(r)||(r.pdf?path(r,'pdf'):r.tex?path(r,'tex'):'#'+r.paper_id));
-function sourceLinks(r,full){const a=[];if(r.pdf){a.push(link(path(r,'pdf'),full?'Read PDF':'PDF'));if(full)a.push(link(path(r,'pdf'),'Download PDF',true));}if(r.tex)a.push(link(path(r,'tex'),'LaTeX source',true));if(arxivUrl(r)){a.push(link(arxivUrl(r),'arXiv'));if(full)a.push(link('https://arxiv.org/pdf/'+arxivId(r),'arXiv PDF'));}if(journalUrl(r))a.push(link(journalUrl(r),doiUrl(r)?'DOI / Journal':'Journal'));return a;}
-const bibEscape=s=>String(s||'').replace(/[\\{}%&#_$]/g,ch=>'\\'+ch).replace(/\s+/g,' ').trim();
-function citation(r){const title=cleanTitle(r.title),type=kind(r),year=(type==='local'?r.release_date:r.publication_date||'').slice(0,4),url=bestUrl(r),note=type==='journal'?(r.journal||'Journal article'):type==='arxiv'?'arXiv:'+arxivId(r):'Preprint, version '+r.version_number;
-const p=el('p',undefined,'citation');p.append(document.createTextNode(`${r.authors}. “${title}.” ${note}${year?', '+year:''}. `),link(url,url));
-const fields=[['author',r.bib_authors||r.authors],['title',title]];if(year)fields.push(['year',year]);
-if(type==='journal'&&r.journal)fields.push(['journal',r.journal]);if(type==='arxiv'&&arxivId(r)){fields.push(['eprint',arxivId(r)],['archivePrefix','arXiv']);}if(r.doi)fields.push(['doi',r.doi]);if(type==='local')fields.push(['note',note]);fields.push(['url',url]);
-const bib='@'+(type==='journal'?'article':'misc')+'{'+r.paper_id+'-v'+r.version_number+',\n'+fields.map(([k,v])=>'  '+k+' = {'+bibEscape(v)+'}').join(',\n')+'\n}';return [p,el('pre',bib,'bibtex')];}
-function render(records){if(!Array.isArray(records))throw new Error('Invalid catalog');const good=records.filter(valid);if(!good.length){status.textContent=records.length?'Paper metadata could not be read.':'No papers are listed yet.';return;}const groups=new Map();for(const r of good){if(!groups.has(r.paper_id))groups.set(r.paper_id,[]);groups.get(r.paper_id).push(r);}const ordered=[...groups.values()].map(g=>g.sort((a,b)=>b.version_number-a.version_number)).sort((a,b)=>String(b[0].release_date).localeCompare(String(a[0].release_date))||a[0].paper_id.localeCompare(b[0].paper_id));const fragment=document.createDocumentFragment();for(const versions of ordered){const r=versions[0],first=versions.at(-1),type=kind(r),article=el('article',undefined,'paper');article.id=r.paper_id;let dateLine=type==='local'?`First posted: ${fmt(first.release_date)} · Version ${r.version_number}`:type==='arxiv'?`arXiv: ${arxivId(r)}${r.publication_date?' · '+fmt(r.publication_date):''}`:`Published article${r.publication_date?' · '+fmt(r.publication_date):''}`;if(type==='local'&&versions.length>1)dateLine+=` · Updated: ${fmt(r.release_date)}`;article.append(el('p',dateLine,'metadata'));const title=el('h3'),target=articlePath(r)||(r.pdf?path(r,'pdf'):arxivUrl(r)||journalUrl(r));if(target)title.append(link(target,cleanTitle(r.title),false,'paper-title'));else title.textContent=cleanTitle(r.title);article.append(title,el('p',r.authors,'authors'));if(type==='journal'&&r.journal)article.append(el('p',r.journal,'metadata'));const links=el('p',undefined,'paper-links');if(articlePath(r))links.append(link(articlePath(r),'Paper details'));links.append(...sourceLinks(r,true));if(links.childNodes.length)article.append(links);if(r.abstract||r.keywords){const ab=[];if(r.abstract)ab.push(el('p',r.abstract,'abstract'));if(r.keywords){const kw=el('p',undefined,'keywords');kw.append(el('strong','Keywords: '),document.createTextNode(r.keywords));ab.push(kw);}article.append(detail('Abstract',ab));}article.append(detail('Citation',citation(r)));if(type==='local'||versions.length>1){const ul=el('ul',undefined,'versions');for(const v of versions){const li=el('li',`v${v.version_number} · ${fmt(v.release_date)}`);if(articlePath(v))li.append(document.createTextNode(' · '),link(articlePath(v),'Details'));for(const a of sourceLinks(v,false))li.append(document.createTextNode(' · '),a);ul.append(li);}article.append(detail(`Version history (${versions.length})`,[ul]));}fragment.append(article);}if(good.length!==records.length)fragment.append(el('p','Some invalid records were omitted.','empty'));list.replaceChildren(fragment);if(location.hash){try{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&list.contains(target))target.scrollIntoView();}catch(_){}}}
-if(location.protocol==='file:')return;status.textContent='Loading papers…';fetch('papers-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json();}).then(d=>{if(![1,2].includes(d.schema))throw Error('Invalid catalog');render(d.papers);}).catch(()=>{status.textContent='The paper list is temporarily unavailable. Please check the ';status.append(link('papers.html','complete paper index'),document.createTextNode('.'));});
-})();
-</script>
+<script src="/assets/archive.js" defer></script>
+{% include analytics.html %}
 </body>
 </html>

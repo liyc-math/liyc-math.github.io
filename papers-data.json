@@ -19,6 +19,7 @@ permalink: /papers-data.json
     "bib_authors": {{ record.bib_authors | jsonify }},
     "abstract": {{ record.abstract | jsonify }},
     "keywords": {{ record.keywords | jsonify }},
+    "msc": {{ record.msc | jsonify }},
     "kind": {{ record.kind | default: 'local' | jsonify }},
     "arxiv_id": {{ record.arxiv_id | jsonify }},
     "doi": {{ record.doi | jsonify }},
