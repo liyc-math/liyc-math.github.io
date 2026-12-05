@@ -9,7 +9,7 @@ if (input && kind && list) {
   const update = () => {
     const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     let count = 0;
-    articles.forEach((a,i) => { const visible = (kind.value === 'all' || a.dataset.paperKind === kind.value) && words.every(w => hay[i].includes(w)); a.hidden = !visible; if (visible) count++; });
+    articles.forEach((a,i) => { const visible = (kind.value === 'all' || a.dataset.paperKind === kind.value || (a.dataset.paperSources || '').split(/\s+/).includes(kind.value)) && words.every(w => hay[i].includes(w)); a.hidden = !visible; if (visible) count++; });
     document.getElementById('paper-count').textContent = `${count} of ${articles.length} papers`;
     document.getElementById('no-paper-matches').hidden = count !== 0 || articles.length === 0;
   };
@@ -22,7 +22,9 @@ for (const box of document.querySelectorAll('[data-bibtex]')) {
   const d = box.dataset, fields = [['author',d.authors], ['title',d.title]];
   if (d.year) fields.push(['year',d.year]);
   if (d.kind === 'journal' && d.journal) fields.push(['journal',d.journal]);
-  if (d.arxiv) fields.push(['eprint',d.arxiv],['archivePrefix','arXiv']);
+  if (d.arxiv && (d.kind === 'arxiv' || d.kind === 'journal')) fields.push(['eprint',d.arxiv],['archivePrefix','arXiv']);
+  if (d.kind === 'zenodo') fields.push(['howpublished','Zenodo preprint']);
+  if (d.kind === 'hexagon') fields.push(['howpublished','Hexagon preprint' + (d.hexagon ? ' hexagon:' + d.hexagon : '')]);
   if (d.doi) fields.push(['doi',d.doi]);
   if (d.kind === 'local') fields.push(['note','Independent preprint, version '+d.version]);
   fields.push(['url',d.url]);

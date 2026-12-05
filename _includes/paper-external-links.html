@@ -1,0 +1,22 @@
+{%- assign link_record = include.record -%}
+{%- assign zen_doi = link_record.zenodo_doi -%}
+{%- if link_record.kind == 'zenodo' -%}{%- if zen_doi == nil or zen_doi == '' -%}{%- assign zen_doi = link_record.doi -%}{%- endif -%}{%- endif -%}
+{%- if link_record.arxiv_id and link_record.arxiv_id != '' -%}
+  {% if include.history %} · {% endif %}<a href="https://arxiv.org/abs/{{ link_record.arxiv_id | escape }}">arXiv</a>{% unless include.history %}<a href="https://arxiv.org/pdf/{{ link_record.arxiv_id | escape }}">arXiv PDF</a>{% endunless %}
+{%- endif -%}
+{%- if link_record.zenodo_id and link_record.zenodo_id != '' -%}
+  {% if include.history %} · {% endif %}<a href="https://zenodo.org/records/{{ link_record.zenodo_id | escape }}">Zenodo</a>
+{%- endif -%}
+{%- if zen_doi and zen_doi != '' -%}
+  {% if include.history %} · {% endif %}<a href="https://doi.org/{{ zen_doi | escape }}">Zenodo DOI</a>
+{%- endif -%}
+{%- if link_record.hexagon_id and link_record.hexagon_id != '' -%}
+  {% if include.history %} · {% endif %}<a href="https://hexagonmath.org/{{ link_record.hexagon_id | escape }}">Hexagon</a>
+{%- endif -%}
+{%- unless link_record.kind == 'zenodo' or link_record.kind == 'hexagon' -%}
+  {%- if link_record.doi and link_record.doi != '' -%}
+    {% if include.history %} · {% endif %}<a href="https://doi.org/{{ link_record.doi | escape }}">{% if include.history %}DOI{% else %}DOI / Journal{% endif %}</a>
+  {%- elsif link_record.external_url and link_record.external_url != '' -%}
+    {% if include.history %} · {% endif %}<a href="{{ link_record.external_url | escape }}">Journal</a>
+  {%- endif -%}
+{%- endunless -%}

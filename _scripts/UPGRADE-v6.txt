@@ -1,0 +1,31 @@
+V6 — Zenodo and Hexagon support / Zenodo 与 Hexagon 论文发布支持
+
+已有 V5 网站的升级步骤（推荐使用 github-academic-site-v6-patch.zip）：
+1. 解压补丁 ZIP，将其中的 _includes、_layouts、assets 文件夹及 papers-data.json
+   合并到 GitHub 仓库根目录（main 分支），按相同路径替换对应文件。
+   _scripts/UPGRADE-v6.txt 是说明文件，可选上传。
+   请勿删除原有文件夹、papers/、_config.yml、验证文件和历史记录。
+   不需要改动 .github 工作流、_data/analytics.yml 或现有访问统计设置。
+2. 提交后，在 GitHub Actions 检查 Pages 构建成功，再使用 paper-publisher-v4.0.html。
+   发布助手 HTML 在本地浏览器打开即可，无须将助手上传到公共网站。
+3. 新论文选择五种类型之一。外部平台论文只需要填写其链接或编号以及标题和作者；
+   点击获取信息可尝试从公开 API 导入，失败时手动填写即可。
+4. 生成 ZIP 后解压，把 papers/ 文件夹上传到仓库根目录，并提交。
+   网站首页、论文索引、详情页、引用、网站地图以及原有 GitHub Release 机制继续工作。
+5. 同一篇论文新增 Zenodo/Hexagon 等平台时，复用原 paper_id（论文固定编号），
+   增加网站记录版本号，同时填写仍然有效的其他平台链接。不要覆盖原记录或重复创建编号。
+   网站最新记录不会自动继承未填写的旧链接；历史版本始终保留。
+
+完整 v6 ZIP 供新部署或完整备份使用；已有网站使用补丁更安全。完整 ZIP 保留原 V5 的
+analytics.yml 示例配置（默认统计关闭），不要用它覆盖已配置的 analytics.yml。
+
+Schema: kind=local|arxiv|journal|zenodo|hexagon.
+New optional fields: zenodo_id, zenodo_doi, hexagon_id. doi remains the primary DOI
+(journal DOI for journal; native Zenodo DOI for zenodo). The original v5 fields,
+folder structure and workflow are unchanged. Old records need no migration.
+Zenodo accepts record IDs, record page URLs and native 10.5281/zenodo.* DOIs.
+If a deposit uses another publisher's DOI, enter its Zenodo record URL instead.
+Hexagon accepts a base ID or a versioned ID; use a version-specific ID for archival citations.
+Zenodo and Hexagon records are treated as preprints, not evidence of peer review.
+The external PDF is not copied or hashed by the GitHub release workflow.
+Metadata retrieval depends on the public API, network and browser CORS permissions.
