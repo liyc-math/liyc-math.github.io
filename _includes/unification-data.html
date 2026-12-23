@@ -1,0 +1,14 @@
+{% assign rd_items = site.pages | where: 'unification_record', true | sort: 'path' | reverse -%}
+{"schema":1,"editions":[{% for rd_page in rd_items %}{{ rd_page.archive | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],"missing":[
+{%- assign rd_sep = '' -%}
+{%- for rd_page in rd_items limit:1 -%}
+  {%- for rd_pair in rd_page.archive.files -%}
+    {%- assign rd_entry = rd_pair[1] -%}
+    {%- assign rd_lead = rd_entry.url | slice: 0, 1 -%}
+    {%- if rd_lead == '/' -%}
+      {%- assign rd_asset = site.static_files | where: 'path', rd_entry.url | first -%}
+      {%- unless rd_asset -%}{{ rd_sep }}{{ rd_pair[0] | jsonify }}{%- assign rd_sep = ',' -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+]}

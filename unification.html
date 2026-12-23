@@ -1,0 +1,190 @@
+---
+layout: null
+permalink: /unification.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relational Dynamics and the Emergence of Physical Structure | Yangcheng Li</title>
+  <meta name="description" content="A candidate unified theory of physics by Yangcheng Li. Read the overview, monograph, individual volumes and reading guide, or explore previous editions.">
+  <link rel="canonical" href="https://liyc-math.github.io/unification.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Relational Dynamics and the Emergence of Physical Structure">
+  <meta property="og:description" content="A candidate unified theory of physics by Yangcheng Li.">
+  <meta property="og:url" content="https://liyc-math.github.io/unification.html">
+  <link rel="stylesheet" href="/assets/archive.css">
+  <link rel="stylesheet" href="/assets/unification.css">
+  <script src="/assets/unification.js" defer></script>
+</head>
+<body>
+{% include v7-nav.html %}
+{% comment %}
+  Every record is a full snapshot. Build the latest page and the history
+  index from the same validated links. Both work without JavaScript.
+{% endcomment %}
+{%- assign editions = site.pages | where: 'unification_record', true | sort: 'path' | reverse -%}
+{%- assign latest = editions.first.archive -%}
+{%- assign slots = 'guide,overview,monograph,volume-01,volume-02,volume-03,volume-04,volume-05,volume-06,volume-07,volume-08,volume-09,volume-10,volume-11,volume-12' | split: ',' -%}
+{%- assign labels = 'Contents & reading guide,Theory overview,Complete monograph,Volume 01,Volume 02,Volume 03,Volume 04,Volume 05,Volume 06,Volume 07,Volume 08,Volume 09,Volume 10,Volume 11,Volume 12' | split: ',' -%}
+{%- assign roman = 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII' | split: ',' -%}
+{%- assign live_slots = '' -%}
+{%- assign local_slots = '' -%}
+{%- assign file_count = 0 -%}
+{%- assign vol_count = 0 -%}
+{%- capture backslash -%}\{%- endcapture -%}
+{%- capture arrow -%}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M5.8 5H19v13.2"/></svg>{%- endcapture -%}
+{%- capture download_icon -%}<svg class="i-download" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8v12.8m5.1-5.1L12 15.6l-5.1-5.1M3.6 15v4c0 .9.7 1.6 1.6 1.6h13.6c.9 0 1.6-.7 1.6-1.6v-4"/></svg>{%- endcapture -%}
+{%- capture edition_index -%}
+  {%- for page_record in editions -%}
+    {%- assign rev = page_record.archive -%}
+    {%- assign is_latest = forloop.first -%}
+    <details data-edition="{{ rev.id | escape }}">
+      <summary><span class="edition-version">{{ rev.version | escape }}</span><time>{{ rev.date | escape }}</time>{% if is_latest %} · Current{% endif %}</summary>
+      {% if rev.notes and rev.notes != '' %}<p class="notes">{{ rev.notes | escape }}</p>{% endif %}
+      <a class="edition-link" hidden>View this edition →</a>
+      <ul>
+        {%- for slot in slots -%}
+          {%- assign item = rev.files[slot] -%}
+          {%- unless item.url -%}{%- continue -%}{%- endunless -%}
+          {%- assign file_url = item.url -%}
+          {%- assign local = false -%}
+          {%- assign prefix = file_url | slice: 0, 13 -%}
+          {%- assign scheme = file_url | slice: 0, 8 -%}
+          {%- if prefix == '/unification/' -%}
+            {%- assign parts = file_url | split: '/' -%}
+            {%- assign folder = parts[2] -%}
+            {%- assign file_name = slot | append: '.pdf' -%}
+            {%- if slot == 'guide' -%}
+              {%- assign file_name = parts[3] -%}
+              {%- unless file_name == 'guide.pdf' or file_name == 'guide.txt' or file_name == 'guide.md' or file_name == 'guide.docx' -%}{%- continue -%}{%- endunless -%}
+            {%- endif -%}
+            {%- assign expected = '/unification/' | append: folder | append: '/' | append: file_name -%}
+            {%- assign start = folder | slice: 0, 1 -%}
+            {%- assign hyphen = folder | slice: 7, 1 -%}
+            {%- unless expected == file_url and folder.size == 20 and start == 'r' and hyphen == '-' -%}{%- continue -%}{%- endunless -%}
+            {%- assign revision = folder | slice: 1, 6 | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+            {%- assign suffix = folder | slice: 8, 12 | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f' -%}
+            {%- unless revision == '' and suffix == '' -%}{%- continue -%}{%- endunless -%}
+            {%- assign static_file = site.static_files | where: 'path', file_url | first -%}
+            {%- unless static_file -%}{%- continue -%}{%- endunless -%}
+            {%- assign local = true -%}
+          {%- elsif scheme == 'https://' -%}
+            {%- assign host = file_url | remove_first: 'https://' | split: '/' | first -%}
+            {%- if host == nil or host == '' or host contains '@' or host contains ' ' or host contains '?' or host contains '#' or file_url contains backslash -%}{%- continue -%}{%- endif -%}
+          {%- else -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- if is_latest -%}
+            {%- assign live_slots = live_slots | append: slot | append: '|' -%}
+            {%- if local -%}{%- assign local_slots = local_slots | append: slot | append: '|' -%}{%- endif -%}
+            {%- assign file_count = file_count | plus: 1 -%}
+            {%- if slot contains 'volume-' -%}{%- assign vol_count = vol_count | plus: 1 -%}{%- endif -%}
+          {%- endif -%}
+          {%- assign slot_label = labels[forloop.index0] -%}
+          {%- assign title = item.title | default: '' | strip -%}
+          <li>
+            <a data-archive-file="{{ slot }}" href="{{ file_url | escape }}" target="_blank" rel="noopener noreferrer">{{ slot_label | escape }}{% if slot contains 'volume-' and title != '' %} · <span>{{ title | escape }}</span>{% endif %} {{ arrow }}</a>
+            {% if local %}<a class="archive-dl" href="{{ file_url | escape }}" download aria-label="Download {{ slot_label | escape }}">Download</a>{% endif %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </details>
+  {%- endfor -%}
+{%- endcapture -%}
+<main class="wrap" id="main">
+  <section class="introductory" aria-labelledby="project-title">
+    <div class="intro-copy">
+      <div class="eyebrow">A candidate unified theory of physics</div>
+      <h1 id="project-title"><span>Relational Dynamics and the</span> <span>Emergence of Physical Structure</span></h1>
+      <p class="intro">Can quantum theory, spacetime and gravity emerge from a common mathematical structure?</p>
+      <div class="links">
+        <a class="primary-link" data-file="guide" {% if live_slots contains 'guide' %}href="{{ latest.files.guide.url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}aria-disabled="true" title="Not yet available"{% endif %}>
+          <svg class="i-guide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6.6C9.4 4.5 5.9 4.2 2 5.1v13c3.5-.8 6.8-.6 10 1.5 3.2-2.1 6.5-2.3 10-1.5v-13c-3.9-.9-7.4-.6-10 1.5Zm0 0v13"/></svg>
+          Contents &amp; reading guide
+        </a>
+        <a class="jump" href="#volumes">Browse volumes <svg class="i-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v17M5.5 13.5 12 20l6.5-6.5"/></svg></a>
+      </div>
+    </div>
+    <img class="figure" alt="" width="1774" height="887" src="/assets/unification-geometry.png">
+  </section>
+
+  <section class="collection" id="edition" aria-labelledby="edition-heading">
+    <p id="edition-alert" role="status" hidden></p>
+    <p id="edition-back" hidden><a href="/unification.html#edition">← Return to the current edition</a></p>
+    <div class="heading">
+      <h2 id="edition-heading">Current edition</h2>
+      <span class="count" id="file-count">{{ file_count }} of 15 files</span>
+      {% if latest %}
+      <span class="edition-info"><span>{{ latest.version | escape }}</span><time>{{ latest.date | escape }}</time></span>
+      <a class="history" href="#history"><svg class="i-clock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.3 11a8.7 8.7 0 1 1 2.2 7M3 5.6v5.7h5.5M12 7v5l3.4 2.1"/></svg>Version history</a>
+      {% endif %}
+    </div>
+    {% if latest %}
+    {% if editions.size > 1 %}<noscript><p class="meta">This page displays the current edition. Open <a href="#history">Version history</a> to read earlier editions.</p></noscript>{% endif %}
+    <aside id="history" aria-labelledby="history-heading">
+      <div class="heading">
+        <h3 id="history-heading">Version history</h3>
+        <a class="history" href="#edition">Close ×</a>
+      </div>
+      {{ edition_index }}
+    </aside>
+    {% endif %}
+
+    <div class="features">
+      {% for slot in slots limit:2 offset:1 %}
+        {%- assign book_label = labels[forloop.index] -%}
+        {%- assign book_file = latest.files[slot] -%}
+        {%- if slot == 'overview' -%}{%- assign ry = 13 -%}{%- else -%}{%- assign ry = 18 -%}{%- endif -%}
+        <article class="book" data-file="{{ slot }}">
+          <div aria-hidden="true" class="cover {{ slot }}">
+            <div class="cover-type">Relational<br>Dynamics</div>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".64">
+              {% for angle in (0..29) %}<ellipse cx="50" cy="50" rx="41" ry="{{ ry }}" transform="rotate({{ angle | times: 6 }} 50 50)"/>{% endfor %}
+            </svg>
+            <div class="cover-tail">{{ slot }}</div>
+          </div>
+          <div class="book-text">
+            <h3>{{ book_label }}</h3>
+            <p>{% if slot == 'overview' %}The main ideas, results and open questions.{% else %}All twelve volumes in a single PDF for reading and citation.{% endif %}</p>
+            <div class="actions">
+              <a data-open aria-label="Open {{ book_label }} PDF" {% if live_slots contains slot %}href="{{ book_file.url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}hidden{% endif %}><span>{% if local_slots contains slot %}Read PDF{% else %}Open PDF{% endif %}</span> {{ arrow }}</a>
+              <a class="download" download aria-label="Download {{ book_label }}" {% if local_slots contains slot %}href="{{ book_file.url | escape }}"{% else %}hidden{% endif %}>{{ download_icon }}Download</a>
+              <span class="pending"{% if live_slots contains slot %} hidden{% endif %}>Not yet available</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="volumes" aria-labelledby="volumes-heading">
+    <div class="heading">
+      <h2 id="volumes-heading">Individual volumes</h2>
+      <span class="count" id="volume-count">{{ vol_count }} of 12 PDFs</span>
+    </div>
+    <ol class="volume-list">
+      {% for volume in roman %}
+        {%- assign n = forloop.index | prepend: '0' | slice: -2, 2 -%}
+        {%- assign slot = n | prepend: 'volume-' -%}
+        {%- assign item = latest.files[slot] -%}
+        {%- assign title = '' -%}
+        {%- if live_slots contains slot -%}{%- assign title = item.title | default: '' | strip -%}{%- endif -%}
+        <li id="{{ slot }}" data-file="{{ slot }}"{% if title != '' %} class="titled"{% endif %}>
+          <a class="volume" {% if live_slots contains slot %}href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+            <span class="mini" aria-hidden="true"><span>{{ volume }}</span></span>
+            <span class="vol-name">Volume {{ n }}</span>
+            <span class="type"{% unless live_slots contains slot %} hidden{% endunless %}>PDF {{ arrow }}</span>
+            <span class="subtitle"{% if title == '' %} hidden{% endif %}>{{ title | escape }}</span>
+          </a>
+          <a class="dl" aria-label="Download Volume {{ n }}" download {% if local_slots contains slot %}href="{{ item.url | escape }}"{% else %}hidden{% endif %}>{{ download_icon }}</a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+</main>
+{% include v7-footer.html %}
+{% include analytics.html %}
+</body>
+</html>
