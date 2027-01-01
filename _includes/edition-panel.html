@@ -1,0 +1,73 @@
+{% assign meta = ed.project | default: book_meta %}
+{% assign count = 0 %}{% for pair in ed.files %}{% if pair[0] contains 'volume-' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+{% assign is_qr = false %}{% if book_id == 'quantum-reconstruction' and ed.id == 'r000001-be05fb3540ee' %}{% assign is_qr = true %}{% endif %}
+<div class="edition-meta" data-title="{{ meta.title | escape }}" data-question="{{ meta.question | escape }}"><strong>{{ ed.version | escape }}</strong> · <time datetime="{{ ed.date | escape }}">{{ ed.date | date: '%B %-d, %Y' }}</time>{% if meta.volume_count > 0 %} · {{ count }} of {{ meta.volume_count }} volume{% if meta.volume_count != 1 %}s{% endif %} available{% endif %}
+  <a href="#{{ prefix }}cite">Cite this edition ↓</a>
+</div>
+{% if ed.files.guide %}<a class="inline-guide" href="{{ ed.files.guide.url | escape }}">Contents &amp; reading guide</a>{% endif %}
+{% if ed.files.overview or ed.files.monograph %}
+<div class="reading">
+  {% assign book_parts = 'overview,monograph' | split: ',' %}
+  {% for part in book_parts %}{% assign f = ed.files[part] %}{% if f %}
+  {% if part == 'overview' %}{% assign label = 'Research overview' %}{% assign cover_type = 'Overview' %}{% else %}{% assign label = 'Complete monograph' %}{% assign cover_type = 'Monograph' %}{% endif %}
+  <div class="reading-item {% if part == 'overview' %}light-book{% endif %}">
+    {% include folio.html %}
+    <div><h3><a href="{{ f.url | escape }}">{{ label }}</a></h3>
+    <p>{% if part == 'overview' %}{% if is_qr %}Nine pages on the main results, their assumptions and open questions.{% else %}An introduction to the main ideas, results and open questions.{% endif %}
+       {% elsif is_qr %}All 206 chapters in one 2,269-page PDF, with a shared index of results and proofs.{% else %}The collected manuscript in a single PDF for reading and citation.{% endif %}</p>
+    <div class="links"><a href="{{ f.url | escape }}" aria-label="Read {{ label }} PDF">Read PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></a>
+    {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a href="{{ f.url | escape }}" download aria-label="Download {{ label }}">Download</a>{% endif %}</div>
+    </div>
+  </div>
+  {% endif %}{% endfor %}
+</div>
+{% endif %}
+{% if meta.volume_count > 0 %}<section id="{{ prefix }}volumes" class="volume-section">
+  <h2>Individual volumes</h2>
+  {% if count > 0 %}<ol class="volumes">
+    {% for n in (1..meta.volume_count) %}
+      {% assign num = n | append: '' %}{% if n < 10 %}{% assign num = n | prepend: '0' %}{% endif %}
+      {% assign key = 'volume-' | append: num %}{% assign f = ed.files[key] %}
+      {% if f %}<li id="{{ prefix }}{{ key }}">
+        <a class="volume" href="{{ f.url | escape }}">
+          <span class="vol-name">Volume {{ num }} <span>PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span>
+          <span class="vol-title">{{ f.title | default: 'Read this volume' | escape }}</span>
+        </a>
+        {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a class="vol-download" href="{{ f.url | escape }}" download aria-label="Download Volume {{ num }}">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>{% endif %}
+      </li>{% endif %}
+    {% endfor %}
+  </ol>{% else %}<p class="meta">This edition has no separate volume files.</p>{% endif %}
+</section>{% endif %}
+{% if meta.results.size > 0 or meta.questions.size > 0 %}
+<div class="research-notes">
+  {% if meta.results.size > 0 %}<section><h2>Main results</h2>{% for sentence in meta.results %}<p>{{ sentence | escape }}</p>{% endfor %}</section>
+  {% elsif book_id == 'unification' %}<section><h2>Research framework</h2><p>The first volumes develop the relational framework and examine quantum reconstruction. Volumes VI–X take up spacetime, matter, gauge fields and gravity. Volume XI sets out physical tests and limitations.</p></section>{% endif %}
+  {% if meta.questions.size > 0 %}<section><h2>Open questions</h2>{% for sentence in meta.questions %}<p>{{ sentence | escape }}</p>{% endfor %}</section>{% endif %}
+</div>{% endif %}
+{% if meta.papers.size > 0 %}
+<section class="chapter-block" id="{{ prefix }}related">
+  <h2>Related papers</h2>
+  {% if is_qr %}<p class="meta">The 25 papers follow the numbering in the reading guide.</p>{% endif %}
+  <details class="papers-linked"{% if meta.papers.size <= 4 %} open{% endif %}>
+    <summary>{{ meta.papers.size }} paper{% if meta.papers.size != 1 %}s{% endif %}</summary>
+    <ol>{% for pid in meta.papers %}
+      {% assign latest_paper = site.pages | where: 'paper_id', pid | where: 'paper_record', true | sort: 'version_number' | last %}
+      <li><a class="math-content" href="{% if latest_paper.layout == 'paper' %}{{ latest_paper.url | escape }}{% else %}/papers.html#{{ pid | escape }}{% endif %}">{{ latest_paper.title | default: pid | escape }}</a></li>
+    {% endfor %}</ol>
+  </details>
+</section>{% endif %}
+<section class="chapter-block" id="{{ prefix }}cite">
+  <h2>How to cite</h2>
+  <p>Yangcheng Li, <em>{{ meta.title | escape }}</em>, {{ ed.version | escape }} ({{ ed.date | date: '%Y' }}). Research manuscript.</p>
+  {% if ed.files.guide and is_qr == false %}<p class="meta"><a href="{{ ed.files.guide.url | escape }}" download>Download the reading guide</a></p>{% endif %}
+  {% if is_qr %}<p class="meta">Theorem 158.39 begins on p. 150 of Volume XI and p. 2069 of the collected edition. The <a href="{{ ed.files.guide.url | escape }}" download>reading guide</a> lists both sets of chapter pages.</p>{% endif %}
+  <details class="bib"><summary>BibTeX</summary>
+<pre class="bibtex">@misc{Li-{{ book_id | escape }}-{{ ed.id | escape }},
+  author = {Li, Yangcheng},
+  title = {&#123;{{ meta.title | replace: '&', '\&' | replace: '%', '\%' | replace: '_', '\_' | escape }}&#125;},
+  year = { {{- ed.date | date: '%Y' -}} },
+  note = {Research manuscript, {{ ed.version | escape }}},
+  url = { {{- proj_url | escape }}?edition={{ ed.id | escape }}}
+}</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+</section>

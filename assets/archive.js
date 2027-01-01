@@ -153,6 +153,15 @@ if (list && $('paper-search')) {
       }
     }
     if(!blocks.size){box.remove();continue;}
+    const links=new Map();
+    for(const id of group.items.flatMap(s=>s.ids)){
+      for(const l of byId.get(id)?.a.querySelectorAll('.project-paper a')||[])links.set(l.getAttribute('href'),l.textContent);
+    }
+    if(links.size){
+      const aside=document.createElement('div');aside.className='links project-lines';
+      for(const [path,label] of links) make(aside,'a',label).href=path;
+      intro.after(aside);
+    }
     back(page);
     const rec={box,count,blocks,page,hash,heading,intro,overview:group.overview,y:0};
     box.addEventListener('click',()=>{rec.y=window.scrollY;});

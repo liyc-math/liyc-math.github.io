@@ -6,7 +6,11 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://liyc-math.github.io/</loc></url>
   <url><loc>https://liyc-math.github.io/papers.html</loc></url>
-  <url><loc>https://liyc-math.github.io/unification.html</loc></url>
+  <url><loc>https://liyc-math.github.io/projects.html</loc></url>
+  {% include project-list.html %}
+  {% for item in project_list %}{% assign book_id = item.slug %}{% include project-source.html %}
+    <url><loc>https://liyc-math.github.io/{{ item.slug | xml_escape }}.html</loc><lastmod>{{ book_head.date | date: '%Y-%m-%d' }}</lastmod></url>
+  {% endfor %}
   {% assign records = site.pages | where: 'paper_record', true %}
   {% assign groups = records | group_by: 'paper_id' %}
   {% for group in groups %}{% assign versions = group.items | sort: 'version_number' | reverse %}{% assign r = versions | first %}

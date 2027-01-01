@@ -1,0 +1,13 @@
+{%- assign project_pages = site.pages | where: 'project_page', true | sort: 'project_slug' -%}
+{%- assign project_list = '' | split: '|' -%}
+{%- assign project_dates = '' | split: '|' -%}
+{%- for pp in project_pages -%}
+  {%- assign book_id = pp.project_slug -%}
+  {%- include project-source.html -%}
+  {%- if book_head and book_meta.slug == book_id -%}
+    {%- assign project_list = project_list | push: book_meta -%}
+    {%- assign dated_slug = book_head.date | append: '|' | append: book_id -%}
+    {%- assign project_dates = project_dates | push: dated_slug -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign project_dates = project_dates | sort | reverse -%}

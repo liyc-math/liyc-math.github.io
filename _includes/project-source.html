@@ -1,0 +1,10 @@
+{%- if book_id == 'unification' -%}
+  {%- assign book_docs = site.pages | where: 'unification_record', true | sort: 'path' | reverse -%}
+{%- else -%}
+  {%- assign book_docs = site.pages | where: 'project_record', true | where: 'project_slug', book_id | sort: 'path' | reverse -%}
+{%- endif -%}
+{%- assign book_head = book_docs.first.archive -%}
+{%- assign book_meta = book_head.project -%}
+{%- if book_id == 'unification' and book_meta == nil -%}
+  {%- assign book_meta = site.data.rd_metadata -%}
+{%- endif -%}

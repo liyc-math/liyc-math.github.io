@@ -1,0 +1,29 @@
+---
+layout: null
+permalink: /projects.html
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Projects | Yangcheng Li (李阳成)</title>
+<meta name="description" content="Multi-volume research manuscripts by Yangcheng Li, with reading guides, related papers and archived editions.">
+<link rel="canonical" href="https://liyc-math.github.io/projects.html">
+<link rel="stylesheet" href="/assets/archive.css"><link rel="stylesheet" href="/assets/projects.css">
+</head>
+<body class="portal">
+{% include v7-nav.html %}{% include project-list.html %}
+{% assign by_area = project_list | group_by: 'area' | sort: 'name' %}
+<main id="main" class="wrap directory">
+  <div class="dir-title"><p class="eyebrow">Research manuscripts</p><h1>Research projects</h1>
+  <p class="intro">Read the complete manuscripts, explore individual volumes or find related papers.</p></div>
+  {% if by_area.size > 1 %}<div class="area-links links">{% for section in by_area %}<a href="#field-{{ forloop.index }}">{{ section.name | escape }} ↓</a>{% endfor %}</div>{% endif %}
+  {% for section in by_area %}
+  <section class="shelf" aria-labelledby="field-{{ forloop.index }}">
+    <div class="shelf-title"><h2 id="field-{{ forloop.index }}">{{ section.name | escape }}</h2>
+    <span class="meta">{{ section.items.size }} project{% if section.items.size != 1 %}s{% endif %}</span></div>
+    <div class="shelf-grid">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}</div>
+  </section>
+  {% endfor %}
+  <div class="end-links"><a href="/papers.html#series">Browse papers by research area →</a><a href="/papers.html">Complete paper index →</a></div>
+</main>
+{% include v7-footer.html %}{% include analytics.html %}</body></html>

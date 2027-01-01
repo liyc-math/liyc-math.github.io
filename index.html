@@ -2,18 +2,59 @@
 layout: null
 permalink: /
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yangcheng Li (李阳成) | Mathematical Research</title><meta name="description" content="Academic homepage and mathematical research archive of Yangcheng Li (李阳成), South China Normal University.">
-<meta property="og:type" content="website"><meta property="og:title" content="Yangcheng Li (李阳成) | Mathematical Research"><meta property="og:description" content="Research papers, publications and preprints."><meta property="og:url" content="https://liyc-math.github.io/"><meta property="og:site_name" content="Yangcheng Li — Mathematical Research"><link rel="canonical" href="https://liyc-math.github.io/">
-<link rel="stylesheet" href="/assets/archive.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://liyc-math.github.io/#person","name":"Yangcheng Li","alternateName":"李阳成","url":"https://liyc-math.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"South China Normal University"},"sameAs":["https://github.com/liyc-math"]},{"@type":"WebSite","@id":"https://liyc-math.github.io/#website","name":"Yangcheng Li — Mathematical Research","url":"https://liyc-math.github.io/","publisher":{"@id":"https://liyc-math.github.io/#person"}}]}</script>{% include v7-math.html %}</head>
-<body class="no-math">{% include v7-nav.html %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yangcheng Li (李阳成) | Mathematics and Theoretical Physics</title>
+<meta name="description" content="Research projects, papers and preprints in mathematics and theoretical physics by Yangcheng Li, South China Normal University.">
+<meta property="og:type" content="website"><meta property="og:title" content="Yangcheng Li (李阳成) | Mathematics and Theoretical Physics"><meta property="og:description" content="Research projects, papers and preprints."><meta property="og:url" content="https://liyc-math.github.io/"><meta property="og:site_name" content="Yangcheng Li"><link rel="canonical" href="https://liyc-math.github.io/">
+<link rel="stylesheet" href="/assets/archive.css"><link rel="stylesheet" href="/assets/projects.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://liyc-math.github.io/#person","name":"Yangcheng Li","alternateName":"李阳成","url":"https://liyc-math.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"South China Normal University"},"sameAs":["https://github.com/liyc-math"]},{"@type":"WebSite","@id":"https://liyc-math.github.io/#website","name":"Yangcheng Li — Mathematics and Theoretical Physics","url":"https://liyc-math.github.io/","publisher":{"@id":"https://liyc-math.github.io/#person"}}]}</script>{% include v7-math.html %}</head>
+<body class="no-math portal">
+{% include v7-nav.html %}
+{% include project-list.html %}
 {% assign records = site.pages | where: 'paper_record', true | sort: 'release_date' | reverse %}{% assign groups = records | group_by: 'paper_id' %}
 <main class="wrap home-main" id="main">
-<section class="profile" aria-labelledby="site-title"><p class="eyebrow">Academic homepage</p><h1 id="site-title">Yangcheng Li <span class="chinese-name" lang="zh-CN">李阳成</span></h1><p class="affiliation">School of Mathematical Sciences<br>South China Normal University</p><p class="intro">Mathematical research, publications and preprints.</p><div class="links profile-links"><a class="primary-link" href="/papers.html">Browse papers <span aria-hidden="true">→</span></a><a href="mailto:liyc@m.scnu.edu.cn">Email</a><a href="https://github.com/liyc-math">GitHub ↗</a></div></section>
-<section class="archive-overview" id="preprints" aria-label="Paper archive"><div><p class="eyebrow">Research archive</p><p class="archive-number">{{ groups.size }} <span>papers</span></p><p class="meta">Publications and preprints · All versions retained</p></div><div class="v9-home"><a class="text-link" href="/papers.html#series">Research Series →</a><a class="text-link" href="/papers.html">Complete paper index →</a></div></section>
-<section class="recent" aria-labelledby="updates-title"><div class="section-heading"><h2 id="updates-title">Recent updates</h2><span class="meta">By archive date</span></div>
-{% for group in groups limit:5 %}{% assign versions = group.items | sort: 'version_number' | reverse %}{% assign r = versions | first %}<article class="update-row"><time datetime="{{ r.release_date | date: '%Y-%m-%d' }}">{{ r.release_date | date: '%b %d, %Y' }}</time><div><h3 class="math-content"><a href="/papers.html#{{ r.paper_id | escape }}">{{ r.title | escape }}</a></h3><p class="meta">{% if versions.size > 1 %}Updated record · v{{ r.version_number }}{% else %}New archive record{% endif %}{% if r.kind == 'journal' %} · Published article{% endif %}</p></div></article>{% else %}<p class="meta">No archive updates yet.</p>{% endfor %}
-<p class="all-link"><a href="/papers.html">View all papers →</a></p></section>
-<section class="contact" id="contact"><h2>Contact</h2><p><a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a> <span class="sep">·</span> <a href="https://github.com/liyc-math">GitHub profile</a></p><p class="meta">Preprints have not necessarily undergone peer review.</p></section></main>
+<section class="identity" aria-labelledby="site-title">
+  <div>
+    <p class="eyebrow">Mathematics &amp; theoretical physics</p>
+    <h1 id="site-title">Yangcheng Li <span class="chinese-name" lang="zh-CN">李阳成</span></h1>
+    <p class="affiliation">School of Mathematical Sciences<br>South China Normal University</p>
+    <div class="links profile-links"><a class="primary-link" href="/projects.html">Explore projects <span aria-hidden="true">→</span></a><a class="outline-link" href="/papers.html">Browse papers</a></div>
+  </div>
+  <img class="identity-figure" src="/assets/relational.svg" width="516" height="305" alt="">
+</section>
+<section class="shelf" aria-labelledby="projects">
+  <div class="shelf-title"><h2 id="projects">Research projects</h2><a class="more" href="/projects.html">All projects <span aria-hidden="true">→</span></a></div>
+  <div class="shelf-grid">
+  {% for stamped in project_dates limit:2 %}{% assign book_id = stamped | split: '|' | last %}{% include project-card.html %}{% endfor %}
+  </div>
+</section>
+<section id="preprints" class="archive-strip" aria-label="Research archive">
+  <a href="/projects.html"><strong>{{ project_list.size }}</strong> projects</a>
+  <a href="/papers.html"><strong>{{ groups.size }}</strong> papers</a>
+  <a href="/papers.html#series"><strong>{{ site.data['research-series'].areas.size }}</strong> research areas</a>
+  <a class="more" href="/papers.html#series">Research Series →</a>
+</section>
+<div class="twin-feeds">
+  <section aria-labelledby="project-news"><h2 id="project-news">Project updates</h2>
+  {% for stamped in project_dates limit:3 %}
+    {% assign book_id = stamped | split: '|' | last %}{% include project-source.html %}
+    <article><time datetime="{{ book_head.date | escape }}">{{ book_head.date | date: '%b %-d, %Y' }}</time>
+      <h3><a href="/{{ book_id | escape }}.html#edition">{{ book_meta.short | escape }} · {{ book_head.version | escape }}</a></h3>
+      {% if book_head.notes != '' %}<p>{{ book_head.notes | truncatewords: 26, '…' | escape }}</p>{% endif %}
+    </article>
+  {% endfor %}
+  </section>
+  <section aria-labelledby="updates-title"><h2 id="updates-title">Recent papers</h2>
+  {% for group in groups limit:5 %}{% assign versions = group.items | sort: 'version_number' | reverse %}{% assign r = versions | first %}
+    <article><time datetime="{{ r.release_date | date: '%Y-%m-%d' }}">{{ r.release_date | date: '%b %-d, %Y' }}</time>
+    <h3 class="math-content"><a href="/papers.html#{{ r.paper_id | escape }}">{{ r.title | escape }}</a></h3></article>
+  {% endfor %}
+  <a class="more" href="/papers.html">All papers →</a>
+  </section>
+</div>
+<section class="contact" id="contact"><h2>Contact</h2><p><a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a> <span class="sep">·</span> <a href="https://github.com/liyc-math">GitHub profile</a></p><p class="meta">Research manuscripts and preprints may not have undergone peer review.</p></section>
+</main>
 {% include v7-footer.html %}<script src="/assets/archive.js" defer></script>{% include analytics.html %}</body></html>

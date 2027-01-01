@@ -1,0 +1,16 @@
+{
+  "slug": "unification",
+  "title": "Relational Dynamics and the Emergence of Physical Structure",
+  "short": "Relational Dynamics",
+  "area": "Theoretical Physics",
+  "question": "Can quantum theory, spacetime and gravity emerge from a common mathematical structure?",
+  "volume_count": 12,
+  "papers": [
+    "relational-dynamics-and-the-emergence-of-physical-structure-main-results-and-open-problems"
+  ],
+  "results": [],
+  "questions": [
+    "Can one microscopic model realize the proposed structures in a single physical evolution?",
+    "What independent observation could test the framework?"
+  ]
+}

@@ -1,0 +1,20 @@
+{% include project-source.html %}
+<article data-book="{{ book_id | escape }}" data-area="{{ book_meta.area | escape }}" class="shelf-item">
+  <a href="/{{ book_id | escape }}.html" class="book-link">
+    {% include folio.html %}
+    <div class="book-copy">
+      <p class="book-spec">{% if book_meta.volume_count > 0 %}{{ book_meta.volume_count }} volume{% if book_meta.volume_count != 1 %}s{% endif %} <span>·</span> {% endif %}<span class="label-version">{{ book_head.version | escape }}</span></p>
+      <h3>{{ book_meta.title | escape }}</h3>
+      <p class="book-question">{{ book_meta.question | escape }}</p>
+      <span class="view-book">View project <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  {% if page.url == '/projects.html' %}
+    <div class="quick">
+      {% if book_head.files.guide %}<a href="{{ book_head.files.guide.url | escape }}">Reading guide</a>{% endif %}
+      {% if book_head.files.monograph %}<a href="{{ book_head.files.monograph.url | escape }}">Full text</a>{% endif %}
+      {% if book_meta.volume_count > 0 %}<a href="/{{ book_id | escape }}.html#volumes">Volumes</a>{% endif %}
+      {% if book_meta.papers.size > 0 %}<a href="/{{ book_id | escape }}.html#related">Papers ({{ book_meta.papers.size }})</a>{% endif %}
+    </div>
+  {% endif %}
+</article>
