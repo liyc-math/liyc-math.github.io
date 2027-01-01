@@ -22,15 +22,56 @@ if (!list && location.pathname === '/' && location.hash) {
 }
 if (list && $('paper-search')) {
  const input=$('paper-search'), topic=$('paper-topic'), status=$('paper-status'), kind=$('paper-kind'), year=$('paper-year'), sort=$('paper-sort');
+ const data=$('series-data'), mapped=new Map(), collections=[];
+ try{
+   const spec=JSON.parse(data?.textContent||'{}');
+   if(spec.schema!==1)throw Error('Missing series');
+   for(const area of spec.areas){
+     if(!area.name_en)throw Error('Missing area');
+     const group={name:area.name_en,overview:area.overview,items:[]};
+     for(const s of area.series){
+       if(!s.name_en||!s.intro_en||!Array.isArray(s.reading))throw Error('Invalid series');
+       group.items.push({theme:s.theme,title:s.name_en,intro:s.intro_en,ids:s.reading});
+       for(const id of s.reading)mapped.set(id,{area:area.name_en,series:s.name_en});
+     }
+     for(const id of area.independent)mapped.set(id,{area:area.name_en});
+     if(area.independent.length)group.items.push({theme:area.series.length?"Other papers":"",title:"",ids:area.independent,individual:true});
+     collections.push(group);
+   }
+ // Per-version assignments override the original reading lists without rewriting them.
+ const assigned=[...list.querySelectorAll('article[data-research-area]')].filter(a=>a.dataset.researchArea);
+ const changedIds=new Set(assigned.map(a=>a.id));
+ for(const a of assigned)mapped.delete(a.id);
+ const sorted=assigned.sort((a,b)=>(a.dataset.paperUpdated||'').localeCompare(b.dataset.paperUpdated||'')||a.id.localeCompare(b.id));
+ for(const area of spec.areas){
+   const group=collections.find(g=>g.name===area.name_en);
+   const local=sorted.filter(a=>a.dataset.researchArea===area.id);
+   const valid=new Set(area.series.map(s=>s.id));
+   for(const [i,s] of area.series.entries()){
+     const ids=group.items[i].ids;
+     group.items[i].ids=ids.filter(id=>!changedIds.has(id)||local.some(a=>a.id===id&&a.dataset.researchSeries===s.id));
+     for(const a of local.filter(a=>a.dataset.researchSeries===s.id)){
+       if(!ids.includes(a.id))group.items[i].ids.push(a.id);
+       mapped.set(a.id,{area:area.name_en,series:s.name_en});
+     }
+   }
+   let other=group.items.find(s=>s.individual);
+   if(!other){other={theme:area.series.length?'Other papers':'',title:'',ids:[],individual:true};group.items.push(other);}
+   other.ids=other.ids.filter(id=>!changedIds.has(id));
+   for(const a of local.filter(a=>!valid.has(a.dataset.researchSeries))){
+     other.ids.push(a.id);mapped.set(a.id,{area:area.name_en});
+   }
+ }
+ }catch(_){mapped.clear();collections.length=0;}
  const articles=[...list.querySelectorAll('article[data-paper-kind]')];
  const entries=articles.map((a,i)=>{
   const d=a.dataset, explicit=(d.paperTopics||'').split('|').map(x=>x.trim()).filter(Boolean);
   const msc=(d.paperMsc||'').match(/\b\d{2}(?=[A-Z-])/gi)||[];
   const clues=[d.paperTitle,d.paperKeywords].join(' ');
   const inferred=categories.filter(([,rx,codes])=>rx.test(clues)||msc.some(x=>codes.includes(x))).map(([name])=>name);
-  const topics=explicit.length?explicit:inferred.length?inferred:['Unclassified'];
+  const known=mapped.get(a.id);const topics=known?[known.area]:explicit.length?explicit:inferred.length?inferred:['Unclassified'];
   const line=a.querySelector('[data-category-line]');
-  if(line){line.textContent=(explicit.length?'':inferred.length?'Suggested: ':'')+topics.join(' · ');line.hidden=false;}
+  if(line){line.textContent=known?known.area:(explicit.length?'':inferred.length?'Suggested: ':'')+topics.join(' · ');line.hidden=false;}
   const publication=d.paperPublished||'', first=d.paperFirst||'', updated=d.paperUpdated||'';
   // Only independent manuscripts may fall back to first archive date for publication sorting.
   const date=publication||(d.paperKind==='local'?first:'');
@@ -65,10 +106,109 @@ if (list && $('paper-search')) {
  input.addEventListener('input',changed);for(const el of [topic,status,kind,year,sort])el.addEventListener('change',changed);
  $('paper-reset').addEventListener('click',()=>{input.value='';topic.value=status.value=kind.value=year.value='all';sort.value='updated';changed();});
  for(const [id,delta] of [['paper-prev',-1],['paper-next',1]])$(id).addEventListener('click',()=>{page+=delta;resetHash();update();list.scrollIntoView({block:'start'});});
- window.addEventListener('hashchange',()=>{try{target=decodeURIComponent(location.hash.slice(1));}catch(_){target='';}if(target){input.value='';topic.value=status.value=kind.value=year.value='all';update(true);}});
- document.querySelector('.paper-filter').hidden=false;
+ window.addEventListener('hashchange',()=>{try{target=decodeURIComponent(location.hash.slice(1));}catch(_){target='';}if(target&&entries.some(e=>e.a.id===target)){input.value='';topic.value=status.value=kind.value=year.value='all';update(true);}});
+ input.closest('.paper-filter').hidden=false;
  if(target&&entries.some(e=>e.a.id===target)){input.value='';topic.value=status.value=kind.value=year.value='all';}
  update(true);
+ if(collections.length&&$('views')){
+  const byId=new Map(entries.map(e=>[e.a.id,e]));
+  const panes=[$('all-pane'),$('series-pane')],tabs=[...document.querySelectorAll('.v9-tabs a')];
+  const search=$('series-search'),groups=$('series-groups');
+  const make=(parent,tag,text,cls)=>{
+    const el=document.createElement(tag);if(cls)el.className=cls;
+    if(text)el.textContent=text;parent.append(el);return el;
+  };
+  const sections=[],pane=$('series-pane');
+  let previous=null;
+  const back=page=>{
+    const a=make(page,'a','Back to Research Series','area-return');
+    a.href='#series';
+  };
+  for(const group of collections){
+    const box=make(groups,'a','','area-row'),summary=box;
+    const hash='#series/'+normal(group.name).replace(/[^a-z0-9]+/g,'-');
+    box.href=hash;
+    const page=make(pane,'section','','area-page');
+    page.hidden=true;
+    back(page);
+    const heading=make(page,'h2',group.name);
+    heading.tabIndex=-1;
+    make(summary,'span',group.name);
+    const count=make(summary,'span','','meta');
+    const intro=make(page,'p',group.overview);
+    const blocks=new Map();
+    for(const s of group.items){
+      const theme=s.theme||'';
+      for(const id of s.ids){
+        const e=byId.get(id);if(!e)continue;
+        if(!blocks.has(theme)){
+          const section=make(page,'section');
+          if(theme)make(section,'h3',theme);
+          blocks.set(theme,{section,ol:make(section,'ul'),rows:[]});
+        }
+        const block=blocks.get(theme),li=make(block.ol,'li');
+        const link=make(li,'a',e.title.replace(/\\\\and /g,' and '),'math-content');
+        link.href=e.a.querySelector('h3 a')?.getAttribute('href')||'#'+e.a.id;
+        block.rows.push({li,hay:normal([group.name,theme,s.title,e.title].join(' '))});
+      }
+    }
+    if(!blocks.size){box.remove();continue;}
+    back(page);
+    const rec={box,count,blocks,page,hash,heading,intro,overview:group.overview,y:0};
+    box.addEventListener('click',()=>{rec.y=window.scrollY;});
+    sections.push(rec);
+  }
+  const narrow=()=>{
+    const words=normal(search.value).trim().split(/\s+/).filter(Boolean);
+    let total=0,n=0;
+    for(const {box,count,blocks} of sections){
+      let num=0;
+      for(const {section,rows} of blocks.values()){
+        let visible=0;
+        for(const {li,hay} of rows){
+          li.hidden=!words.every(w=>hay.includes(w));
+          if(!li.hidden)visible++;
+        }
+        num+=visible;section.hidden=!visible;
+      }
+      count.textContent=num+(num===1?' paper':' papers');
+      box.hidden=num===0;
+      if(num)n++;total+=num;
+    }
+    $('series-count').textContent=total?n+(n===1?' research area':' research areas')+' · '+total+(total===1?' paper':' papers'):'No matching papers.';
+  };
+  search.oninput=narrow;narrow();
+  const switchView=()=>{
+    const current=sections.find(s=>s.hash===location.hash);
+    const tab=current||location.hash==='#series'?1:0;
+    groups.hidden=!!current;pane.querySelector('.series-toolbar').hidden=!!current;
+    for(const s of sections)s.page.hidden=s!==current;
+    document.querySelector('.page-intro').hidden=!!current;
+    document.querySelector('.v9-tabs').hidden=!!current;
+    panes.forEach((el,i)=>{el.hidden=i!==tab;tabs[i].removeAttribute('aria-current');});
+    tabs[tab].setAttribute('aria-current','page');
+    if(current){
+      current.intro.textContent=current.overview;
+      if(search.value.trim())current.intro.textContent+=' Showing results for “'+search.value.trim()+'”.';
+      current.heading.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }else if(tab&&previous){
+      const old=previous;
+      old.box.focus({preventScroll:true});
+      requestAnimationFrame(()=>{
+        if(location.hash!=='#series')return;
+        window.scrollTo(0,old.y);
+        const r=old.box.getBoundingClientRect();
+        if(r.top<0||r.bottom>innerHeight)old.box.scrollIntoView({block:'center'});
+      });
+    }else if(tab||location.hash==='#all')window.scrollTo(0,0);
+    previous=current;
+  };
+  $('views').hidden=false;
+  window.addEventListener('hashchange',switchView);
+  switchView();
+ }
+
 }
 const bibEscape = s => String(s || '').replace(/[\\{}%&#_$]/g, ch => '\\'+ch).replace(/\s+/g,' ').trim();
 for (const box of document.querySelectorAll('[data-bibtex]')) {

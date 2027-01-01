@@ -14,6 +14,8 @@ permalink: /papers-data.json
     "paper_id": {{ record.paper_id | jsonify }},
     "version_number": {{ record.version_number | jsonify }},
     "release_date": {{ record.release_date | date: "%Y-%m-%d" | jsonify }},
+    "research_area": {{ record.research_area | default: "" | jsonify }},
+    "research_series": {{ record.research_series | default: "" | jsonify }},
     "title": {{ record.title | jsonify }},
     "subjects": {{ record.subjects | jsonify }},
     "author_names": {{ record.author_names | jsonify }},

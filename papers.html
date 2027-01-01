@@ -2,4 +2,17 @@
 layout: null
 permalink: /papers.html
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Papers | Yangcheng Li (李阳成)</title><meta name="description" content="Browse mathematical research papers, publications and preprints by Yangcheng Li and collaborators."><link rel="canonical" href="https://liyc-math.github.io/papers.html"><link rel="stylesheet" href="/assets/archive.css">{% include v7-math.html %}</head><body class="no-math">{% include v7-nav.html %}<main class="wrap library-main"><div class="page-intro"><p class="eyebrow">Research archive</p><h1>Papers</h1><p class="intro">Publications, preprints and research manuscripts.</p></div>{% include paper-catalog.html %}</main>{% include v7-footer.html %}<script src="/assets/archive.js" defer></script>{% include analytics.html %}</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Papers | Yangcheng Li (李阳成)</title><meta name="description" content="Browse mathematical research papers, publications and preprints by Yangcheng Li and collaborators."><link rel="canonical" href="https://liyc-math.github.io/papers.html"><link rel="stylesheet" href="/assets/archive.css">{% include v7-math.html %}</head><body class="no-math">{% include v7-nav.html %}<main class="wrap library-main"><div class="page-intro"><p class="eyebrow">Research archive</p><h1>Papers</h1><p class="intro">Publications, preprints and research manuscripts.</p></div><div id="views" hidden>
+<div class="v9-tabs" role="group" aria-label="Browse papers">
+<a href="#all" aria-current="page">All Papers</a>
+<a href="#series">Research Series</a>
+</div>
+<div id="series-pane" hidden>
+<div class="series-toolbar">
+<span class="meta" id="series-count" role="status"></span>
+<input type="search" id="series-search" aria-label="Search areas and papers" placeholder="Search areas and papers…" autocomplete="off">
+</div>
+<div id="series-groups"></div>
+</div>
+</div>
+<div id="all-pane">{% include paper-catalog.html %}</div><script type="application/json" id="series-data">{{ site.data['research-series'] | jsonify | replace: '<', '\u003c' }}</script></main>{% include v7-footer.html %}<script src="/assets/archive.js" defer></script>{% include analytics.html %}</body></html>

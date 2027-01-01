@@ -1,0 +1,869 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-31",
+  "areas": [
+    {
+      "name": "结构实现与代数生成",
+      "name_en": "Structural Realizability and Algebraic Generation",
+      "series": [
+        {
+          "name": "点谱与内在维数",
+          "name_en": "Point Spectra and Intrinsic Dimension",
+          "intro": "从哪些扩域上存在解，能读出多少几何信息？先建立内在维数和恢复深度，再比较观测层次，最后考察给定记录能否唯一确定对象。",
+          "intro_en": "Which geometric features can be recovered by knowing the extensions over which a scheme has points? Start with dimension and detection depth, then compare observation regimes and uniqueness.",
+          "reading": [
+            "minimal-types-and-intrinsic-dimension-of-structural-realizability",
+            "recovery-depth-and-intrinsic-dimension-of-point-spectra",
+            "observational-hierarchy-and-information-loss-in-structural-realizability",
+            "inverse-problems-and-unique-recovery-in-structural-realizability"
+          ],
+          "theme": "Realizability and dimension",
+          "id": "A01S01"
+        },
+        {
+          "name": "点谱蕴含的可表达性",
+          "name_en": "Expressibility of Implications between Point Spectra",
+          "intro": "两个有点条件之间的蕴含何时有有限表示？先对读低维正面结果与曲面目标上的障碍，再看嵌套深度如何改变判定难度。",
+          "intro_en": "Compare finite descriptions of implications for low-dimensional targets with obstructions for surface targets. The final paper examines how nesting affects decidability.",
+          "reading": [
+            "finite-expressibility-of-implication-and-difference-for-point-spectra",
+            "relative-implication-for-point-spectra-over-the-rational-numbers",
+            "implication-depth-and-finite-representability-of-point-predicates"
+          ],
+          "theme": "Realizability and dimension",
+          "id": "A01S02"
+        },
+        {
+          "name": "典范维数的不可判定性",
+          "name_en": "Undecidability of Canonical Dimension",
+          "intro": "先让参数在同一个光滑射影族中变化，再固定簇而改变二次数域。两种构造展示了判定典范维数的困难分别可以来自哪里。",
+          "intro_en": "Vary a fiber in a fixed family, then vary the ground field of a fixed variety. These two constructions isolate different sources of undecidability for canonical dimension.",
+          "reading": [
+            "undecidable-canonical-dimension-in-a-fixed-smooth-projective-family",
+            "canonical-dimension-and-recovery-depth-of-a-fixed-variety-over-number-fields"
+          ],
+          "theme": "Realizability and dimension",
+          "id": "A01S03"
+        },
+        {
+          "name": "代数生成长度的增长界",
+          "name_en": "Bounds and Growth Types for Generation Length",
+          "intro": "从长度随维数、余维数的变化出发，研究生成元数和无界增长的下界。最后两篇分别问哪些增长型能够实现，以及能否从恒等式识别增长型。",
+          "intro_en": "Begin with length profiles and sharp bounds on generators and unbounded growth. The last two papers distinguish realizing a growth type from deciding it from identities.",
+          "reading": [
+            "foundations-of-structural-generation-length-profiles-quotient-bounds-and-exponential-growth-rates",
+            "optimal-generator-bounds-for-algebraic-generation",
+            "the-sharp-lower-bound-for-unbounded-generation-length",
+            "power-and-stretched-exponential-spectra-for-algebra-length",
+            "undecidable-growth-of-generation-length-in-nonassociative-algebras"
+          ],
+          "theme": "Generation and growth",
+          "id": "A01S04"
+        },
+        {
+          "name": "代数增长率的实现",
+          "name_en": "Realizing Growth Rates in Algebras",
+          "intro": "先看增长率的一般实现，再分别限制运算个数、恒等式次数和底域特征，比较在不同约束下还可能出现哪些增长率。",
+          "intro_en": "How freely can growth rates be prescribed? Compare general realizations with constraints on the number of products, the degree of identities and the characteristic.",
+          "reading": [
+            "realization-of-arbitrary-growth-rates-and-universal-critical-spectra",
+            "irrational-critical-growth-rates-for-one-binary-product",
+            "degree-six-identities-and-growth-bases-of-unbounded-algebraic-degree",
+            "growth-rate-spectra-across-characteristics"
+          ],
+          "theme": "Generation and growth",
+          "id": "A01S05"
+        },
+        {
+          "name": "临界核心的结构与选择",
+          "name_en": "Critical Cores of Algebraic Growth",
+          "intro": "从临界核心的存在和合并规律进入刚性与有限基问题。最后分两路，分别检验数值数据能否识别临界性，以及算法能否选出核心。",
+          "intro_en": "Trace critical cores from existence and rigidity to finite bases. The final papers ask whether numerical profiles detect criticality and whether cores can be selected effectively.",
+          "reading": [
+            "growth-laws-and-the-existence-of-critical-cores-in-algebraic-generation",
+            "rigidity-and-representations-of-critical-cores-in-algebraic-generation",
+            "finite-bases-and-critical-cores-of-algebra-generation",
+            "projective-critical-spectra-of-algebra-generation",
+            "the-exact-computational-cost-of-selecting-a-critical-core"
+          ],
+          "theme": "Generation and growth",
+          "id": "A01S06"
+        }
+      ],
+      "independent": [
+        "bounded-degree-recognition-of-intermediate-fields",
+        "recovering-multilinear-identities-from-generation-length"
+      ],
+      "overview": "How much of a structure can be recovered from its realizations, and how quickly can an algebra grow from a set of generators?",
+      "id": "A01"
+    },
+    {
+      "name": "观测、重构与相容性",
+      "name_en": "Observation, Reconstruction and Compatibility",
+      "series": [
+        {
+          "name": "自适应查询与可靠识别",
+          "name_en": "Adaptive Queries and Reliable Identification",
+          "intro": "前两篇比较共同答案与精确识别下自适应查询的价值。后两篇加入错误，分别考察全局错误预算和固定查询族中的多次谎报。",
+          "intro_en": "Compare the value of adaptive queries for finding a common answer and for exact identification. Then introduce a global error budget or repeated lies within a fixed query family.",
+          "reading": [
+            "foundations-of-observation-and-reconstruction-of-mathematical-structures",
+            "the-value-of-adaptive-information-in-exact-identification",
+            "common-answers-and-local-obstructions-in-robust-reconstruction",
+            "adaptive-search-with-many-lies-and-a-fixed-query-family"
+          ],
+          "theme": "Identification and reconstruction",
+          "id": "A02S01"
+        },
+        {
+          "name": "轨道重构的查询成本",
+          "name_en": "Query Costs of Orbit Reconstruction",
+          "intro": "在群作用下如何恢复一个未知对象的轨道？先看无误差所需的轮数，再考察面对对抗错误时发现有效信息的代价。",
+          "intro_en": "How much information is needed to recover an orbit? Compare round complexity without errors with the cost of discovery under adversarial errors.",
+          "reading": [
+            "round-complexity-of-orbit-reconstruction",
+            "discovery-costs-for-orbit-reconstruction-with-adversarial-errors"
+          ],
+          "theme": "Identification and reconstruction",
+          "id": "A02S02"
+        },
+        {
+          "name": "从穿孔记录重构线性码",
+          "name_en": "Reconstructing Linear Codes from Puncturings",
+          "intro": "先问哪些不同的码会产生同样的穿孔记录，再问要允许一定的识别冗余，预先选取坐标集的成本会怎样变化。",
+          "intro_en": "First examine which codes can share puncturing records. Then ask how much a predetermined query system costs when distinct codes must disagree on several answers.",
+          "reading": [
+            "universal-reconstruction-fibers-of-punctured-linear-codes",
+            "one-sided-cost-limits-for-reconstructing-linear-codes-from-coordinate-projections"
+          ],
+          "theme": "Identification and reconstruction",
+          "id": "A02S03"
+        },
+        {
+          "name": "局部输运与 Wasserstein 半径",
+          "name_en": "Wasserstein Radii from Local Transport Data",
+          "intro": "局部输运信息能把整体半径控制到多准？先看原测度上的查询，再比较允许混合查询时，维数和查询比例如何改变误差界。",
+          "intro_en": "How accurately do local transport data determine a global radius? Compare queries on the original measures with mixtures, tracking the roles of dimension and query size.",
+          "reading": [
+            "wasserstein-radii-from-local-transport-costs",
+            "a-dimension-threshold-for-wasserstein-radii-from-mixture-queries"
+          ],
+          "theme": "Transport and extension",
+          "id": "A02S04"
+        },
+        {
+          "name": "有限 Lipschitz 延拓",
+          "name_en": "Finite Lipschitz Extension Problems",
+          "intro": "从有限数据能否达到最优延拓常数，转向有限图上多少边界值足以见证不可延拓。两篇分别处理最优值的取得和不可行性的检测。",
+          "intro_en": "Study two questions about finite extension data. When is the optimal Lipschitz constant attained, and how many boundary values can witness infeasibility on a finite graph?",
+          "reading": [
+            "attainment-in-finite-lipschitz-extension-problems-and-intersections-of-three-balls",
+            "sharp-boundary-testing-bounds-for-lipschitz-extensions-on-finite-graphs"
+          ],
+          "theme": "Transport and extension",
+          "id": "A02S05"
+        },
+        {
+          "name": "高阶投影相容障碍",
+          "name_en": "Higher-Order Obstructions to Projection Compatibility",
+          "intro": "从局部投影通过检验而整体仍不相容的例子出发，先处理正规商群，再看一般传递作用，最后考察指定分块商时障碍如何分层。",
+          "intro_en": "Study what local projection tests miss, first for normal quotients, then for general transitive actions and prescribed filtrations of block quotients.",
+          "reading": [
+            "foundations-of-projection-compatibility",
+            "complete-realization-and-minimal-size-of-higher-compatibility-obstructions",
+            "intrinsic-structure-and-degree-spectrum-classification-of-compatibility-obstructions",
+            "intrinsic-realization-of-prescribed-split-quotients-and-obstruction-filtrations"
+          ],
+          "theme": "Projection compatibility",
+          "id": "A02S06"
+        },
+        {
+          "name": "有限次直积的整数边缘分布",
+          "name_en": "Integer Marginals on Finite Subdirect Products",
+          "intro": "先用带符号整数边缘分布研究点分离，再研究多组边缘同时匹配时的障碍。重点比较低阶检测能力与幂零类的联系。",
+          "intro_en": "Start with point separation by signed integer marginals. Then compare low-order tests with joint matching and nilpotency class.",
+          "reading": [
+            "signed-integer-marginals-and-point-separation-in-finite-subdirect-products",
+            "joint-integer-marginals-and-nilpotency-class-in-finite-subdirect-products"
+          ],
+          "theme": "Projection compatibility",
+          "id": "A02S07"
+        },
+        {
+          "name": "导出投影与同调重构",
+          "name_en": "Derived Projection Compatibility",
+          "intro": "先辨认普通投影遗漏的高阶同调，再看光滑联合像能实现哪些导出代数，最后把环境限制到仿射平面考察具体判据。",
+          "intro_en": "What homological data are lost under ordinary projection? Move from derived compatibility to realization by smooth joint images and a criterion in the affine plane.",
+          "reading": [
+            "homological-and-derived-projection-compatibility",
+            "realizing-derived-algebras-by-smooth-joint-images-at-optimal-test-size",
+            "an-affine-plane-criterion-for-derived-projection-compatibility"
+          ],
+          "theme": "Projection compatibility",
+          "id": "A02S08"
+        },
+        {
+          "name": "相容障碍的容量与拓扑",
+          "name_en": "Capacity and Topology of Compatibility Obstructions",
+          "intro": "先了解相容障碍的复形及其整同调，再固定点稳定子研究可能的容量。末篇反过来固定容量，考察持续复形能实现多丰富的同伦类型。",
+          "intro_en": "Begin with the topology of obstruction complexes. Then fix a stabilizer and vary capacity, or fix capacity and vary the homotopy type of the persistent complex.",
+          "reading": [
+            "topological-rigidity-and-integral-homology-of-compatibility-obstructions",
+            "capacity-spectra-of-transitive-actions-with-a-prescribed-point-stabilizer",
+            "stable-universality-of-persistent-complexes-at-fixed-capacity"
+          ],
+          "theme": "Projection compatibility",
+          "id": "A02S09"
+        }
+      ],
+      "independent": [
+        "arithmetic-weight-spectra-of-compatibility-obstructions",
+        "branches-and-thickening-in-reconstruction-from-projections",
+        "finite-recognition-by-coherent-amitsur-cubes",
+        "orbit-counting-and-minimum-cost-certificates-for-finite-groups",
+        "recovering-addition-and-ring-actions-from-coset-partitions",
+        "sharp-helly-numbers-for-continuous-selections"
+      ],
+      "overview": "What can local observations reveal about a whole system, and when do apparently compatible observations fail to fit together?",
+      "id": "A02"
+    },
+    {
+      "name": "数学逻辑、蕴含与证明复杂性",
+      "name_en": "Logic, Implication and Proof Complexity",
+      "series": [
+        {
+          "name": "有限域上的蕴含与检测",
+          "name_en": "Implication and Detection over Finite Fields",
+          "intro": "从 Frobenius 作用对蕴含闭包的分类入手。随后分别追问如何用码表示、在多大的扩域中能发现反例，以及哪些域控制整个蕴含关系。",
+          "intro_en": "Start with the Frobenius classification of implication closures. Explore code representations, the extension degrees needed to detect counterexamples and fields controlling implication.",
+          "reading": [
+            "a-structural-theory-of-mathematical-implications-representation-classification-and-minimal-arithmeti",
+            "universal-representation-of-mathematical-implications-by-three-dimensional-linear-codes",
+            "local-reconstruction-and-sharp-detection-degrees-for-implications-over-finite-fields",
+            "fields-controlling-polynomial-implications-over-finite-fields"
+          ],
+          "theme": "Implication and detection",
+          "id": "A03S01"
+        },
+        {
+          "name": "Horn 证明的表示成本",
+          "name_en": "Representation Costs of Horn Proofs",
+          "intro": "从证明需要多少辅助谓词开始，比较宽度约束和 Galois 对称性的影响。再分别考察多项式实现次数和所需规则数量。",
+          "intro_en": "How many auxiliary predicates does a Horn proof require? Compare width and Galois constraints, then distinguish polynomial degree from the number of rules.",
+          "reading": [
+            "how-many-auxiliary-predicates-do-horn-proofs-need",
+            "decomposition-and-the-cost-of-bounded-width-horn-proofs",
+            "a-galois-classification-of-minimum-auxiliary-counts-in-horn-proofs",
+            "realizing-horn-rules-by-polynomial-equations",
+            "exponential-size-gaps-for-horn-rule-systems-and-reconstruction-from-paired-zero-tests"
+          ],
+          "theme": "Implication and detection",
+          "id": "A03S02"
+        },
+        {
+          "name": "随机子群的可识别性",
+          "name_en": "Identifiability of Random Subgroups",
+          "intro": "同一种包含概率实验，何时能稳定恢复目标量？先求可识别区内的稳定性，再度量观测完全相同仍可能留下的最大歧义。",
+          "intro_en": "When do containment probabilities determine a target quantity? Compare sharp stability under perturbations with ambiguity under identical observations.",
+          "reading": [
+            "identifiability-and-sharp-stability-of-subgroup-containment-probabilities-in-finite-groups",
+            "worst-case-ambiguity-and-implication-testing-for-random-subgroups"
+          ],
+          "theme": "Implication and detection",
+          "id": "A03S03"
+        },
+        {
+          "name": "证明方法的选择与协作",
+          "name_en": "Method Bases and Cooperation in Proofs",
+          "intro": "从认证交互和方法基出发，区分真正协作与逐个分支选择方法。随后分别考察如何从子句恢复方法基，以及如何寻找短证明。",
+          "intro_en": "Distinguish cooperation between proof methods from choosing one method per branch. Follow the structural question of recovering method bases or the algorithmic question of finding short proofs.",
+          "reading": [
+            "structural-complexity-of-mathematical-methods-method-bases-certified-interaction-and-sparse-criteria",
+            "method-bases-and-genuine-cooperation-in-polynomial-calculus",
+            "recovering-minimal-method-bases-from-clause-structure",
+            "finding-short-proofs-with-clause-exchange-across-finite-fields"
+          ],
+          "theme": "Proof methods and complexity",
+          "id": "A03S04"
+        },
+        {
+          "name": "子句交换与同步证明宽度",
+          "name_en": "Clause Exchange and Synchronized Proof Width",
+          "intro": "先研究子句交换的先后次序，再比较同步宽度与分情况证明。末篇研究如何把局部证明汇总为整体证明，并控制宽度损失。",
+          "intro_en": "Examine the order of clause exchange, its relation to synchronized width and case analysis, and the width cost of combining local proofs.",
+          "reading": [
+            "the-order-of-clause-exchange-in-polynomial-calculus",
+            "synchronized-algebraic-width-case-rank-and-the-power-of-clause-exchange",
+            "composition-and-local-to-global-bounds-for-synchronized-algebraic-proofs"
+          ],
+          "theme": "Proof methods and complexity",
+          "id": "A03S05"
+        },
+        {
+          "name": "有限群陪集约束与域特征",
+          "name_en": "Coset Constraints and Field Characteristics",
+          "intro": "从一个实例的局部一致性和证明宽度，转向整类陪集约束需要哪些域特征。最后反过来构造满足给定域要求的实例族。",
+          "intro_en": "Move from local consistency for an instance to field requirements for a coset language. The final paper constructs instances with prescribed requirements.",
+          "reading": [
+            "local-consistency-and-proof-complexity-for-finite-group-coset-constraints",
+            "field-characteristics-for-short-proofs-of-finite-group-coset-contradictions",
+            "two-binary-coset-relations-for-prescribed-field-requirements-in-polynomial-calculus"
+          ],
+          "theme": "Proof methods and complexity",
+          "id": "A03S06"
+        },
+        {
+          "name": "多项式演算中的辅助定义",
+          "name_en": "Auxiliary Definitions in Polynomial Calculus",
+          "intro": "允许引入布尔辅助变量后，证明能缩短多少？先研究定义深度提供的构造能力，再读支持受限时仍然存在的规模下界。",
+          "intro_en": "How much do Boolean auxiliary variables help? Compare constructions controlled by definition depth with size lower bounds under support restrictions.",
+          "reading": [
+            "boolean-definition-depth-in-polynomial-calculus",
+            "size-lower-bounds-for-polynomial-calculus-with-boolean-auxiliary-variables"
+          ],
+          "theme": "Proof methods and complexity",
+          "id": "A03S07"
+        }
+      ],
+      "independent": [
+        "an-exponential-hierarchy-for-intersection-queries-on-polynomial-zero-sets",
+        "clause-exchange-between-polynomial-calculus-and-sums-of-squares",
+        "finite-sets-from-local-boolean-rules-and-exact-tests-for-missing-rows",
+        "first-order-recovery-of-successor-closures-on-the-space-of-finite-observations",
+        "first-order-truth-from-ordinal-games-with-errors",
+        "full-power-sets-and-definable-tests-over-graphs-of-histories",
+        "joint-recovery-from-modular-fixed-point-counts-on-finite-covers",
+        "sharp-bounds-for-difunctional-completion-by-reversible-operations",
+        "sharp-thresholds-for-recovering-implications-from-fixed-point-data",
+        "tseitin-refutations-and-recovery-at-critical-carving-width",
+        "two-quadratic-atoms-suffice-for-first-order-sentences-over-finite-fields"
+      ],
+      "overview": "Which observations certify an implication, and how does the choice of proof method change the cost of proving it?",
+      "id": "A03"
+    },
+    {
+      "name": "编码、有限域与秩方法",
+      "name_en": "Coding Theory, Finite Fields and Rank Methods",
+      "series": [
+        {
+          "name": "循环码与循环覆盖子空间",
+          "name_en": "Cyclic Codes and Cyclically Covering Subspaces",
+          "intro": "以循环码和覆盖余维的联系为起点，考察特殊参数和扩域界。随后比较 Fourier 方法的条件平均界与加性完美码给出的精确值。",
+          "intro_en": "Connect cyclic codes to covering codimension. Compare bounds for special parameters and extensions with conditional Fourier estimates and exact results from additive perfect codes.",
+          "reading": [
+            "cyclic-codes-and-cyclically-covering-subspaces-over-finite-fields",
+            "on-cyclically-covering-subspaces-of-mathbb-f-n-q",
+            "discrete-fourier-transform-approach-to-cyclically-covering-subspaces-of-mathbb-f-n-q",
+            "cyclically-covering-subspaces-and-additive-perfect-codes"
+          ],
+          "theme": "Codes and finite fields",
+          "id": "A04S01"
+        },
+        {
+          "name": "主理想 MDS 码",
+          "name_en": "Principal-Ideal MDS Codes",
+          "intro": "先用 Schur 和 Plücker 几何理解主理想码何时达到 MDS 界，再在附加约束下考察自正交性和广义 Reed–Solomon 性质。",
+          "intro_en": "Use Schur and Plücker geometry to study the MDS locus, then investigate self-orthogonality and generalized Reed–Solomon properties under additional constraints.",
+          "reading": [
+            "schur-plucker-geometry-of-the-mds-locus-for-principal-ideal-codes",
+            "self-orthogonal-mds-principal-ideal-codes"
+          ],
+          "theme": "Codes and finite fields",
+          "id": "A04S02"
+        },
+        {
+          "name": "拟阵秩插值与障碍深度",
+          "name_en": "Matroid Rank Interpolation and Obstruction Depth",
+          "intro": "指定四个子集时，哪些秩信息可以跨域保持？从四项插值及五项失效的例子出发，再用 Ingleton 不等式分析五项问题的边界。末篇转问最坏情况下要多少次秩查询才能见证不可表示。",
+          "intro_en": "Start with four prescribed subset ranks and the obstruction at five. Compare the Ingleton test with the worst-case number of rank queries needed to certify nonrepresentability.",
+          "reading": [
+            "foundations-of-quantitative-transfer-theory-obstruction-depth-covering-width-and-sharp-rank-interpol",
+            "five-rank-interpolation-and-the-ingleton-inequality",
+            "exponential-obstruction-depth-and-rank-query-complexity-for-matroid-representability"
+          ],
+          "theme": "Rank and representation",
+          "id": "A04S03"
+        },
+        {
+          "name": "拟阵秩覆盖与失真",
+          "name_en": "Matroid Rank Covers and Distortion",
+          "intro": "从精确覆盖的指数代价出发，允许失真并比较不同测试阶的阈值。末篇讨论即便没有精确多线性表示，覆盖率能否由算法判定。",
+          "intro_en": "Begin with the cost of exact covers. Introduce distortion, distinguish thresholds by test order and examine undecidability even without exact multilinear representations.",
+          "reading": [
+            "exponential-growth-of-exact-rank-covers-under-arbitrary-mixing",
+            "distortion-rates-and-two-thresholds-for-rank-covers-under-arbitrary-mixing",
+            "strict-separation-of-covering-thresholds-at-every-prescribed-finite-order",
+            "undecidable-covering-rates-for-matroids-without-exact-multilinear-representations"
+          ],
+          "theme": "Rank and representation",
+          "id": "A04S04"
+        },
+        {
+          "name": "信息与线性秩不等式的复杂度",
+          "name_en": "Complexity of Information and Linear Rank Inequalities",
+          "intro": "两篇从不同尺度衡量不等式的复杂度。先数合并同类项后的内部正项，再考察变量数形成的严格层级。两个阈值不可互换。",
+          "intro_en": "Compare two measures of inequality complexity, the number of positive interior terms after collecting coefficients and the number of variables required.",
+          "reading": [
+            "five-positive-terms-in-information-inequalities-a-sharp-threshold-and-a-four-variable-reduction",
+            "an-exact-variable-hierarchy-for-information-and-linear-rank-inequalities"
+          ],
+          "theme": "Rank and representation",
+          "id": "A04S05"
+        }
+      ],
+      "independent": [
+        "an-ideal-theoretic-converse-theorem-for-gauss-sums-in-prime-degree-extensions-of-prime-fields",
+        "an-inverse-theorem-for-graph-multicoloring-with-several-demands",
+        "comparing-rank-three-matroid-representability-over-all-fields",
+        "critical-restricted-sumsets-at-the-boundary-lvert-a-rvert-lvert-b-rvert-p",
+        "cyclic-projective-orbits-on-rational-normal-curves-and-mds-codes",
+        "frobenius-profiles-of-polynomial-multiple-mrd-codes",
+        "generalized-hamming-weights-and-reconstruction-of-pl-ucker-extension-codes",
+        "mds-codes-containing-a-fixed-subcode-over-finite-field-extensions",
+        "preserving-all-multichromatic-numbers-on-cayley-expanders-of-logarithmic-girth",
+        "quadratic-hulls-of-mds-arcs-and-the-ball-pepe-projection-conjecture",
+        "three-subspace-interpolation-for-q-matroids",
+        "universal-dimension-spectra-and-undecidable-periods-of-multilinear-matroid-representations",
+        "universality-and-sharp-dimension-bounds-for-hamming-weight-sets",
+        "universality-and-singularities-of-rank-two-q-matroid-realization-spaces",
+        "universality-of-transfer-complexes-exact-coordinate-lifts-and-local-global-separation"
+      ],
+      "overview": "How do field choice and limited rank information constrain the codes and matroids we can construct?",
+      "id": "A04"
+    },
+    {
+      "name": "量子理论重构与量子信息",
+      "name_en": "Quantum Reconstruction and Quantum Information",
+      "series": [
+        {
+          "name": "纯化与量子重构",
+          "name_en": "Purification and Quantum Reconstruction",
+          "intro": "从精确纯化出发，用反例检验仅有稠密纯化的局限，再看附加条件如何恢复复量子结构。末两篇分别考察成对解码和固定探针能把纯化要求减弱到什么程度。",
+          "intro_en": "Compare exact and dense purification through counterexamples and reconstruction theorems. Then examine how pairwise decoding and a fixed probe change the preparation assumptions.",
+          "reading": [
+            "quantum-reconstruction-from-ordinary-purification-convertibility",
+            "dense-purification-and-the-limits-of-quantum-reconstruction",
+            "quantum-reconstruction-from-dense-purification-and-pure-state-transitivity",
+            "from-pairwise-decoding-to-purification-and-quantum-theory",
+            "a-sharp-rank-four-threshold-for-quantum-reconstruction-with-a-fixed-probe"
+          ],
+          "theme": "Foundations of quantum theory",
+          "id": "A05S01"
+        },
+        {
+          "name": "局部层析的操作判据",
+          "name_en": "Operational Tests for Local Tomography",
+          "intro": "先区分保留和替换物理载体，再比较有限经典容量和相干路由各自如何检验局部层析。两条路线的校准与参考系统要求不同。",
+          "intro_en": "Distinguish retaining a carrier from replacing it. Compare classical capacity and coherent routing as tests of local tomography under different calibration assumptions.",
+          "reading": [
+            "quantum-instruments-before-local-tomography-retaining-and-replacing-physical-carriers",
+            "finite-classical-capacity-and-local-tomography",
+            "coherent-routing-and-local-tomography"
+          ],
+          "theme": "Foundations of quantum theory",
+          "id": "A05S02"
+        },
+        {
+          "name": "可逆轨道与量子态空间",
+          "name_en": "Reversible Orbits and Quantum State Spaces",
+          "intro": "一条可逆轨道能否决定态空间？先看无限轨道给出的充分条件，再看低维时能否去掉这一要求以及七维出现的反例。",
+          "intro_en": "When can one reversible orbit determine a state space? Examine the infinite-orbit condition, its removal in low dimension and a seven-dimensional counterexample.",
+          "reading": [
+            "quantum-state-spaces-from-a-single-reversible-orbit-on-two-copies",
+            "quantum-reconstruction-without-assuming-an-infinite-orbit-a-sharp-boundary-in-real-dimension-seven"
+          ],
+          "theme": "Foundations of quantum theory",
+          "id": "A05S03"
+        },
+        {
+          "name": "重放实验与预测优势",
+          "name_en": "Replay Tests and Prediction Advantage",
+          "intro": "在两个拷贝上重放同一串等待与交换操作。先看重放信号如何揭示联合态的参数，再把问题表述为对探测信号的预测能否严格改善。",
+          "intro_en": "Replay a random sequence of waits and swaps on two copies. Compare a signal revealing joint-state parameters with a test based on strict prediction advantage.",
+          "reading": [
+            "quantum-reconstruction-from-a-clock-a-swap-and-a-replay-test",
+            "quantum-reconstruction-from-a-strict-prediction-advantage"
+          ],
+          "theme": "Interactions and dynamics",
+          "id": "A05S04"
+        },
+        {
+          "name": "局部响应与基本相互作用",
+          "name_en": "Local Response and Elementary Interactions",
+          "intro": "从一对系统短时间内的响应推断量子结构。先用局部响应表的曲率检验可见运动，再看联合探测器的导数能补充哪些局部信号。",
+          "intro_en": "Probe quantum structure through the early motion of two systems. Compare curvature in local response data with derivatives measured by joint detectors.",
+          "reading": [
+            "zero-curvature-of-a-local-response-table-selects-complex-quantum-state-spaces",
+            "quantum-reconstruction-from-one-elementary-interaction"
+          ],
+          "theme": "Interactions and dynamics",
+          "id": "A05S05"
+        },
+        {
+          "name": "物理交换与隐藏自由度",
+          "name_en": "Physical Exchange and Hidden Degrees of Freedom",
+          "intro": "先看隐藏维数如何迫使物理交换经过更长的路径，再利用交换的表示结构研究纯态能否相互转换。后篇在二体层析等假设下检验更高阶的隐藏信息。",
+          "intro_en": "Study how hidden dimensions lengthen physical exchanges. Then use the exchange representation to test for hidden information through pure-state comparison.",
+          "reading": [
+            "quantum-reconstruction-from-a-short-exchange",
+            "pure-state-incomparability-and-local-tomography"
+          ],
+          "theme": "Interactions and dynamics",
+          "id": "A05S06"
+        },
+        {
+          "name": "能量守恒与量子重构",
+          "name_en": "Energy Conservation and Quantum Reconstruction",
+          "intro": "先看共享端点的相互作用怎样受到守恒律约束，再分析碰撞后系统的返回或替换需要满足什么条件。两条路线各有额外假设。",
+          "intro_en": "Compare conservation on overlapping bonds with return or replacement after collisions. Each reconstruction requires specific assumptions beyond conservation.",
+          "reading": [
+            "energy-conservation-on-overlapping-bonds-and-the-complex-quantum-state-space",
+            "quantum-reconstruction-from-energy-conservation-and-physical-replacement"
+          ],
+          "theme": "Interactions and dynamics",
+          "id": "A05S07"
+        },
+        {
+          "name": "量子导引与仪器模拟",
+          "name_en": "Steering and Instrument Simulation",
+          "intro": "先限制导引结果的数量，比较实际仪器与闭包中的实现。再允许误差及带成功标记的模拟，追问哪些结论仍然成立。",
+          "intro_en": "First limit the number of steering outcomes. Then allow errors and heralded simulation, distinguishing actual instruments from operations available only in the closure.",
+          "reading": [
+            "how-many-steering-outcomes-determine-all-quantum-instruments",
+            "steering-errors-and-heralded-simulation-in-quantum-reconstruction"
+          ],
+          "theme": "Measurement and inference",
+          "id": "A05S08"
+        },
+        {
+          "name": "破坏性测量的资源成本",
+          "name_en": "Resources for Destructive Measurements",
+          "intro": "先看两次破坏性测量如何实现量子仪器和两轮传输。再以七端口基例为起点，考察增加轮数如何把最少端口降到六个、五个。",
+          "intro_en": "Start with instruments built from two destructive measurements. Use the seven-port case to see how additional rounds reduce the minimum port count to six and then five.",
+          "reading": [
+            "exact-quantum-instruments-with-two-destructive-measurements",
+            "measurement-depth-and-port-counts-for-exact-quantum-transmission"
+          ],
+          "theme": "Measurement and inference",
+          "id": "A05S09"
+        },
+        {
+          "name": "从静态数据预测量子动力学",
+          "name_en": "Predicting Quantum Dynamics from Static Data",
+          "intro": "先在已知子系统时研究边缘阶数和沿链校准的代价。再用双拷贝制备识别隐藏子系统，最后研究坐标未知时预测动力学所需的样本数。",
+          "intro_en": "With known sites, study marginal order and calibration along a chain. With hidden sites, recover subsystem structure from two-copy data and investigate sample costs for prediction.",
+          "reading": [
+            "optimal-marginal-order-for-learning-two-body-hamiltonians-from-stationary-states",
+            "distance-laws-for-predicting-quantum-dynamics-from-stationary-states",
+            "recovering-hidden-quantum-subsystems-from-two-copy-preparation-moments",
+            "predicting-quantum-dynamics-from-static-data-with-hidden-subsystems"
+          ],
+          "theme": "Measurement and inference",
+          "id": "A05S10"
+        }
+      ],
+      "independent": [
+        "optimal-conversion-of-quantum-purifications-and-the-fidelity-induced-t-metric",
+        "optimal-memory-bounds-for-heralded-quantum-gate-programming",
+        "quantum-reconstruction-from-two-probability-tables"
+      ],
+      "overview": "Which physical assumptions recover quantum theory, and what can measurements reveal about hidden quantum structure?",
+      "id": "A05"
+    },
+    {
+      "name": "数论与丢番图几何",
+      "name_en": "Number Theory and Diophantine Geometry",
+      "series": [
+        {
+          "name": "多边形数方程的无穷解",
+          "name_en": "Infinite Families of Solutions for Polygonal Numbers",
+          "intro": "先研究两种多边形数的线性组合何时取平方值，再追问如何反复取得平方值。末篇用更一般的参数方向处理含交叉项的方程。",
+          "intro_en": "When do linear combinations of polygonal numbers repeatedly take square values? Follow the constructions to more general equations with cross terms.",
+          "reading": [
+            "the-linear-combination-of-two-polygonal-numbers-is-a-perfect-square",
+            "linear-combinations-of-two-polygonal-numbers-that-take-infinitely-often-a-square-value",
+            "a-diophantine-equation-about-polygonal-numbers"
+          ],
+          "theme": "Diophantine equations and geometric rigidity",
+          "id": "A06S01"
+        },
+        {
+          "name": "圆内接多边形的算术刚性",
+          "name_en": "Arithmetic Rigidity of Cyclic Polygons",
+          "intro": "由边长与面积能恢复哪些对角线信息？先读凸圆内接多边形的域等式，再考察实闭链与非凸情形中的失效例子。",
+          "intro_en": "What diagonal data follow from side lengths and area? Start with convex cyclic polygons and examine where arithmetic rigidity breaks down for nonconvex closed chains.",
+          "reading": [
+            "arithmetic-rigidity-of-cyclic-polygons-and-the-buchholz-macdougall-conjectures",
+            "arithmetic-and-algebraic-rigidity-of-cyclic-polygons-and-closed-chains-the-buchholz-macdougall-conje"
+          ],
+          "theme": "Diophantine equations and geometric rigidity",
+          "id": "A06S02"
+        }
+      ],
+      "independent": [
+        "theta-triangle-and-omega-parallelogram-pairs-with-areas-and-perimeters-in-certain-proportions",
+        "g-f-points-on-q-algebraic-varieties",
+        "a-note-on-the-diophantine-equation-x-k-1-y-k-1-2-z-k-1",
+        "first-failures-and-sharp-hasse-defects-for-separable-additive-polynomials",
+        "mahler-measures-and-the-lehmer-problem-congruence-barriers-galois-rigidity-and-accumulation-spectra",
+        "on-an-elliptic-curve-involving-pairs-of-triangles-and-special-quadrilaterals",
+        "on-certain-diophantine-equations-concerning-the-areas-and-perimeters-of-rational-triangles",
+        "on-the-integer-solutions-of-the-diophantine-equation-x-y-z-2-xyw",
+        "primitive-pythagorean-triangles-with-sides-of-certain-forms",
+        "rank-bounds-for-quadratic-products-of-logarithms-of-algebraic-numbers",
+        "rational-distance-extensions-low-genus-curves-and-hyperbolicity-of-distance-surfaces",
+        "rational-right-triangle-tripleswith-special-linear-relationship-of-areas-and-perimeters",
+        "rational-triangle-pairs-and-cyclic-quadrilateral-pairs-with-areas-and-perimeters-in-certain-proporti",
+        "the-arithmetic-geometry-of-square-sided-heron-triangles"
+      ],
+      "overview": "When do arithmetic equations admit infinitely many solutions, and which geometric quantities determine one another?",
+      "id": "A06"
+    },
+    {
+      "name": "算术几何、代数几何与交换代数",
+      "name_en": "Arithmetic Geometry, Algebraic Geometry and Commutative Algebra",
+      "series": [
+        {
+          "name": "扩域上的有理点分布",
+          "name_en": "Rational Points over Extensions of Number Fields",
+          "intro": "固定数域后，哪些扩域能让一个簇获得有理点？先按扩域次数研究可解性，再按域本身考察有限例外集和所有真代数扩域上都有稠密点的极端情形。",
+          "intro_en": "Which extensions of a number field give a variety rational points? Compare degree sets with finite exceptional sets and density over every proper algebraic extension.",
+          "reading": [
+            "degrees-of-extensions-with-rational-points-and-the-brauer-manin-obstruction",
+            "rational-points-over-all-proper-algebraic-extensions-of-a-number-field"
+          ],
+          "theme": "Rational points and algebraic cycles",
+          "id": "A07S01"
+        },
+        {
+          "name": "K3 曲面幂的 Frobenius 关系与代数循环",
+          "name_en": "Frobenius Relations and Cycles on Powers of K3 Surfaces",
+          "intro": "先读 Tate 问题的有限检测，再看背后的关系格与符号图。随后可按问题选读几何 Picard 数 16、Murre 猜想或 Parshin 猜想。有限检测与特定秩的结论各有范围。",
+          "intro_en": "Begin with finite detection for Tate classes and the relation lattices behind it. Then choose the Picard number 16 case, Murre’s conjectures or the Parshin problem.",
+          "reading": [
+            "frobenius-relation-lattices-and-finite-detection-of-the-tate-conjecture-for-powers-of-k3-surfaces",
+            "frobenius-relation-lattices-signed-graphs-and-exceptional-tate-classes-on-powers-of-k3-surfaces-over",
+            "the-tate-conjecture-for-all-powers-of-k3-surfaces-of-geometric-picard-number-16",
+            "frobenius-relation-lattices-exceptional-tate-classes-and-finite-detection-of-murre-s-conjectures-for",
+            "frobenius-relation-lattices-isotrivial-sources-and-the-parshin-conjecture-for-k3-surfaces-over-finit"
+          ],
+          "theme": "Rational points and algebraic cycles",
+          "id": "A07S02"
+        },
+        {
+          "name": "阿贝尔簇上的整 Hodge 障碍",
+          "name_en": "Integral Hodge Obstructions on Abelian Varieties",
+          "intro": "先考察单个单阿贝尔簇上一维循环类映射的余核可以有多复杂，再考察乘积中至少需要多少因子才能看见指定维数的障碍。",
+          "intro_en": "Compare the possible integral cycle class cokernels for one-cycles on a simple abelian variety with the minimum number of factors needed to detect an obstruction in a prescribed dimension.",
+          "reading": [
+            "integral-hodge-cokernels-of-one-cycles-on-simple-principally-polarized-abelian-varieties",
+            "first-failures-of-the-integral-hodge-conjecture-on-products-of-simple-abelian-varieties"
+          ],
+          "theme": "Rational points and algebraic cycles",
+          "id": "A07S03"
+        },
+        {
+          "name": "全忠实嵌入与双有理几何",
+          "name_en": "Fully Faithful Embeddings and Birational Geometry",
+          "intro": "从同维簇的导出范畴嵌入如何约束典范环和反典范环入手。第二篇保留共同的环映射结果，进一步讨论射影丛、下降与 DK 问题。",
+          "intro_en": "How does a fully faithful embedding constrain canonical and anticanonical rings? Continue to projective bundles, descent and the DK problem.",
+          "reading": [
+            "canonical-rings-and-birationality-of-derived-embeddings",
+            "derived-embeddings-and-the-dk-conjecture-projective-bundles-birational-descent-and-canonical-rigidit"
+          ],
+          "theme": "Reconstruction and birational geometry",
+          "id": "A07S04"
+        },
+        {
+          "name": "极化 Calabi–Yau 簇的重构",
+          "name_en": "Reconstructing Polarized Calabi–Yau Varieties",
+          "intro": "从带标记的 Yoneda 代数和首个高阶乘法类恢复极化簇。再对照综合篇第九节的重构方法，转向数值张量作用与无标记 Torelli 问题。",
+          "intro_en": "Recover a polarized variety from a marked Yoneda algebra and the first higher-product class. Compare Section 9 of the broader treatment before moving to numerical tensor actions and unmarked Torelli questions.",
+          "reading": [
+            "sharp-reconstruction-of-polarized-calabi-yau-varieties-from-the-first-higher-product-class",
+            "numerical-tensor-actions-derived-rigidity-and-torelli-problems-for-calabi-yau-threefolds"
+          ],
+          "theme": "Reconstruction and birational geometry",
+          "id": "A07S05"
+        },
+        {
+          "name": "正特征下的 Iitaka 次可加性",
+          "name_en": "Iitaka Subadditivity in Positive Characteristic",
+          "intro": "先在曲线底和指定算术泛纤维条件下研究次可加性与等号刚性，再转向 Frobenius 下降、联合变动和其他纤维类型。",
+          "intro_en": "Study subadditivity over curves with specified arithmetic generic fibers, including rigidity in the equality case. Then explore Frobenius descent, joint variation and other fiber types.",
+          "reading": [
+            "canonical-algebra-rigidity-and-arithmetic-iitaka-subadditivity-over-curves-in-positive-characteristi",
+            "iitaka-subadditivity-in-positive-characteristic-frobenius-descent-canonical-algebras-joint-variation"
+          ],
+          "theme": "Reconstruction and birational geometry",
+          "id": "A07S06"
+        },
+        {
+          "name": "曲线亏格界与稳定对计数",
+          "name_en": "Genus Bounds and Stable Pair Counts",
+          "intro": "先读超平面情形、极值曲线和第一堵墙，再回到联结方法与高亏格计数的整体框架。集中论述和综合论述有部分共同结果。",
+          "intro_en": "Read the hyperplane and extremal cases alongside the first stable pair wall. Return to the broader treatment for liaison and high-genus counting.",
+          "reading": [
+            "sharp-castelnuovo-bounds-and-the-first-wall-for-stable-pairs-on-complete-intersection-calabi-yau-thr",
+            "sharp-castelnuovo-bounds-liaison-and-high-genus-curve-counts-on-the-quintic-and-other-complete-inter"
+          ],
+          "theme": "Reconstruction and birational geometry",
+          "id": "A07S07"
+        },
+        {
+          "name": "Fano 簇上的 Manin 计数",
+          "name_en": "Manin Counting on Fano Varieties",
+          "intro": "先在一个终端 Fano 五维簇上核对高度、薄集与主常数，再对照更广的薄积聚和局部因子。两篇中的同一五维例子只需精读一次。",
+          "intro_en": "Check heights, thin sets and the leading constant on a terminal Fano fivefold. The broader treatment revisits the same example and examines thin accumulation and local factors.",
+          "reading": [
+            "the-leading-constant-in-manin-s-conjecture-for-a-terminal-fano-fivefold-with-transcendental-brauer-g",
+            "transcendental-brauer-groups-and-rational-points-on-terminal-fano-varieties-leading-constants-thin-a"
+          ],
+          "theme": "Arithmetic geometry",
+          "id": "A07S08"
+        },
+        {
+          "name": "椭圆曲线的扭点与 Frey–Mazur 问题",
+          "name_en": "Torsion and Frey–Mazur Problems for Elliptic Curves",
+          "intro": "先看变化的复乘曲线族在各层扭点上的分类，再看局部刚性与尖点挠点怎样限制其他情形。共同的复乘分类可跳读。",
+          "intro_en": "Begin with torsion in a moving CM family. Read the broader treatment for local rigidity and cuspidal torsion, skipping the shared CM classification if desired.",
+          "reading": [
+            "frey-mazur-for-a-moving-family-of-cm-elliptic-curves",
+            "local-rigidity-cuspidal-torsion-and-frey-mazur-type-theorems-for-elliptic-curves"
+          ],
+          "theme": "Arithmetic geometry",
+          "id": "A07S09"
+        },
+        {
+          "name": "抛物层级的 Kudla–Rapoport 交叉",
+          "name_en": "Kudla–Rapoport Intersections at Parahoric Level",
+          "intro": "先看秩四 Iwahori 层的 Fourier 归约为何留下两个初值，再读层级转移、核对偶和指定模型中的初值计算。注意区分归约与验证。",
+          "intro_en": "Why does Fourier reduction leave two initial values at Iwahori level in rank four? Continue to level transfer, kernel duality and a calculation in a specified model.",
+          "reading": [
+            "rank-four-kudla-rapoport-intersections-at-iwahori-level-fourier-reduction-and-two-initial-values",
+            "level-transfer-and-fourier-kernel-duality-for-parahoric-kudla-rapoport-intersections"
+          ],
+          "theme": "Arithmetic geometry",
+          "id": "A07S10"
+        },
+        {
+          "name": "对数联络的曲率与休眠现象",
+          "name_en": "Curvature and Dormancy of Logarithmic Connections",
+          "intro": "先在秩六正交族中看休眠除子与亏格一纤维化，再读一般曲率检测和算术障碍。综合篇中与该正交族重复的部分可作对照。",
+          "intro_en": "Study dormant divisors in a rank-six orthogonal family, then turn to the general framework for curvature detection and arithmetic obstructions.",
+          "reading": [
+            "dormant-divisors-and-genus-one-curvature-fibrations-in-a-rank-six-orthogonal-family",
+            "curvature-detection-and-arithmetic-obstructions-for-logarithmic-connections-from-spectral-polytopes"
+          ],
+          "theme": "Arithmetic geometry",
+          "id": "A07S11"
+        },
+        {
+          "name": "归一化 Lech 不等式及其稳定性",
+          "name_en": "The Normalized Lech Inequality and Stability",
+          "intro": "先建立重数与余长之间的锐界，辨认等号情形。后文从同一不等式的亏差出发，研究接近等号时阶数与 Hilbert 函数受多大约束。",
+          "intro_en": "Establish the sharp multiplicity bound and equality cases. The sequel measures how a small deficit constrains orders and Hilbert functions.",
+          "reading": [
+            "a-sharp-normalized-lech-inequality-in-all-dimensions",
+            "stability-in-the-sharp-lech-inequality-and-exact-recursions-for-maximal-multiplicity"
+          ],
+          "theme": "Local algebra and singularities",
+          "id": "A07S12"
+        },
+        {
+          "name": "稀疏 Krylov 轮廓的重构与下降",
+          "name_en": "Reconstruction and Descent for Sparse Krylov Profiles",
+          "intro": "从二元线性系的重构得到轮廓分量的正规化后，哪些函数能回到原像上？第二篇通过完备局部环、半正规化和导子追踪丢失的黏合信息。",
+          "intro_en": "After reconstructing binary linear systems and normalizing profile components, ask which functions descend. Local rings, seminormalization and conductors track the missing gluing data.",
+          "reading": [
+            "reconstruction-of-binary-linear-systems-and-profile-geometry-of-sparse-krylov-strata",
+            "descent-seminormalization-and-conductors-of-sparse-profile-images"
+          ],
+          "theme": "Local algebra and singularities",
+          "id": "A07S13"
+        }
+      ],
+      "independent": [
+        "a-single-formal-disc-test-for-morphisms-from-seminormalizations",
+        "auxiliary-factors-in-iwasawa-main-conjectures-integral-selmer-complexes-ordinary-families-and-symmet",
+        "categorical-localization-and-rigidity-in-intrinsic-homological-mirror-symmetry",
+        "closed-points-with-prescribed-completions-in-a-fixed-linear-system",
+        "conditional-minimum-degrees-of-points-on-products-of-curves",
+        "coniveau-zero-cycle-symmetry-and-motivic-realization-on-powers-of-k3-surfaces",
+        "galois-supports-of-open-subsets-and-sharp-section-bounds",
+        "horizontal-deformation-rings-and-tame-resonance-at-cm-points-of-hida-families",
+        "ind-coherent-localization-and-polarized-reconstruction-of-categorical-resolutions",
+        "minimum-geometric-genus-through-very-general-points-on-a-surface",
+        "periods-indices-and-splitting-fields-of-torsors-under-simple-jacobians",
+        "sections-over-constant-field-extensions-and-local-solubility",
+        "stabilization-and-two-asymptotic-laws-for-local-multiplicities-of-polynomial-systems",
+        "the-barth-ionescu-conjecture-on-complete-intersections"
+      ],
+      "overview": "How do algebraic and categorical invariants constrain geometry and the distribution of rational points?",
+      "id": "A07"
+    },
+    {
+      "name": "几何、分析与广义相对论",
+      "name_en": "Geometry, Analysis and General Relativity",
+      "series": [
+        {
+          "name": "时空奇性与 Sobolev 延拓",
+          "name_en": "Spacetime Singularities and Sobolev Extensions",
+          "intro": "先用综合篇辨认延拓的定义，再分别读 Rosen 型模型、分叉真空模型和球对称带电模型。重点比较各自的能量条件与正则性端点。",
+          "intro_en": "Use the overview to distinguish notions of extension. Compare energy hypotheses and regularity endpoints in Rosen models, bifurcate vacuum spacetimes and charged spherical models.",
+          "reading": [
+            "sobolev-inextendibility-at-null-and-spacelike-singularities-large-boundary-traces-optical-energy-and",
+            "sharp-sobolev-extension-spectra-and-causal-accessibility-of-weak-null-singularities",
+            "sobolev-inextendibility-and-the-sharp-endpoint-for-bifurcate-vacuum-weak-null-singularities",
+            "a-sharp-sobolev-threshold-for-strong-cosmic-censorship-in-the-two-ended-spherically-symmetric-einste"
+          ],
+          "theme": "Spacetime and singularities",
+          "id": "A08S01"
+        },
+        {
+          "name": "双环面对称真空时空的不可延拓性",
+          "name_en": "Inextendibility of T²-Symmetric Vacuum Spacetimes",
+          "intro": "从零面积刚性和经典 C² 不可延拓入手，再研究联络集中如何排除更弱正则性的延拓。在共同假设下，第二篇涵盖第一篇的全局结论。",
+          "intro_en": "Begin with zero-area rigidity and classical inextendibility. Under common hypotheses the Sobolev obstruction also excludes the classical extensions.",
+          "reading": [
+            "zero-area-rigidity-and-c-2-inextendibility-of-t-2-symmetric-vacuum-spacetimes-with-nonzero-twist",
+            "sobolev-inextendibility-and-connection-concentration-in-t-2-symmetric-vacuum-spacetimes"
+          ],
+          "theme": "Spacetime and singularities",
+          "id": "A08S02"
+        },
+        {
+          "name": "热带 Monge–Ampère 方程的可解性",
+          "name_en": "Solvability of Tropical Monge–Ampère Equations",
+          "intro": "先看局部障碍如何控制整体可解性。随后可选一般数据下的不可解性与变分缺陷，或转向热带和非阿基米德方程的比较。",
+          "intro_en": "Start with local obstructions and global solvability. Then choose between generic nonsolvability and a comparison with non-Archimedean equations.",
+          "reading": [
+            "sharp-local-obstructions-to-tropical-monge-ampere-equations-and-the-tropical-calabi-yau-conjecture",
+            "generic-nonsolvability-and-variational-defects-for-tropical-monge-ampere-equations",
+            "monge-ampere-equations-on-tropical-and-non-archimedean-spaces-solvability-variational-defects-and-re"
+          ],
+          "theme": "Geometric analysis",
+          "id": "A08S03"
+        }
+      ],
+      "independent": [
+        "divisible-codes-spin-bordism-and-the-geometry-of-four-manifolds",
+        "euler-characteristic-and-holonomy-of-closed-affine-manifolds",
+        "past-geodesic-incompleteness-and-strong-curvature-singularities-in-t-2-symmetric-vacuum-spacetimes",
+        "spin-four-manifolds-and-the-11-8-conjecture-equivariant-obstructions-geometric-fillings-sphere-confi"
+      ],
+      "overview": "How do singularities limit the extension of spacetime, and when can local geometry obstruct solutions to geometric equations?",
+      "id": "A08"
+    },
+    {
+      "name": "关系动力学与统一物理",
+      "name_en": "Relational Dynamics and Unified Physics",
+      "series": [],
+      "independent": [
+        "relational-dynamics-and-the-emergence-of-physical-structure-main-results-and-open-problems"
+      ],
+      "overview": "How might physical structure emerge from relational dynamics? The overview presents the proposed framework, its limitations and open problems.",
+      "id": "A09"
+    }
+  ]
+}
