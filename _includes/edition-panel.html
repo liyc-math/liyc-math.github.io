@@ -1,7 +1,14 @@
 {% assign meta = ed.project | default: book_meta %}
+{% if book_id == 'unification' and ed.project == nil %}{% assign meta = site.data.rd_metadata %}{% endif %}
+{% assign is_w002 = false %}
+{% if book_id == 'unification' and ed.id == 'r000002-748e90a97e21' %}
+  {% assign is_w002 = true %}
+  {% assign w002_dir = '/unification/' | append: ed.id | append: '/' %}
+  {% assign w002_pages = '386,216,671,975,1043,1064,1109,1294,901,362,668,1365,470,1839' | split: ',' %}
+{% endif %}
 {% assign count = 0 %}{% for pair in ed.files %}{% if pair[0] contains 'volume-' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
 {% assign is_qr = false %}{% if book_id == 'quantum-reconstruction' and ed.id == 'r000001-be05fb3540ee' %}{% assign is_qr = true %}{% endif %}
-<div class="edition-meta" data-title="{{ meta.title | escape }}" data-question="{{ meta.question | escape }}"><strong>{{ ed.version | escape }}</strong> · <time datetime="{{ ed.date | escape }}">{{ ed.date | date: '%B %-d, %Y' }}</time>{% if meta.volume_count > 0 %} · {{ count }} of {{ meta.volume_count }} volume{% if meta.volume_count != 1 %}s{% endif %} available{% endif %}
+<div class="edition-meta" data-title="{{ meta.title | escape }}" data-question="{{ meta.question | escape }}"><strong>{{ ed.version | escape }}</strong>{% if is_w002 %} · Second, expanded edition{% endif %} · <time datetime="{{ ed.date | escape }}">{{ ed.date | date: '%B %-d, %Y' }}</time>{% if meta.volume_count > 0 %} · {{ count }} of {{ meta.volume_count }} volume{% if meta.volume_count != 1 %}s{% endif %} available{% endif %}
   <a href="#{{ prefix }}cite">Cite this edition ↓</a>
 </div>
 {% if ed.files.guide %}<a class="inline-guide" href="{{ ed.files.guide.url | escape }}">Contents &amp; reading guide</a>{% endif %}
@@ -9,28 +16,39 @@
 <div class="reading">
   {% assign book_parts = 'overview,monograph' | split: ',' %}
   {% for part in book_parts %}{% assign f = ed.files[part] %}{% if f %}
-  {% if part == 'overview' %}{% assign label = 'Research overview' %}{% assign cover_type = 'Overview' %}{% else %}{% assign label = 'Complete monograph' %}{% assign cover_type = 'Monograph' %}{% endif %}
+  {% if part == 'overview' %}{% if is_w002 %}{% assign label = 'Theoretical overview' %}{% else %}{% assign label = 'Research overview' %}{% endif %}{% assign cover_type = 'Overview' %}{% else %}{% assign label = 'Complete monograph' %}{% assign cover_type = 'Monograph' %}{% endif %}
   <div class="reading-item {% if part == 'overview' %}light-book{% endif %}">
     {% include folio.html %}
     <div><h3><a href="{{ f.url | escape }}">{{ label }}</a></h3>
-    <p>{% if part == 'overview' %}{% if is_qr %}Nine pages on the main results, their assumptions and open questions.{% else %}An introduction to the main ideas, results and open questions.{% endif %}
-       {% elsif is_qr %}All 206 chapters in one 2,269-page PDF, with a shared index of results and proofs.{% else %}The collected manuscript in a single PDF for reading and citation.{% endif %}</p>
-    <div class="links"><a href="{{ f.url | escape }}" aria-label="Read {{ label }} PDF">Read PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></a>
-    {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a href="{{ f.url | escape }}" download aria-label="Download {{ label }}">Download</a>{% endif %}</div>
+    <p>{% if part == 'overview' %}{% if is_w002 %}For the two new volumes, start with <a href="{{ f.url | escape }}#page=46">O46–O49</a>. The final pages revisit <a href="{{ f.url | escape }}#page=80">three open problems</a>.{% elsif is_qr %}Nine pages on the main results, their assumptions and open questions.{% else %}An introduction to the main ideas, results and open questions.{% endif %}
+       {% elsif is_w002 %}All 14 volumes in one PDF, with 12,363 pages. The first twelve retain their original printed page numbers.{% elsif is_qr %}All 206 chapters in one 2,269-page PDF, with a shared index of results and proofs.{% else %}The collected manuscript in a single PDF for reading and citation.{% endif %}</p>
+    <div class="links">{% if is_w002 and part == 'monograph' %}<a href="{{ f.url | escape }}" aria-label="Download the complete monograph">Download PDF · 60 MiB{% else %}<a href="{{ f.url | escape }}" aria-label="Read {{ label }} PDF">Read PDF{% endif %} <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></a>
+    {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a href="{{ f.url | escape }}" download aria-label="Download {{ label }}">Download{% if is_w002 %} · 82 pages{% endif %}</a>{% endif %}</div>
     </div>
   </div>
   {% endif %}{% endfor %}
 </div>
 {% endif %}
+{% if is_w002 %}
+<div class="links" style="margin:1.25rem 0 .5rem;gap:.7rem 1.4rem;flex-wrap:wrap">
+  <a href="{{ w002_dir }}index.html" style="font-weight:650">Search all 14 volumes ↗</a>
+  <a href="https://github.com/liyc-math/liyc-math.github.io/releases/download/w002/Reading-w002.zip">Offline reading pack ↓</a>
+  <a href="{{ ed.files.guide.url | escape }}">Reading guide · 32 pages</a>
+</div>
+<p class="meta">For links between PDFs, unpack the reading pack and open <em>index.html</em>. Keep the files together under their original names.</p>
+{% endif %}
 {% if meta.volume_count > 0 %}<section id="{{ prefix }}volumes" class="volume-section">
   <h2>Individual volumes</h2>
+  {% if is_w002 %}
+    <p style="margin:.9em 0 1.4em;max-width:79ch">New in this edition · <a href="{{ ed.files['volume-13'].url | escape }}">Volume 13</a> follows a measurement record into the next experiment. <a href="{{ ed.files['volume-14'].url | escape }}">Volume 14</a> asks when two ways of measuring a force agree and what that agreement requires of matter and geometry.</p>
+  {% endif %}
   {% if count > 0 %}<ol class="volumes">
     {% for n in (1..meta.volume_count) %}
       {% assign num = n | append: '' %}{% if n < 10 %}{% assign num = n | prepend: '0' %}{% endif %}
       {% assign key = 'volume-' | append: num %}{% assign f = ed.files[key] %}
       {% if f %}<li id="{{ prefix }}{{ key }}">
         <a class="volume" href="{{ f.url | escape }}">
-          <span class="vol-name">Volume {{ num }} <span>PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span>
+          <span class="vol-name">Volume {{ num }} <span>{% if is_w002 %}{{ w002_pages[forloop.index0] }} pp. · {% endif %}PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span>
           <span class="vol-title">{{ f.title | default: 'Read this volume' | escape }}</span>
         </a>
         {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a class="vol-download" href="{{ f.url | escape }}" download aria-label="Download Volume {{ num }}">
@@ -45,6 +63,13 @@
   {% elsif book_id == 'unification' %}<section><h2>Research framework</h2><p>The first volumes develop the relational framework and examine quantum reconstruction. Volumes VI–X take up spacetime, matter, gauge fields and gravity. Volume XI sets out physical tests and limitations.</p></section>{% endif %}
   {% if meta.questions.size > 0 %}<section><h2>Open questions</h2>{% for sentence in meta.questions %}<p>{{ sentence | escape }}</p>{% endfor %}</section>{% endif %}
 </div>{% endif %}
+{% if is_w002 %}
+<section class="chapter-block">
+  <h2>Scope of the results</h2>
+  <p>A common microscopic realization remains open. Some calculations in Volume 13, S01 and S02, depend on inputs and certificates outside this edition. See <a href="{{ ed.files.overview.url | escape }}#page=51">O51–O53</a> and <a href="{{ ed.files.guide.url | escape }}#page=32">page 32 of the guide</a> for what can be checked from the published material.</p>
+  <p>For the locality bound, compare <a href="{{ ed.files.overview.url | escape }}#page=77">O77</a> with <a href="{{ ed.files['volume-14'].url | escape }}#page=1482">Volume 14, S10 §642, P784</a> on page 1482 (combined page 12006).</p>
+</section>
+{% endif %}
 {% if meta.papers.size > 0 %}
 <section class="chapter-block" id="{{ prefix }}related">
   <h2>Related papers</h2>
@@ -59,15 +84,32 @@
 </section>{% endif %}
 <section class="chapter-block" id="{{ prefix }}cite">
   <h2>How to cite</h2>
+  {% if is_w002 %}
+  <p>Yangcheng Li, <em>{{ meta.title | escape }}</em>, second, expanded edition (w002), 14 volumes, 1 January 2027.</p>
+  <p class="meta"><a href="{{ w002_dir }}Citation-w002.bib" download>Download BibTeX</a> · <a href="?edition={{ ed.id | escape }}#edition">Permanent link to w002</a></p>
+  {% else %}
   <p>Yangcheng Li, <em>{{ meta.title | escape }}</em>, {{ ed.version | escape }} ({{ ed.date | date: '%Y' }}). Research manuscript.</p>
   {% if ed.files.guide and is_qr == false %}<p class="meta"><a href="{{ ed.files.guide.url | escape }}" download>Download the reading guide</a></p>{% endif %}
   {% if is_qr %}<p class="meta">Theorem 158.39 begins on p. 150 of Volume XI and p. 2069 of the collected edition. The <a href="{{ ed.files.guide.url | escape }}" download>reading guide</a> lists both sets of chapter pages.</p>{% endif %}
+  {% endif %}
   <details class="bib"><summary>BibTeX</summary>
-<pre class="bibtex">@misc{Li-{{ book_id | escape }}-{{ ed.id | escape }},
+<pre class="bibtex">{% if is_w002 %}@book&#123;Li_RelationalDynamics_w002,
+  author    = &#123;Li, Yangcheng&#125;,
+  affiliation = &#123;School of Mathematical Sciences, South China Normal University&#125;,
+  email     = &#123;liyc@m.scnu.edu.cn&#125;,
+  title     = &#123;Relational Dynamics and the Emergence of Physical Structure&#125;,
+  edition   = &#123;Second, expanded edition (w002)&#125;,
+  volumes   = &#123;14&#125;,
+  year      = &#123;2027&#125;,
+  month     = jan,
+  publisher = &#123;Yangcheng Li&#125;,
+  note      = &#123;Research monograph. Edition dated 1 January 2027&#125;,
+  url       = &#123;https://liyc-math.github.io/unification.html?edition=r000002-748e90a97e21&#125;
+&#125;{% else %}@misc{Li-{{ book_id | escape }}-{{ ed.id | escape }},
   author = {Li, Yangcheng},
   title = {&#123;{{ meta.title | replace: '&', '\&' | replace: '%', '\%' | replace: '_', '\_' | escape }}&#125;},
   year = { {{- ed.date | date: '%Y' -}} },
   note = {Research manuscript, {{ ed.version | escape }}},
   url = { {{- proj_url | escape }}?edition={{ ed.id | escape }}}
-}</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+}{% endif %}</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
 </section>
