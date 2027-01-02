@@ -1,6 +1,6 @@
 <span class="folio" aria-hidden="true">
   <span class="cover-label">Yangcheng Li</span>
-  <span class="cover-title">{{ book_meta.short | escape }}</span>
-  <img src="/assets/seal-{% if book_id == 'unification' %}unity{% elsif book_id == 'quantum-reconstruction' %}quantum{% else %}math{% endif %}.svg" width="124" height="101" alt="">
+  <span class="cover-title">{% if book_id == 'observation' %}Observation &amp;<br>Reconstruction{% else %}{{ book_meta.short | escape }}{% endif %}</span>
+  <img src="{% if book_id == 'observation' %}/observation/v54/seal.svg{% else %}/assets/seal-{% if book_id == 'unification' %}unity{% elsif book_id == 'quantum-reconstruction' %}quantum{% else %}math{% endif %}.svg{% endif %}" width="124" height="101" alt="">
   <span class="cover-base">{{ cover_type | default: "Monograph" }}</span>
 </span>

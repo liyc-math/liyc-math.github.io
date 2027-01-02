@@ -158,3 +158,42 @@
  .portal .hero-links .primary-link{grid-column:1/-1;justify-self:start}
  .portal .hero-links a:not(.primary-link){font-size:14px}
 }
+
+/* Observation and Reconstruction, first web edition */
+[data-book="observation"]{--tone:#6e3347;--ground:#532133;--shine:#814055;--pale:#f4eeea}
+[data-book="observation"] .folio.or-cover{height:auto;aspect-ratio:298/421;padding:0;object-fit:cover}
+[data-book="observation"] .project-hero>img{max-width:326px;justify-self:center}
+[data-book="observation"] .project-hero{padding-bottom:30px}
+.obs-lookup{margin-top:24px;scroll-margin-top:20px}
+.obs-lookup .or-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;justify-content:space-between}
+.obs-lookup h2{font-size:clamp(23px,2.25vw,29px)}
+.obs-lookup form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;margin:14px 0}
+.obs-lookup input,.obs-lookup select,.obs-lookup button{color:var(--ink);background:#fffdfb;border:1px solid #cfc2ba;border-radius:4px;font:14px/1.55 var(--sans);padding:10px 14px;min-width:0}
+.obs-lookup form button{font-weight:570;color:var(--tone)}
+.obs-lookup .or-try{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.obs-lookup .or-try button{border:none;background:var(--pale);color:var(--tone);padding:3px 9px;font-size:13px}
+.obs-lookup button:hover{background:var(--tone);color:white}
+.obs-lookup summary{cursor:pointer;color:var(--tone);font:600 14px/1.5 var(--sans);padding:14px 0 4px}
+.obs-lookup .entry{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;font:18px/1.45 var(--serif);overflow-wrap:anywhere}
+.obs-lookup .entry span{margin-right:10px;color:var(--tone);font:620 14px/1.5 var(--sans)}
+.obs-lookup .rowlinks{display:flex;gap:8px 18px;flex-wrap:wrap;font:550 13px/1.6 var(--sans)}
+.obs-lookup .rowlinks a,.obs-lookup .or-heading a,.obs-reading a{text-decoration:underline;text-underline-offset:3px}
+.obs-lookup .or-heading a{font-size:14px}
+.obs-reading{margin:13px 0 3px;color:var(--muted);font-size:14px}
+.obs-pair{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--muted)}
+.obs-pair a{white-space:nowrap}
+.or-code{font:620 .75em/1.7 var(--sans);letter-spacing:.035em}
+@media(max-width:760px){
+ .obs-lookup form{grid-template-columns:minmax(0,1fr) auto}
+ .obs-lookup input{grid-column:1/-1;font-size:16px}
+ .obs-lookup .entry{grid-template-columns:1fr}
+ .obs-lookup .rowlinks{gap:5px 15px}
+ .obs-lookup .or-heading{display:block}
+}
+.obs-reading a{white-space:nowrap}
+.shelf-item[data-book="observation"]{--tone:#674064;--ground:#422846;--shine:#774d70}
+.shelf-item[data-book="observation"] .cover-title{font-size:12.5px;overflow-wrap:normal}
+@media(max-width:1040px){.shelf-item[data-book="observation"] .cover-title{font-size:10.8px}}
+@media(max-width:600px){.shelf-item[data-book="observation"] .cover-title{font-size:8.5px}}
+@media(max-width:375px){.shelf-item[data-book="observation"] .cover-title{font-size:7.6px}}
+@media(min-width:940px){.featured-three [data-book="observation"] .cover-title{font-size:8.2px}}

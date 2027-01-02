@@ -48,8 +48,13 @@ permalink: /
 </section>
 <section class="shelf" aria-labelledby="projects">
   <div class="shelf-title"><h2 id="projects">Research projects</h2><a class="more" href="/projects.html">All projects <span aria-hidden="true">→</span></a></div>
-  <div class="shelf-grid{% if project_dates.size >= 3 %} featured-three{% endif %}">
-  {% for stamped in project_dates limit:3 %}{% assign book_id = stamped | split: '|' | last %}{% include project-card.html %}{% endfor %}
+  <div class="shelf-grid{% if project_dates.size == 3 %} featured-three{% endif %}">
+  {% assign highlighted = '' | split: '|' %}
+  {% for stamped in project_dates limit:4 %}{% assign ident = stamped | split: '|' | last %}{% assign highlighted = highlighted | push: ident %}{% endfor %}
+  {% assign subjects = project_list | sort: 'area' | group_by: 'area' %}
+  {% for subject in subjects %}{% for ident in highlighted %}{% for item in subject.items %}{% if item.slug == ident %}
+    {% assign book_id = ident %}{% include project-card.html %}
+  {% endif %}{% endfor %}{% endfor %}{% endfor %}
   </div>
 </section>
 <section id="preprints" class="archive-strip" aria-label="Research archive">
@@ -60,7 +65,7 @@ permalink: /
 </section>
 <div class="twin-feeds">
   <section aria-labelledby="project-news"><h2 id="project-news">Project updates</h2>
-  {% for stamped in project_dates limit:3 %}
+  {% for stamped in project_dates limit:4 %}
     {% assign book_id = stamped | split: '|' | last %}{% include project-source.html %}
     <article><time datetime="{{ book_head.date | escape }}">{{ book_head.date | date: '%b %-d, %Y' }}</time>
       <h3><a href="/{{ book_id | escape }}.html#edition">{{ book_meta.short | escape }} · {{ book_head.version | escape }}</a></h3>

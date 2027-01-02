@@ -1,5 +1,11 @@
 {% assign meta = ed.project | default: book_meta %}
 {% if book_id == 'unification' and ed.project == nil %}{% assign meta = site.data.rd_metadata %}{% endif %}
+{% assign is_or54 = false %}
+{% if book_id == 'observation' and ed.id == 'r000001-1e069c2d6bba' %}
+  {% assign is_or54 = true %}
+  {% assign or_npages = '120,90,209,297,449,276,437,257,182' | split: ',' %}
+  {% assign or_refs = '2245,2245,2245,2245,2245,2246,2246,2246,2246,2246,2247,2247,2247,2247,2247' | split: ',' %}
+{% endif %}
 {% assign is_em = false %}
 {% if book_id == 'existence' and ed.id == 'r000001-b1674e477ab2' %}
   {% assign is_em = true %}
@@ -14,6 +20,7 @@
 {% assign count = 0 %}{% for pair in ed.files %}{% if pair[0] contains 'volume-' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
 {% assign is_qr = false %}{% if book_id == 'quantum-reconstruction' and ed.id == 'r000001-be05fb3540ee' %}{% assign is_qr = true %}{% endif %}
 <div class="edition-meta" data-title="{{ meta.title | escape }}" data-question="{{ meta.question | escape }}"><strong>{{ ed.version | escape }}</strong>{% if is_w002 %} · Second, expanded edition{% endif %} · <time datetime="{{ ed.date | escape }}">{{ ed.date | date: '%B %-d, %Y' }}</time>{% if meta.volume_count > 0 %} · {{ count }} of {{ meta.volume_count }} volume{% if meta.volume_count != 1 %}s{% endif %} available{% endif %}
+  {% if is_or54 %} · <span style="white-space:nowrap">Research preprint</span> &nbsp; <a href="#{{ prefix }}sections">Search 285 sections ↓</a>{% endif %}
   <a href="#{{ prefix }}cite">Cite this edition ↓</a>
 </div>
 {% if ed.files.guide %}<a class="inline-guide" href="{{ ed.files.guide.url | escape }}">Contents &amp; reading guide</a>{% endif %}
@@ -21,20 +28,22 @@
 <div class="reading">
   {% assign book_parts = 'overview,monograph' | split: ',' %}
   {% for part in book_parts %}{% assign f = ed.files[part] %}{% if f %}
-  {% if part == 'overview' %}{% if is_w002 %}{% assign label = 'Theoretical overview' %}{% else %}{% assign label = 'Research overview' %}{% endif %}{% assign cover_type = 'Overview' %}{% else %}{% assign label = 'Complete monograph' %}{% assign cover_type = 'Monograph' %}{% endif %}
+  {% if part == 'overview' %}{% if is_or54 %}{% assign label = 'Theory overview' %}{% elsif is_w002 %}{% assign label = 'Theoretical overview' %}{% else %}{% assign label = 'Research overview' %}{% endif %}{% assign cover_type = 'Overview' %}{% else %}{% assign label = 'Complete monograph' %}{% assign cover_type = 'Monograph' %}{% endif %}
   <div class="reading-item {% if part == 'overview' %}light-book{% endif %}">
-    {% include folio.html %}
+    {% if is_or54 %}<img src="/observation/v54/{{ part }}.png" class="folio or-cover" alt="" width="298" height="421" style="height:auto;padding:0">{% else %}{% include folio.html %}{% endif %}
     <div><h3><a href="{{ f.url | escape }}">{{ label }}</a></h3>
-    <p>{% if part == 'overview' %}{% if is_em %}Seven pages on five questions, from choosing a square root to retaining a history.{% elsif is_w002 %}For the two new volumes, start with <a href="{{ f.url | escape }}#page=46">O46–O49</a>. The final pages revisit <a href="{{ f.url | escape }}#page=80">three open problems</a>.{% elsif is_qr %}Nine pages on the main results, their assumptions and open questions.{% else %}An introduction to the main ideas, results and open questions.{% endif %}
-       {% elsif is_em %}All 12 volumes in one 5,291-page PDF, with a proof guide, a preprint concordance and a section index.{% elsif is_w002 %}All 14 volumes in one PDF, with 12,363 pages. The first twelve retain their original printed page numbers.{% elsif is_qr %}All 206 chapters in one 2,269-page PDF, with a shared index of results and proofs.{% else %}The collected manuscript in a single PDF for reading and citation.{% endif %}</p>
+    <p>{% if part == 'overview' %}{% if is_or54 %}Nine pages of worked examples, central results and open questions.{% elsif is_em %}Seven pages on five questions, from choosing a square root to retaining a history.{% elsif is_w002 %}For the two new volumes, start with <a href="{{ f.url | escape }}#page=46">O46–O49</a>. The final pages revisit <a href="{{ f.url | escape }}#page=80">three open problems</a>.{% elsif is_qr %}Nine pages on the main results, their assumptions and open questions.{% else %}An introduction to the main ideas, results and open questions.{% endif %}
+       {% elsif is_or54 %}All nine volumes in their original section order, with a section index and <a href="{{ f.url }}#page=2242">problem register</a>.{% elsif is_em %}All 12 volumes in one 5,291-page PDF, with a proof guide, a preprint concordance and a section index.{% elsif is_w002 %}All 14 volumes in one PDF, with 12,363 pages. The first twelve retain their original printed page numbers.{% elsif is_qr %}All 206 chapters in one 2,269-page PDF, with a shared index of results and proofs.{% else %}The collected manuscript in a single PDF for reading and citation.{% endif %}</p>
     <div class="links">{% if is_em and part == 'monograph' %}<a href="{{ f.url | escape }}" aria-label="Download the complete monograph">Download PDF · 28 MiB{% elsif is_w002 and part == 'monograph' %}<a href="{{ f.url | escape }}" aria-label="Download the complete monograph">Download PDF · 60 MiB{% else %}<a href="{{ f.url | escape }}" aria-label="Read {{ label }} PDF">Read PDF{% endif %} <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></a>
-    {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a href="{{ f.url | escape }}" download aria-label="Download {{ label }}">Download{% if is_w002 %} · 82 pages{% endif %}</a>{% endif %}</div>
+    {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a href="{{ f.url | escape }}" download aria-label="Download {{ label }}">Download{% if is_or54 and part == 'monograph' %} · 2,261 pages{% elsif is_w002 %} · 82 pages{% endif %}</a>{% endif %}</div>
     </div>
   </div>
   {% endif %}{% endfor %}
 </div>
 {% endif %}
-{% if is_em %}
+{% if is_or54 %}
+{% include observation-54.html %}
+{% elsif is_em %}
 <div class="links" style="margin:1.4rem 0 .6rem;gap:.6rem 1.5rem;flex-wrap:wrap">
   <a href="/existence/v3-209/#finder" style="font-weight:650">Search 12,982 entries ↗</a>
   <a href="/existence/v3-209/">Edition archive</a>
@@ -60,7 +69,7 @@
       {% assign key = 'volume-' | append: num %}{% assign f = ed.files[key] %}
       {% if f %}<li id="{{ prefix }}{{ key }}">
         <a class="volume" href="{{ f.url | escape }}">
-          <span class="vol-name">Volume {{ num }} <span>{% if is_em %}{{ em_pages[forloop.index0] }} pp. · {% elsif is_w002 %}{{ w002_pages[forloop.index0] }} pp. · {% endif %}PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span>
+          <span class="vol-name">Volume {{ num }} <span>{% if is_or54 %}{{ or_npages[forloop.index0] }} pp. · {% elsif is_em %}{{ em_pages[forloop.index0] }} pp. · {% elsif is_w002 %}{{ w002_pages[forloop.index0] }} pp. · {% endif %}PDF <svg class="external" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span>
           <span class="vol-title">{{ f.title | default: 'Read this volume' | escape }}</span>
         </a>
         {% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}<a class="vol-download" href="{{ f.url | escape }}" download aria-label="Download Volume {{ num }}">
@@ -85,18 +94,22 @@
 {% if meta.papers.size > 0 %}
 <section class="chapter-block" id="{{ prefix }}related">
   <h2>Related papers</h2>
-  {% if is_em %}<p class="meta">P01–P16 follow the concordance on pp. 5129–5132. Select a paper title to open its record, or its code to find the corresponding passages in the book.</p>{% elsif is_qr %}<p class="meta">The 25 papers follow the numbering in the reading guide.</p>{% endif %}
+  {% if is_or54 %}<p class="meta">The 15 papers below correspond to 68 entries on <a href="{{ ed.files.monograph.url }}#page=2245">pp. 2245–2247</a>. Each ORF code opens the concordance for the version cited in the book. Titles lead to the paper records on this site.</p>{% elsif is_em %}<p class="meta">P01–P16 follow the concordance on pp. 5129–5132. Select a paper title to open its record, or its code to find the corresponding passages in the book.</p>{% elsif is_qr %}<p class="meta">The 25 papers follow the numbering in the reading guide.</p>{% endif %}
   <details class="papers-linked"{% if meta.papers.size <= 4 %} open{% endif %}>
     <summary>{{ meta.papers.size }} paper{% if meta.papers.size != 1 %}s{% endif %}</summary>
-    <ol{% if is_em %} style="list-style:none;padding-left:0"{% endif %}>{% for pid in meta.papers %}
+    <ol{% if is_em or is_or54 %} style="list-style:none;padding-left:0"{% endif %}>{% for pid in meta.papers %}
       {% assign latest_paper = site.pages | where: 'paper_id', pid | where: 'paper_record', true | sort: 'version_number' | last %}
-      <li>{% if is_em %}{% capture code %}P{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endcapture %}<a href="/existence/v3-209/?q={{ code }}#finder" aria-label="Locate {{ code }} in the monograph"><strong>{{ code }}</strong></a> · {% endif %}<a class="math-content" href="{% if latest_paper.layout == 'paper' %}{{ latest_paper.url | escape }}{% else %}/papers.html#{{ pid | escape }}{% endif %}">{% if is_em %}{{ latest_paper.title | default: pid | replace: '\\', ' ' | escape }}{% else %}{{ latest_paper.title | default: pid | escape }}{% endif %}</a></li>
+      <li>{% if is_or54 %}{% capture oc %}ORF{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endcapture %}<a class="or-code" href="{{ ed.files.monograph.url }}#page={{ or_refs[forloop.index0] }}" aria-label="Concordance for {{ oc }}">{{ oc }} {% if forloop.first %}v1.1{% else %}v1.2{% endif %}</a> · {% elsif is_em %}{% capture code %}P{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endcapture %}<a href="/existence/v3-209/?q={{ code }}#finder" aria-label="Locate {{ code }} in the monograph"><strong>{{ code }}</strong></a> · {% endif %}<a class="math-content" href="{% if latest_paper.layout == 'paper' %}{{ latest_paper.url | escape }}{% else %}/papers.html#{{ pid | escape }}{% endif %}">{% if is_em or is_or54 %}{{ latest_paper.title | default: pid | replace: '\\', ' ' | escape }}{% else %}{{ latest_paper.title | default: pid | escape }}{% endif %}</a></li>
     {% endfor %}</ol>
   </details>
 </section>{% endif %}
 <section class="chapter-block" id="{{ prefix }}cite">
   <h2>How to cite</h2>
-  {% if is_em %}
+  {% if is_or54 %}
+  <p>Yangcheng Li, <em>{{ meta.title | escape }}</em>. Research monograph, preprint. Version 54, 2 January 2027. For a specific result, give its number and indicate the volume when using local page numbers.</p>
+  <p class="meta">School of Mathematical Sciences, South China Normal University · <a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a></p>
+  <p class="obs-pair"><a href="/observation/v54/citation.bib" download>Download BibTeX</a><a href="/observation/v54/">Permanent link to v54</a><a href="/observation/v54/SHA256SUMS.txt">PDF checksums</a></p>
+  {% elsif is_em %}
   <p>Yangcheng Li, <em>{{ meta.title | escape }}</em>, research edition 3.209, twelve volumes (2027).</p>
   <p class="meta"><a href="/existence/v3-209/citation.bib" download>Download BibTeX</a> · <a href="/existence/v3-209/">Permanent link to v3.209</a> · <a href="{{ ed.files.guide.url }}#page=27">Open questions and limitations</a></p>
   {% elsif is_w002 %}
@@ -108,7 +121,14 @@
   {% if is_qr %}<p class="meta">Theorem 158.39 begins on p. 150 of Volume XI and p. 2069 of the collected edition. The <a href="{{ ed.files.guide.url | escape }}" download>reading guide</a> lists both sets of chapter pages.</p>{% endif %}
   {% endif %}
   <details class="bib"><summary>BibTeX</summary>
-<pre class="bibtex">{% if is_em %}@misc&#123;LiREM3209,
+<pre class="bibtex">{% if is_or54 %}@misc&#123;LiObservation54,
+  author = &#123;Li, Yangcheng&#125;,
+  title = &#123;Observation and Reconstruction of Mathematical Structures&#125;,
+  year = &#123;2027&#125;,
+  month = jan,
+  note = &#123;Research monograph, preprint, version 54, 2 January 2027, nine volumes&#125;,
+  url = &#123;https://liyc-math.github.io/observation/v54/&#125;
+&#125;{% elsif is_em %}@misc&#123;LiREM3209,
   author = &#123;Li, Yangcheng&#125;,
   title = &#123;Relative Existence Mechanisms of Mathematical Objects&#125;,
   affiliation = &#123;School of Mathematical Sciences, South China Normal University&#125;,
