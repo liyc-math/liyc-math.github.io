@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic Theory of Structural Realizability · w001 · Yangcheng Li</title><meta name="author" content="Yangcheng Li">
+<meta name="description" content="If two systems of polynomial equations have solutions over exactly the same number fields, must they agree over every field of characteristic zero?"><link rel="canonical" href="https://liyc-math.github.io/arithmetic-realizability/w001/">
+<style>:root{color-scheme:light;--bg:#fcfaf7;--wine:#59323e;--accent:#884c5b;--ink:#262626;--muted:#6d6465;--line:#e8e0dd;--soft:#f3eeea;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans)}[hidden]{display:none!important}.wrap{width:min(100% - 64px,1000px);margin-inline:auto}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--wine)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}h1,h2,h3{font-family:var(--serif);color:var(--wine);font-weight:400;margin:0;overflow-wrap:anywhere}h1{font-size:clamp(42px,6vw,65px);line-height:1.12;letter-spacing:-.035em}h2{font-size:30px;line-height:1.25;letter-spacing:-.02em}h3{font-size:21px;line-height:1.4}p{margin:0 0 10px}.site-header{border-bottom:1px solid var(--line)}.nav-wrap{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 20px/1.2 var(--serif);text-decoration:none;color:var(--wine);white-space:nowrap}.brand span{font:400 13px var(--sans);color:var(--muted);margin-left:5px}nav{display:flex;align-items:center;gap:27px}nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:10px 0}nav a[aria-current=page]{color:var(--wine);box-shadow:inset 0 -2px var(--wine)}.eyebrow{font:650 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px}.meta,.metadata,time{font:13px/1.6 var(--sans);color:var(--muted)}.intro{font-size:17px;color:var(--muted);line-height:1.6}.profile{padding:76px 0 45px}.chinese-name{font:400 clamp(22px,3vw,31px)/1.5 var(--sans);letter-spacing:0;white-space:nowrap;vertical-align:middle;color:var(--muted);margin-left:12px}.affiliation{font-size:17px;line-height:1.6;margin:19px 0 12px}.profile-links,.links,.paper-links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font:14px/1.6 var(--sans)}.profile-links{margin-top:26px}.primary-link{background:var(--wine);color:white;text-decoration:none;padding:11px 18px;border:1px solid var(--wine);border-radius:4px;font-weight:550;display:inline-flex;gap:18px;align-items:center}.primary-link:hover{background:#744454;color:#fff}.archive-overview{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--soft);border-block:1px solid var(--line);padding:24px 27px;margin:0 0 43px}.archive-overview p{margin:0}.archive-overview .eyebrow{margin-bottom:6px}.archive-number{font:400 46px/1.1 var(--serif);color:var(--wine)}.archive-number span{font:400 20px var(--serif)}.archive-overview .meta{margin-top:6px}.text-link,.all-link{font-size:14px;font-weight:550}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:15px}.update-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;padding:17px 0;border-top:1px solid var(--line)}.update-row time{padding-top:4px}.update-row h3{font-size:19px}.update-row h3 a,.paper-title{color:var(--wine);text-decoration:none}.update-row h3 a:hover,.paper-title:hover{text-decoration:underline}.update-row p{margin:3px 0 0}.all-link{margin:15px 0 40px}.contact{padding:27px 0 42px;border-top:1px solid var(--line)}.contact h2{font-size:26px;margin:0 0 12px}.sep{margin:0 8px;color:var(--muted)}.site-footer{border-top:1px solid var(--line);padding:21px 0 28px;font:12px/1.6 var(--sans);color:var(--muted)}.footer-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.page-intro{padding:49px 0 18px}.page-intro h1{font-size:48px;margin-bottom:10px}.library-main{padding-bottom:45px}.paper-filter{background:var(--soft);border:1px solid var(--line);padding:18px;border-radius:4px;margin:18px 0 17px}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.filter-search{grid-column:1/-1}.filter-field{display:grid;gap:5px;min-width:0}.filter-field label{font-size:12px;color:var(--muted);font-weight:600}.paper-filter input,.paper-filter select{width:100%;min-width:0;max-width:100%;border:1px solid #d3c8c5;border-radius:4px;background:#fff;color:var(--ink);padding:10px 11px;font-size:14px}.filter-bottom,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filter-bottom{margin-top:14px}.filter-bottom p{margin:0}.small-button,.copy-bibtex,.pager button{background:transparent;color:var(--wine);border:1px solid #d3c8c5;border-radius:4px;padding:7px 12px;font:13px/1.5 var(--sans)}.paper{padding:19px 0;border-top:1px solid var(--line);scroll-margin-top:20px}.paper:target{background:var(--soft)}.paper .metadata{margin-bottom:5px}.paper h3{font-size:21px;font-weight:400}.paper .authors{font-size:14px;color:var(--ink);margin:6px 0 3px}.paper .paper-links{margin:7px 0 0;gap:8px 15px;font-size:13px}.paper .paper-links a:first-child{font-weight:550}.paper .category-line{font-size:12px;color:var(--muted);margin:5px 0 0}.pager{border-top:1px solid var(--line);padding:18px 0 0;margin-top:12px}.pager .meta{margin:0}.pager-buttons{display:flex;gap:8px}.detail-main{max-width:880px;padding-top:26px;padding-bottom:48px}.breadcrumb{margin:0 0 25px;font-size:13px;color:var(--muted)}.detail-main h1{font-size:clamp(32px,4.7vw,48px);line-height:1.2;margin:8px 0 15px}.detail-main .detail-authors{font-size:17px;color:var(--ink);margin:0 0 5px}.detail-main .links{margin:19px 0 25px}.detail-main h2{margin:23px 0 10px;font-size:27px}.abstract{font:17px/1.7 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}.abstract-section{border-top:1px solid var(--line);padding-top:5px;margin-bottom:24px}.detail-main details{border-top:1px solid var(--line);padding:14px 0;margin:0}.detail-main details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--wine);font-size:14px;font-weight:600}details p{margin:10px 0}.citation,.versions{overflow-wrap:anywhere}.versions{padding-left:20px}.bibtex{background:var(--soft);padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;border:1px solid var(--line)}.keywords{font-size:14px}.archive-note{margin:20px 0 0}.empty{padding:25px 0;color:var(--muted)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}.math-content{min-width:0}.no-math{overflow-wrap:anywhere}@media(max-width:760px){.wrap{width:calc(100% - 40px)}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{padding:48px 0 35px}.archive-overview{padding:19px;gap:14px}.update-row{grid-template-columns:100px minmax(0,1fr);gap:12px}}@media(max-width:480px){.wrap{width:calc(100% - 32px)}.nav-wrap{min-height:64px;gap:8px}.brand{font-size:16px}.brand span{display:none}nav{gap:15px}nav a{font-size:13px}.profile{padding:38px 0 28px}.chinese-name{display:block;margin:6px 0 0}.archive-overview{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-heading{align-items:flex-start}.section-heading h2{font-size:26px}.section-heading .meta{font-size:11px}.update-row{grid-template-columns:1fr;gap:3px;padding:13px 0}.update-row time{padding:0;font-size:12px}.page-intro{padding:30px 0 9px}.page-intro h1{font-size:42px}.paper-filter{padding:12px}.filter-grid{gap:9px}.paper-filter select,.paper-filter input{font-size:13px;padding:8px}.paper h3{font-size:20px}.footer-wrap{flex-direction:column;gap:5px}}
+
+/* Research navigation, v9 */
+.v9-home{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.v9-tabs{display:flex;gap:clamp(12px,3vw,34px);border-bottom:1px solid var(--line);margin:0 0 19px}
+.v9-tabs a{padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:14px}
+.v9-tabs a[aria-current],.v9-tabs a:hover{color:var(--wine);box-shadow:inset 0 -2px var(--accent)}
+.v9-tabs a[aria-current]{font-weight:600}
+.series-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+#series-search{border:1px solid #d3c8c5;border-radius:4px;background:white;font:14px var(--sans);padding:9px 12px;width:min(320px,55%)}
+.area-row,.area-return{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--wine);transition:background .16s}
+.area-row{border-top:1px solid var(--line);padding:17px 0;font:22px/1.32 var(--serif)}
+.area-row:last-child{border-bottom:1px solid var(--line)}
+.area-row .meta{margin-left:auto;white-space:nowrap}
+.area-row:after,.area-return:before{content:"";width:28px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18' fill='none' stroke='%23834b5a' stroke-width='1.5'%3E%3Cpath d='M1 9h29m-8-8 8 8-8 8'/%3E%3C/svg%3E");transition:transform .18s}
+.area-row:hover,.area-return:hover{background:var(--soft)}
+.area-row:hover:after{transform:translateX(4px)}
+.area-return:before{transform:rotate(180deg)}
+.area-return{width:fit-content;min-height:44px;font:500 15px var(--sans);gap:12px;color:var(--accent)}
+.area-return:last-child{width:100%;margin-top:32px;border-block:1px solid var(--line);padding:17px 0}
+.area-page h2{font-size:clamp(29px,4vw,39px);margin:15px 0 12px}
+.area-page>p{max-width:75ch;color:var(--muted);font-size:16px;line-height:1.65}
+.area-page h3{font:600 14px var(--sans);color:var(--accent);margin:32px 0 12px}
+.area-page ul{list-style:none;padding:0;margin:18px 0;counter-reset:paper}
+.area-page li{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.area-page li:before{counter-increment:paper;content:counter(paper,decimal-leading-zero);font:13px var(--sans);color:var(--muted)}
+.area-page li a{font:19px/1.4 var(--serif);text-decoration:none;color:var(--wine)}
+.area-page li a:hover{text-decoration:underline}
+@media(max-width:620px){.series-toolbar{flex-direction:column-reverse;align-items:stretch;gap:7px;margin-bottom:9px}#series-search{width:100%}.area-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:19px;padding:14px 0}.area-row .meta{margin:0}.area-row:after{grid-column:2;grid-row:1/3}.area-page li a{font-size:17px}.area-page li{gap:10px}}
+
+.project-lines{padding:10px 0 4px}.project-lines a,.project-paper a{font-weight:550;text-underline-offset:3px}.project-paper{margin:9px 0 4px}
+
+/* Shared project shelf, reading rooms and home page. */
+.portal{--line:#ded8d0;--wine:#532735;--muted:#655f5d;--accent:#814252;--paper:#fcfaf7;--gold:#ac8852}
+.portal .wrap{width:min(1080px,100% - 72px)}
+.portal a{text-decoration:none}
+.portal a:hover{text-decoration:underline}
+.portal .brand:hover,.portal nav a:hover{text-decoration:none;color:var(--wine)}
+.portal a:focus-visible{outline-offset:4px}
+.portal .primary-link,.outline-link{font:550 14px/1.4 var(--sans);padding:12px 19px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.portal .primary-link:hover,.portal .outline-link:hover{text-decoration:none}
+.outline-link{border:1px solid #bdaaae;color:var(--wine)}
+.outline-link:hover{background:#f4eeeb}
+.portal .eyebrow{letter-spacing:.16em;font-size:11px;line-height:1.6}
+.portal .contact a,.portal .site-footer a,.portal .chapter-block p a{text-decoration:underline}
+.skip{position:absolute;left:-200vw}.skip:focus{top:0;left:0;background:white;z-index:5;padding:10px}
+.identity,.project-hero{display:grid;grid-template-columns:1.23fr 1fr;gap:30px;align-items:center;padding:47px 0 46px}
+.identity h1{font-size:clamp(54px,5.7vw,76px);letter-spacing:-.046em}
+.identity .chinese-name{font-size:clamp(22px,2vw,29px);margin-left:10px}
+.identity .affiliation{margin:16px 0;line-height:1.65;font-size:17px}
+.identity .profile-links{gap:13px;margin-top:24px}
+.identity-figure,.project-hero>img{width:100%;height:auto;display:block}
+.shelf-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:0 0 14px}
+.shelf-title h2,.chapter-block h2,.volume-section h2,.twin-feeds h2{font-size:clamp(26px,2.4vw,32px)}
+.more,.view-book{font:550 14px/1.45 var(--sans);color:var(--accent)}
+.more{white-space:nowrap}
+.more span,.view-book span{margin-left:3px}
+.shelf-grid,.twin-feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}
+.shelf-item{display:flex;flex-direction:column;padding:29px 0 30px;min-width:0}
+.shelf-item:nth-child(n+3){border-top:1px solid var(--line)}
+.shelf-item:nth-child(odd){position:relative}
+.shelf-item:nth-child(odd):not(:last-child):after{position:absolute;content:"";right:-25px;top:29px;bottom:29px;width:1px;background:var(--line)}
+.book-link{display:flex;align-items:flex-start;gap:24px;flex:1}
+.book-copy{min-width:0;flex:1;align-self:stretch;display:flex;flex-direction:column}
+.book-copy h3{color:var(--ink);font:400 clamp(22px,1.95vw,26px)/1.15 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.book-spec,.vol-name{text-transform:uppercase;font:650 11px/1.5 var(--sans);letter-spacing:.1em;color:var(--tone);margin:0 0 8px}
+.book-spec span{margin:0 3px}
+.book-question{font-size:14px;color:var(--muted);line-height:1.55;margin:10px 0 14px}
+.view-book{margin-top:auto;font-size:13px;color:var(--tone)}
+.portal .book-link:hover,.portal .volume:hover{text-decoration:none}
+.book-link:hover h3,.volume:hover .vol-title{color:var(--tone);text-decoration:underline;text-decoration-thickness:1px}
+.book-link:hover .folio{transform:translateY(-3px)}
+[data-book]{--tone:#2e5c51;--ground:#194339;--shine:#376657;--pale:#f0f3ef;--type:#f9e5b6}
+[data-book="unification"]{--tone:#733347;--ground:#512033;--shine:#7c4051;--pale:#f4efeb}
+[data-book="quantum-reconstruction"]{--tone:#295373;--ground:#183650;--shine:#375f7f;--pale:#eef2f5}
+.folio{flex:none;display:flex;position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;width:120px;aspect-ratio: .70;padding:14px 9px 12px 13px;overflow:hidden;color:var(--type);background:linear-gradient(90deg,#0004,#fff3 2.6%,#0003 4%,#0004 5%,#fff1 6%,transparent 8%),repeating-linear-gradient(108deg,#fff0 0 1.7px,#ffffff09 1.7px 2.4px),linear-gradient(115deg,var(--shine),var(--ground) 80%);border-radius:3px 1px 2px 3px;box-shadow:inset 0 0 0 1px #26151e33,1px 1px 0 #e4d2ba,2px 2px 0 #fff7e8,3px 3px 0 #b8a896,3px 4px 0 var(--ground),5px 7px 11px -3px #2e242456;transition:transform .18s ease;text-align:center}
+.folio:before{position:absolute;content:"";inset:5.7% 6% 5.5% 10%;border:1px solid currentColor;opacity:.4;pointer-events:none}
+.cover-label,.cover-base{font:500 6px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.195em;position:relative;white-space:nowrap}
+.cover-label{padding-top:5px}
+.cover-base{margin:0 0 4px}
+.cover-title{margin:13% 0 0;font:400 14px/1.12 var(--serif);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.folio img{width:75%;height:38%;object-fit:contain;margin:auto 0}
+.archive-strip{display:flex;gap:4%;align-items:center;justify-content:space-between;padding:18px 26px;background:#f2ede7;border-block:1px solid var(--line)}
+.archive-strip a:not(.more){display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px}
+.archive-strip strong{font:400 34px/1.2 var(--serif);color:var(--wine)}
+.twin-feeds{padding:44px 0 36px}
+.twin-feeds h2{padding-bottom:12px}.twin-feeds article{padding:14px 0 17px;border-top:1px solid var(--line)}
+.twin-feeds article h3{font-size:19px;line-height:1.35;margin-top:3px}.twin-feeds article h3 a{color:var(--wine)}
+.twin-feeds article p{font:14px/1.6 var(--sans);margin:6px 0 0;color:var(--muted)}
+.dir-title{padding:56px 0 37px}.dir-title h1{font-size:clamp(41px,5vw,57px);margin-bottom:14px}
+.dir-title .intro{max-width:62ch;margin-bottom:0}
+.directory .shelf{margin-bottom:26px}.area-links{margin-bottom:28px}
+.quick,.end-links{display:flex;gap:10px 21px;flex-wrap:wrap;font:500 13px/1.5 var(--sans)}
+.quick{padding:18px 0 0;margin-top:21px;border-top:1px solid var(--line)}
+.quick a{color:var(--tone);text-decoration:underline;text-decoration-color:#bbaea1}
+.end-links{margin:12px 0 34px;padding-top:23px;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}
+.back-index{display:inline-block;font-size:14px;margin-top:24px}
+.project-hero{grid-template-columns:1.44fr 1fr;padding:24px 0 39px;gap:34px}
+.project-hero h1{font-size:clamp(36px,3.8vw,49px);line-height:1.09;letter-spacing:-.029em;color:var(--tone);text-wrap:balance}
+.project-hero .eyebrow{color:var(--tone);margin-bottom:10px}
+.lede{font:16px/1.6 var(--sans);max-width:61ch;color:var(--muted);margin:17px 0 21px}
+.front-cover{display:grid;place-content:center}
+.front-cover .folio{transform:scale(1.18)}
+.hero-links{gap:11px 22px}
+.monograph a,.monograph h2,.monograph h3{color:var(--tone)}
+.monograph .primary-link{background:var(--tone);border-color:var(--tone);color:white;font-size:14px;padding:12px 17px;gap:9px}
+.monograph .primary-link:hover{opacity:.9}
+.edition-meta{color:var(--muted);font:14px/1.6 var(--sans);margin:14px 0 18px}
+.edition-meta strong{color:var(--tone)}.edition-meta a{display:inline-block;margin-left:13px}
+#edition-alert{background:var(--pale);font-size:15px;padding:14px 18px;border-left:2px solid var(--tone);margin-bottom:20px}
+#current-files>.inline-guide{display:none}
+.reading{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:26px 28px;gap:52px}
+.reading-item{display:flex;gap:23px;align-items:center}
+.reading-item+.reading-item{position:relative}
+.reading-item+.reading-item:before{content:"";width:1px;position:absolute;top:2px;bottom:2px;left:-26px;background:var(--tone);opacity:.18}
+.reading-item h3{font-size:24px;line-height:1.17}
+.reading-item p{color:var(--muted);font-size:14px;line-height:1.54;margin:7px 0 10px}
+.reading-item .links{gap:7px 16px;font-size:13px}.reading-item .links a:first-child{font-weight:650}
+.reading-item .folio{width:92px;padding:10px 7px 8px 10px}
+.reading-item .cover-title{font-size:11px}.reading-item .cover-label,.reading-item .cover-base{font-size:5px}
+.light-book .folio{--type:var(--tone);--shine:#fff8e9;--ground:#eee1c9}
+.light-book .folio img{filter:brightness(.52) saturate(.55)}
+.volumes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding:0;margin:16px 0 0;list-style:none}
+.volume-section{padding:37px 0 28px}
+.volumes li{border-top:1px solid var(--line);display:flex;align-items:flex-start;position:relative}
+.volume{flex:1;min-width:0;display:flex;flex-direction:column;padding:19px 0 23px;align-self:stretch}
+.vol-name{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-right:6px}.vol-name span{letter-spacing:0;font-weight:500;color:var(--muted)}
+.vol-title{font:19px/1.3 var(--serif);color:var(--ink)}
+.vol-download{display:grid;place-content:center;width:32px;height:42px;margin:6px -4px 0 0}
+.vol-download:hover{background:var(--pale)}
+.research-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,318px),1fr));gap:20px 48px;padding:28px 30px 16px;background:var(--pale);margin-bottom:12px}
+.research-notes h2{font-size:26px;margin-bottom:13px}.research-notes p{margin-bottom:15px}
+.chapter-block{padding:25px 0 18px}.chapter-block h2{margin:0 0 14px}
+.chapter-block p{max-width:82ch}.monograph .meta{font-size:14px}
+.monograph summary{color:var(--tone);min-height:44px;line-height:1.5;padding:12px 0}
+.monograph details{border-top:1px solid var(--line)}.monograph details:last-child{border-bottom:1px solid var(--line)}
+.papers-linked ol{padding-left:30px;margin:0 0 16px}.papers-linked li{padding:8px 0 8px 6px;font:18px/1.35 var(--serif)}.papers-linked li::marker{font:13px var(--sans);color:var(--muted)}
+.bibtex{background:var(--pale);line-height:1.6}.bib button{margin-bottom:16px}
+.revision summary span{margin-left:1em;font-weight:400;color:var(--muted)}.release-notes{white-space:pre-line}
+.revision[open]{padding-bottom:20px}.past-files{padding-top:12px}
+@media(max-width:1040px){
+ .portal .wrap{width:calc(100% - 52px)}
+ .shelf-grid,.twin-feeds{column-gap:36px}.shelf-item:nth-child(odd):not(:last-child):after{right:-18px}
+ .folio{width:101px;padding:10px 6px 9px 10px}.cover-title{font-size:12px}.cover-base,.cover-label{font-size:5.5px}
+ .book-link{gap:19px}.identity{grid-template-columns:1.28fr 1fr}.reading{padding:22px 20px;gap:34px}.reading-item+.reading-item:before{left:-17px}
+ .reading-item{gap:16px}.reading-item h3{font-size:22px}.hero-links{font-size:13px;gap:11px 17px}
+ .archive-strip{gap:2%}.project-hero{gap:18px}
+}
+@media(max-width:860px){
+ .shelf-grid{grid-template-columns:1fr}.shelf-item{padding:24px 0}.shelf-item:nth-child(n+2){border-top:1px solid var(--line)}.shelf-item:after{display:none}
+ .shelf-item .folio{width:110px}.cover-title{font-size:13px}.book-link{gap:24px}.book-copy h3{font-size:25px}
+ .shelf-item .book-question{margin-bottom:12px}
+ .identity .chinese-name{margin:6px 0 0;display:block;font-size:22px}.identity{padding:36px 0}
+ .archive-strip{padding:16px;flex-wrap:wrap;gap:8px 20px}.archive-strip strong{font-size:28px}.archive-strip .more{font-size:13px}
+ .project-hero{grid-template-columns:1.6fr 1fr}.reading{grid-template-columns:1fr;gap:22px}.reading-item+.reading-item{padding-top:20px;border-top:1px solid var(--line)}.reading-item+.reading-item:before{display:none}
+ .volumes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reading-item .folio{width:81px}.reading-item .cover-title{font-size:10px}
+}
+@media(max-width:660px){
+ .portal .wrap{width:calc(100% - 36px)}.twin-feeds,.identity,.project-hero{grid-template-columns:1fr}
+ .identity-figure,.project-hero>img,.front-cover{display:none}
+ .identity{padding:39px 0 40px}.identity h1{font-size:clamp(39px,9.6vw,52px)}.identity .chinese-name{display:inline-block;margin:0 0 0 4px;font-size:19px}
+ .portal .eyebrow{font-size:10px;letter-spacing:.135em}.identity .affiliation{font-size:16px}
+ .portal .primary-link,.outline-link{font-size:13px;padding:12px 14px;gap:8px}.identity .profile-links{margin-top:20px;gap:10px}
+ .shelf-title h2,.twin-feeds h2{font-size:25px}.shelf-title{gap:9px;padding-bottom:11px}.more{font-size:12px}
+ .book-link{gap:18px}.shelf-item{padding:23px 0}.shelf-item .folio{width:84px}.cover-title{font-size:10px}.cover-base,.cover-label{font-size:4.5px}
+ .book-copy h3{font-size:21px}.book-question{font-size:13px;line-height:1.55}.view-book{font-size:13px}.book-spec{font-size:10px}
+ .archive-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 7px;text-align:center;padding:17px 8px}
+ .archive-strip a:not(.more){display:block;font-size:12px}.archive-strip strong{display:block}
+ .archive-strip .more{grid-column:1/-1;font-size:13px}.twin-feeds{gap:29px;padding:35px 0}.twin-feeds article h3{font-size:18px}
+ .dir-title{padding:37px 0 29px}.dir-title .intro{font-size:16px}.quick{gap:10px 17px;margin-top:15px;padding-top:13px}
+ .project-hero{padding:18px 0 32px}.project-hero h1{font-size:clamp(32px,7.8vw,39px)}.lede{font-size:15px}
+ .hero-links{gap:14px}.edition-meta{font-size:13px}.edition-meta time{font-size:13px}.edition-meta a{display:block;margin:7px 0 0}
+ .reading{padding:19px 16px}.reading-item h3{font-size:20px}.reading-item p{font-size:13px}.reading-item .links{gap:6px 13px}
+ .reading-item .folio{width:76px}.reading-item .cover-title{font-size:9px}.reading-item .cover-label,.reading-item .cover-base{font-size:4px}
+ .volumes{grid-template-columns:1fr}.vol-title{font-size:18px}.volume{padding:14px 0 17px}.vol-download{margin-top:1px}
+ .research-notes{padding:21px 17px 9px;gap:14px}.research-notes h2{font-size:23px}.research-notes p{font-size:14px}
+ .chapter-block h2,.volume-section h2{font-size:25px}.monograph .meta{font-size:13px}.volume-section{padding:26px 0 20px}
+}
+@media(max-width:360px){
+ .identity .chinese-name{display:block;margin:4px 0}.portal .primary-link,.outline-link{padding:11px 10px}
+ .book-copy h3{font-size:19px}.book-link{gap:14px}.shelf-item .folio{width:74px}.cover-title{font-size:9px}.shelf-title h2{font-size:22px}.reading-item .folio{width:66px}
+}
+@media(prefers-reduced-motion:reduce){.folio{transition:none}}
+.book-spec .label-version{margin:0;text-transform:none}
+.external{vertical-align:-.06em}
+.portal .hero-links .primary-link{white-space:nowrap}
+@media(max-width:490px){
+ .portal .hero-links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 21px}
+ .portal .hero-links .primary-link{grid-column:1/-1;justify-self:start}
+ .portal .hero-links a:not(.primary-link){font-size:14px}
+}
+
+/* Observation and Reconstruction, first web edition */
+[data-book="observation"]{--tone:#6e3347;--ground:#532133;--shine:#814055;--pale:#f4eeea}
+[data-book="observation"] .folio.or-cover{height:auto;aspect-ratio:298/421;padding:0;object-fit:cover}
+[data-book="observation"] .project-hero>img{max-width:326px;justify-self:center}
+[data-book="observation"] .project-hero{padding-bottom:30px}
+.obs-lookup{margin-top:24px;scroll-margin-top:20px}
+.obs-lookup .or-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;justify-content:space-between}
+.obs-lookup h2{font-size:clamp(23px,2.25vw,29px)}
+.obs-lookup form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;margin:14px 0}
+.obs-lookup input,.obs-lookup select,.obs-lookup button{color:var(--ink);background:#fffdfb;border:1px solid #cfc2ba;border-radius:4px;font:14px/1.55 var(--sans);padding:10px 14px;min-width:0}
+.obs-lookup form button{font-weight:570;color:var(--tone)}
+.obs-lookup .or-try{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.obs-lookup .or-try button{border:none;background:var(--pale);color:var(--tone);padding:3px 9px;font-size:13px}
+.obs-lookup button:hover{background:var(--tone);color:white}
+.obs-lookup summary{cursor:pointer;color:var(--tone);font:600 14px/1.5 var(--sans);padding:14px 0 4px}
+.obs-lookup .entry{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;font:18px/1.45 var(--serif);overflow-wrap:anywhere}
+.obs-lookup .entry span{margin-right:10px;color:var(--tone);font:620 14px/1.5 var(--sans)}
+.obs-lookup .rowlinks{display:flex;gap:8px 18px;flex-wrap:wrap;font:550 13px/1.6 var(--sans)}
+.obs-lookup .rowlinks a,.obs-lookup .or-heading a,.obs-reading a{text-decoration:underline;text-underline-offset:3px}
+.obs-lookup .or-heading a{font-size:14px}
+.obs-reading{margin:13px 0 3px;color:var(--muted);font-size:14px}
+.obs-pair{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--muted)}
+.obs-pair a{white-space:nowrap}
+.or-code{font:620 .75em/1.7 var(--sans);letter-spacing:.035em}
+@media(max-width:760px){
+ .obs-lookup form{grid-template-columns:minmax(0,1fr) auto}
+ .obs-lookup input{grid-column:1/-1;font-size:16px}
+ .obs-lookup .entry{grid-template-columns:1fr}
+ .obs-lookup .rowlinks{gap:5px 15px}
+ .obs-lookup .or-heading{display:block}
+}
+.obs-reading a{white-space:nowrap}
+.shelf-item[data-book="observation"]{--tone:#674064;--ground:#422846;--shine:#774d70}
+.shelf-item[data-book="observation"] .cover-title{font-size:12.5px;overflow-wrap:normal}
+@media(max-width:1040px){.shelf-item[data-book="observation"] .cover-title{font-size:10.8px}}
+@media(max-width:600px){.shelf-item[data-book="observation"] .cover-title{font-size:8.5px}}
+@media(max-width:375px){.shelf-item[data-book="observation"] .cover-title{font-size:7.6px}}
+@media(min-width:940px){.featured-three [data-book="observation"] .cover-title{font-size:8.2px}}
+
+@media(min-width:940px){
+ .featured-three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}
+ .featured-three .shelf-item{border:0;position:relative}
+ .featured-three .shelf-item:nth-child(odd):not(:last-child):after,.featured-three .shelf-item:not(:last-child):after{position:absolute;content:"";right:clamp(-20px,-1.5vw,-12px);top:29px;bottom:29px;width:1px;background:var(--line)}
+ .featured-three .book-copy{display:contents}
+ .featured-three .book-link{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto minmax(100px,auto) 1fr auto;gap:0 16px;align-items:start}
+ .featured-three .folio{width:80px;grid-row:1/3;padding:9px 5px 8px 8px}
+ .featured-three .cover-title{font-size:10px}
+ .featured-three .cover-base,.featured-three .cover-label{font-size:4.5px}
+ .featured-three .book-copy h3{font-size:clamp(19px,1.8vw,22px);text-wrap:balance}
+ .featured-three .book-spec{font-size:10px;margin-bottom:6px}
+ .featured-three .book-question,.featured-three .view-book{grid-column:1/-1}
+ .featured-three .book-question{margin:14px 0;line-height:1.58}
+}
+@media(max-width:939px){
+ .featured-three{grid-template-columns:1fr}
+ .featured-three .shelf-item:nth-child(n+2){border-top:1px solid var(--line)}
+ .featured-three .shelf-item:after{display:none}
+}
+
+/* Subject shelves and arithmetic edition */
+.home-main .shelf-grid+.shelf-grid{border-top:1px solid var(--line)}
+.portal .shelf-grid.featured-three .quick{align-items:center;gap:7px 14px;flex-wrap:wrap;font-size:12px}
+.shelf-item[data-book="arithmetic-realizability"],.monograph[data-book="arithmetic-realizability"]{--tone:#805125;--ground:#654320;--shine:#a07137;--pale:#f5efe5;--type:#fff1ca}
+.monograph[data-book="arithmetic-realizability"] .project-hero>img{width:100%;max-width:430px;justify-self:center}
+.monograph[data-book="arithmetic-realizability"] .reading-item img.folio{padding:0;height:auto;aspect-ratio:612/792;object-fit:contain}
+.asr-front{background:#fff;border:1px solid #e4d9cc}
+.asr-finder{margin:24px 0 6px;scroll-margin-top:20px}
+.asr-finder h2{font-size:clamp(23px,2.3vw,29px)}
+.asr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.asr-top>a,.asr-ref small,.asr-try,.asr-status,.asr-links,.asr-meta{font:14px/1.6 var(--sans)}
+.asr-top>a,.asr-links a,.asr-meta a,.asr-nav a{text-decoration:underline;text-underline-offset:3px}
+.asr-controls form{display:grid;grid-template-columns:minmax(0,1fr) 175px 165px auto;gap:10px;margin:13px 0}
+.asr-controls input,.asr-controls select,.asr-controls button{font:14px/1.55 var(--sans);padding:10px 13px;border:1px solid #cec2b2;border-radius:4px;background:#fffdfa;color:var(--ink);min-width:0}
+.asr-controls button{color:var(--tone);font-weight:580}
+.asr-try{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.asr-try button{font-size:13px;padding:4px 10px;background:var(--pale);border:none;font-weight:530}
+.asr-controls button:hover{background:var(--tone);color:white}
+.asr-status{color:var(--tone);font-weight:600;margin:14px 0 6px}
+.asr-status:empty{display:none}
+.asr-hit{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font:17px/1.45 var(--serif)}
+.asr-ref{font:14px/1.5 var(--sans);color:var(--tone)}
+.asr-ref small{display:block;color:var(--muted);font-size:12px}
+.asr-title{overflow-wrap:anywhere}
+.asr-links{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:13px;font-weight:560}
+.asr-links a{white-space:nowrap}
+.asr-nav{display:flex;gap:5px 20px;flex-wrap:wrap;font-size:14px;margin:17px 0 5px}
+.asr-meta{margin:10px 0;color:var(--muted)}
+.asr-paper-code{font:600 13px var(--sans)}
+.asr-nav+.asr-meta{font-size:13px;margin:6px 0 0}
+.asr-more{margin:8px 0}
+.asr-series{list-style:none;padding-left:0!important}
+.asr-series li{display:grid;grid-template-columns:66px 1fr;align-items:baseline;gap:5px}
+@media(max-width:940px){
+ .asr-controls form{grid-template-columns:1fr 1fr auto;gap:8px}
+ .asr-controls input{grid-column:1/-1;font-size:16px}
+ .asr-hit{grid-template-columns:155px minmax(0,1fr);gap:4px 10px}.asr-links{grid-column:2}
+}
+@media(max-width:620px){
+ .asr-hit{grid-template-columns:1fr}.asr-links{grid-column:1}
+ .asr-controls form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+ .asr-controls select,.asr-controls button{font-size:13px;padding:8px 6px}
+ .asr-try{gap:5px 7px}.asr-try button{padding:4px 7px}
+ .asr-top>a{font-size:13px}.asr-series li{grid-template-columns:1fr}
+ .asr-nav{gap:5px 12px}
+}
+@media(min-width:940px){
+ .featured-three .shelf-item:nth-child(3n):after{display:none}
+ .featured-three .shelf-item:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:385px){
+ .asr-controls form{grid-template-columns:1fr 1fr}
+ .asr-controls form button{grid-column:1/-1;padding-top:5px;padding-bottom:5px}
+ .asr-controls select{font-size:13px}
+}
+
+
+@media(max-width:620px){
+.site-header .nav-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0 0}
+.site-header .brand{font-size:19px}.site-header .brand span{display:inline;font-size:12px}
+.site-header nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-header nav a{font-size:clamp(13px,3.6vw,14px);padding:7px 0 12px}
+}
+</style></head><body class="portal"><header class="site-header"><div class="wrap nav-wrap"><a class="brand" href="https://liyc-math.github.io/">Yangcheng Li <span lang="zh-CN">李阳成</span></a>
+<nav aria-label="Main navigation"><a href="https://liyc-math.github.io/">Home</a><a href="https://liyc-math.github.io/projects.html" aria-current="page">Projects</a><a href="https://liyc-math.github.io/papers.html">Papers</a><a href="https://liyc-math.github.io/#contact">Contact</a></nav></div></header>
+<main id="main" class="wrap monograph" data-book="arithmetic-realizability">
+<a class="back-index" href="https://liyc-math.github.io/arithmetic-realizability.html">← Project page</a>
+<header class="project-hero"><div><p class="eyebrow">Mathematics · Web edition w001</p><h1>Arithmetic Theory of Structural Realizability</h1><p class="lede">If two systems of polynomial equations have solutions over exactly the same number fields, must they agree over every field of characteristic zero?</p>
+<div class="links hero-links"><a class="primary-link" href="../r000001-dc8398df1d9b/guide.pdf">Reading guide</a><a href="#volumes">Browse volumes ↓</a><a href="#related">Related papers ↓</a></div></div>
+<img src="orbit.svg" alt="Doubling modulo 127, with the seven steps of one orbit highlighted."></header>
+<section id="edition"><div class="shelf-title"><h2>Edition archive</h2><a href="#finder" class="more">Find a result ↓</a></div><div class="edition-meta" data-title="Arithmetic Theory of Structural Realizability" data-question="If two systems of polynomial equations have solutions over exactly the same number fields, must they agree over every field of characteristic zero?">
+  <strong>w001</strong> · Text 1.145 · <time datetime="2027-01-02">January 2, 2027</time> · 7 of 7 volumes available
+  <a href="#finder">Search the book ↓</a><a href="#cite">Cite this edition ↓</a>
+</div>
+<a class="inline-guide" hidden href="../r000001-dc8398df1d9b/guide.pdf">Reading guide</a>
+<div class="reading">
+  <div class="reading-item">
+    <img class="folio asr-front" src="overview.png" alt="" width="325" height="420">
+    <div><h3><a href="../r000001-dc8398df1d9b/overview.pdf">Research overview</a></h3>
+    <p>Selected pages on the opening example, field tests and six groups of core results.</p>
+    <div class="links"><a href="../r000001-dc8398df1d9b/overview.pdf">Read PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></a><a href="../r000001-dc8398df1d9b/overview.pdf" download>Download · 18 pages</a></div></div>
+  </div>
+  <div class="reading-item">
+    <img class="folio asr-front" src="monograph.png" alt="" width="325" height="420">
+    <div><h3><a href="../r000001-dc8398df1d9b/monograph.pdf">Complete monograph</a></h3>
+    <p>Seven volumes with a general introduction, a register of 46 problems and a section index.</p>
+    <div class="links"><a href="../r000001-dc8398df1d9b/monograph.pdf">Read PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></a><a href="../r000001-dc8398df1d9b/monograph.pdf" download>Download · 2,071 pages</a></div></div>
+  </div>
+</div>
+<section class="asr-finder" id="finder" data-asr="../r000001-dc8398df1d9b/" aria-label="Book index">
+ <div class="asr-top"><h2>Find a result</h2><a href="../r000001-dc8398df1d9b/guide.pdf" download>Reading guide · 29 pages ↓</a></div>
+ <div class="asr-controls" hidden>
+ <form role="search" aria-label="Monograph search">
+  <input type="search" placeholder="Number, section title or study code" aria-label="Number, section title or study code" autocomplete="off">
+  <select aria-label="Entry type"><option value="">All types</option><option>Chapter</option><option>Section</option><option>Subsection</option><option>Theorem</option><option>Proposition</option><option>Lemma</option><option>Corollary</option><option>Definition</option><option>Remark</option><option>Example</option><option>Problem</option><option>Study</option></select>
+  <select aria-label="Volume"><option value="">All volumes</option><option value="1">Vol. I</option><option value="2">Vol. II</option><option value="3">Vol. III</option><option value="4">Vol. IV</option><option value="5">Vol. V</option><option value="6">Vol. VI</option><option value="7">Vol. VII</option><option value="0">Book only</option></select>
+  <button type="reset">Clear</button>
+ </form>
+ <div class="asr-try">Try
+ <button type="button" data-query="§113">§113</button><button type="button" data-query="Theorem 113.8">Theorem 113.8</button><button type="button" data-query="ASR01">ASR01</button><button type="button" data-query="" data-filter="Problem">46 problems</button>
+ </div>
+ <div class="asr-status" role="status"></div><div class="asr-hits"></div><button class="asr-more" type="button" hidden>Show more</button>
+ </div>
+ <div class="asr-nav"><a href="../r000001-dc8398df1d9b/monograph.pdf#page=4">Chapter map</a><a href="../r000001-dc8398df1d9b/monograph.pdf#page=2002">Core results</a><a href="../r000001-dc8398df1d9b/monograph.pdf#page=1992">Problem register</a><a href="../r000001-dc8398df1d9b/monograph.pdf#page=2052">Section index</a></div>
+ <p class="asr-meta">Section and result numbers agree across editions. Page numbers differ. Sections 1 and 409 appear only in the collected book.</p>
+</section>
+<script src="catalogue.js" defer></script><script src="finder.js" defer></script>
+<section id="volumes" class="volume-section"><h2>Individual volumes</h2><ol class="volumes">
+<li id="volume-01"><a class="volume" href="../r000001-dc8398df1d9b/volume-01.pdf"><span class="vol-name">Volume 01 <span>215 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Realization spaces and arithmetic spectra</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-01.pdf" aria-label="Download Volume 1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-02"><a class="volume" href="../r000001-dc8398df1d9b/volume-02.pdf"><span class="vol-name">Volume 02 <span>308 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Field predicates, observation and dimension</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-02.pdf" aria-label="Download Volume 2"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-03"><a class="volume" href="../r000001-dc8398df1d9b/volume-03.pdf"><span class="vol-name">Volume 03 <span>201 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Arithmetic models, points and extension degrees</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-03.pdf" aria-label="Download Volume 3"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-04"><a class="volume" href="../r000001-dc8398df1d9b/volume-04.pdf"><span class="vol-name">Volume 04 <span>317 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Definability and decision problems</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-04.pdf" aria-label="Download Volume 4"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-05"><a class="volume" href="../r000001-dc8398df1d9b/volume-05.pdf"><span class="vol-name">Volume 05 <span>227 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Galois recognition and bounded expression</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-05.pdf" aria-label="Download Volume 5"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-06"><a class="volume" href="../r000001-dc8398df1d9b/volume-06.pdf"><span class="vol-name">Volume 06 <span>415 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Surfaces, cohomology and ramification</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-06.pdf" aria-label="Download Volume 6"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+<li id="volume-07"><a class="volume" href="../r000001-dc8398df1d9b/volume-07.pdf"><span class="vol-name">Volume 07 <span>367 pp. · PDF <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3h9v9"/></svg></span></span><span class="vol-title">Maps, towers and elementary equivalence</span></a><a class="vol-download" download href="../r000001-dc8398df1d9b/volume-07.pdf" aria-label="Download Volume 7"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></li>
+
+</ol></section>
+<div class="research-notes">
+ <section><h2>Starting points</h2><p>The opening example follows the orbit of a 127th root of unity under Frobenius. A nonidentity root exists over the field of size 2ᵉ exactly when seven divides e.</p><p>The book then asks how many independent variables a field needs to distinguish two systems. Theorem 408.5 gives examples of agreement up to a prescribed depth.</p></section>
+ <section><h2>Open questions</h2><p>Does the cost of recovering a nonzero finite-type predicate over a number field always equal its dimension?</p><p>If the answers of a given predicate are prescribed below its recovery depth, how much freedom remains to change the other answers?</p></section>
+</div>
+<section class="chapter-block" id="related">
+ <h2>Related papers</h2>
+ <p class="meta">The codes follow the <a href="../r000001-dc8398df1d9b/monograph.pdf#page=2008">study concordance on p. 2008</a>. Select a code to find the corresponding discussion in the book, or a title to open the related paper record.</p>
+ <details class="papers-linked"><summary>15 papers</summary><ol class="asr-series">
+<li><a class="asr-paper-code" aria-label="ASR01 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=378">ASR01</a><a class="math-content" href="https://liyc-math.github.io/papers/minimal-types-and-intrinsic-dimension-of-structural-realizability/v1/record.html">Minimal Types and Intrinsic Dimension of Structural Realizability</a></li>
+<li><a class="asr-paper-code" aria-label="ASR02 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=380">ASR02</a><a class="math-content" href="https://liyc-math.github.io/papers/observational-hierarchy-and-information-loss-in-structural-realizability/v1/record.html">Observational Hierarchy and Information Loss in Structural Realizability</a></li>
+<li><a class="asr-paper-code" aria-label="ASR03 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=381">ASR03</a><a class="math-content" href="https://liyc-math.github.io/papers/inverse-problems-and-unique-recovery-in-structural-realizability/v1/record.html">Inverse Problems and Unique Recovery in Structural Realizability</a></li>
+<li><a class="asr-paper-code" aria-label="ASR04 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=386">ASR04</a><a class="math-content" href="https://liyc-math.github.io/papers/finite-expressibility-of-implication-and-difference-for-point-spectra/v1/record.html">Finite Expressibility of Implication and Difference for Point Spectra</a></li>
+<li><a class="asr-paper-code" aria-label="ASR05 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=387">ASR05</a><a class="math-content" href="https://liyc-math.github.io/papers/recovery-depth-and-intrinsic-dimension-of-point-spectra/v1/record.html">Recovery Depth and Intrinsic Dimension of Point Spectra</a></li>
+<li><a class="asr-paper-code" aria-label="ASR06 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=666">ASR06</a><a class="math-content" href="https://liyc-math.github.io/papers/rational-points-over-all-proper-algebraic-extensions-of-a-number-field/v1/record.html">Rational Points over All Proper Algebraic Extensions of a Number Field</a></li>
+<li><a class="asr-paper-code" aria-label="ASR07 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=661">ASR07</a><a class="math-content" href="https://liyc-math.github.io/papers/degrees-of-extensions-with-rational-points-and-the-brauer-manin-obstruction/v1/record.html">Degrees of Extensions with Rational Points and the Brauer-Manin Obstruction</a></li>
+<li><a class="asr-paper-code" aria-label="ASR08 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=667">ASR08</a><a class="math-content" href="https://liyc-math.github.io/papers/closed-points-with-prescribed-completions-in-a-fixed-linear-system/v1/record.html">Closed Points with Prescribed Completions in a Fixed Linear System</a></li>
+<li><a class="asr-paper-code" aria-label="ASR09 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=669">ASR09</a><a class="math-content" href="https://liyc-math.github.io/papers/sections-over-constant-field-extensions-and-local-solubility/v1/record.html">Sections over Constant Field Extensions and Local Solubility</a></li>
+<li><a class="asr-paper-code" aria-label="ASR10 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=974">ASR10</a><a class="math-content" href="https://liyc-math.github.io/papers/comparing-rank-three-matroid-representability-over-all-fields/v1/record.html">Comparing Rank-Three Matroid Representability over All Fields</a></li>
+<li><a class="asr-paper-code" aria-label="ASR11 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=977">ASR11</a><a class="math-content" href="https://liyc-math.github.io/papers/undecidable-canonical-dimension-in-a-fixed-smooth-projective-family/v1/record.html">Undecidable Canonical Dimension in a Fixed Smooth Projective Family</a></li>
+<li><a class="asr-paper-code" aria-label="ASR12 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=979">ASR12</a><a class="math-content" href="https://liyc-math.github.io/papers/implication-depth-and-finite-representability-of-point-predicates/v1/record.html">Implication Depth and Finite Representability of Point Predicates</a></li>
+<li><a class="asr-paper-code" aria-label="ASR13 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=984">ASR13</a><a class="math-content" href="https://liyc-math.github.io/papers/canonical-dimension-and-recovery-depth-of-a-fixed-variety-over-number-fields/v1/record.html">Canonical Dimension and Recovery Depth of a Fixed Variety over Number Fields</a></li>
+<li><a class="asr-paper-code" aria-label="ASR14 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=194">ASR14</a><a class="math-content" href="https://liyc-math.github.io/papers/galois-supports-of-open-subsets-and-sharp-section-bounds/v1/record.html">Galois Supports of Open Subsets and Sharp Section Bounds</a></li>
+<li><a class="asr-paper-code" aria-label="ASR15 in the collected book" href="../r000001-dc8398df1d9b/monograph.pdf#page=1041">ASR15</a><a class="math-content" href="https://liyc-math.github.io/papers/bounded-degree-recognition-of-intermediate-fields/v1/record.html">Bounded-Degree Recognition of Intermediate Fields</a></li>
+
+ </ol></details>
+</section>
+<section class="chapter-block" id="cite">
+ <h2>How to cite</h2>
+ <p>Yangcheng Li, <em>Arithmetic Theory of Structural Realizability</em>, research monograph in seven volumes, web edition w001, text 1.145, 2027. Cite a result by volume and number, for example <a href="../r000001-dc8398df1d9b/volume-02.pdf#page=150">Volume II, Theorem 113.8</a>.</p>
+ <p class="meta">School of Mathematical Sciences, South China Normal University · <a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a></p>
+ <p class="asr-nav"><a href="citation.bib" download>Download BibTeX</a><a href="https://liyc-math.github.io/arithmetic-realizability/w001/">Permanent link to w001</a><a href="SHA256SUMS.txt">PDF checksums</a></p>
+ <details class="bib"><summary>BibTeX</summary><pre class="bibtex">@misc&#123;LiASRw001,
+  author = &#123;Li, Yangcheng&#125;,
+  title = &#123;Arithmetic Theory of Structural Realizability&#125;,
+  year = &#123;2027&#125;,
+  month = jan,
+  note = &#123;Research monograph in seven volumes, web edition w001, text 1.145, 2 January 2027&#125;,
+  url = &#123;https://liyc-math.github.io/arithmetic-realizability/w001/&#125;
+&#125;</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+ <p class="meta">The overview and reading guide contain selected pages from this edition. Each has a new navigation page. The original printed page numbers are retained. Problem statuses refer to this manuscript.</p>
+</section>
+</section>
+<div class="end-links"><a href="https://liyc-math.github.io/arithmetic-realizability.html">Project page</a><a href="#main">Back to top ↑</a></div></main>
+<script>if(location.hash==='#related')document.querySelector('#related details').open=true</script>
+</body></html>

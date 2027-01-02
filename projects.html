@@ -26,7 +26,7 @@ permalink: /projects.html
   <section class="shelf" aria-labelledby="field-{{ forloop.index }}">
     <div class="shelf-title"><h2 id="field-{{ forloop.index }}">{{ section.name | escape }}</h2>
     <span class="meta">{{ section.items.size }} project{% if section.items.size != 1 %}s{% endif %}</span></div>
-    <div class="shelf-grid">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}
+    <div class="shelf-grid{% if section.items.size >= 3 %} featured-three{% endif %}">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}
     {% if section.items.size == 1 %}{% assign single = section.items | first %}{% assign single_page = project_pages | where: 'project_slug', single.slug | first %}
       {% if single_page.project_figure %}<div class="field-figure"><img src="{{ single_page.project_figure | escape }}" alt="{{ single_page.figure_alt | escape }}"></div>{% endif %}
     {% endif %}
