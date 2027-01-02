@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundations of Structural Generation Theory · w001 | Yangcheng Li</title>
+<meta name="description" content="How many inputs does it take to span a finite-dimensional algebra by products? Which identities control how this cost grows?">
+<meta name="author" content="Yangcheng Li"><link rel="canonical" href="https://liyc-math.github.io/structural-generation.html">
+<meta name="citation_title" content="Foundations of Structural Generation Theory">
+<meta name="citation_author" content="Yangcheng Li">
+<meta name="citation_author_institution" content="School of Mathematical Sciences, South China Normal University">
+<meta name="citation_author_email" content="liyc@m.scnu.edu.cn">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://liyc-math.github.io/structural-generation/w001/monograph.pdf">
+<meta property="og:title" content="Foundations of Structural Generation Theory"><meta property="og:type" content="website">
+<meta property="og:url" content="https://liyc-math.github.io/structural-generation.html"><meta property="og:description" content="How many inputs does it take to span a finite-dimensional algebra by products? Which identities control how this cost grows?">
+<style>:root{color-scheme:light;--bg:#fcfaf7;--wine:#59323e;--accent:#884c5b;--ink:#262626;--muted:#6d6465;--line:#e8e0dd;--soft:#f3eeea;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans)}[hidden]{display:none!important}.wrap{width:min(100% - 64px,1000px);margin-inline:auto}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--wine)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}h1,h2,h3{font-family:var(--serif);color:var(--wine);font-weight:400;margin:0;overflow-wrap:anywhere}h1{font-size:clamp(42px,6vw,65px);line-height:1.12;letter-spacing:-.035em}h2{font-size:30px;line-height:1.25;letter-spacing:-.02em}h3{font-size:21px;line-height:1.4}p{margin:0 0 10px}.site-header{border-bottom:1px solid var(--line)}.nav-wrap{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 20px/1.2 var(--serif);text-decoration:none;color:var(--wine);white-space:nowrap}.brand span{font:400 13px var(--sans);color:var(--muted);margin-left:5px}nav{display:flex;align-items:center;gap:27px}nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:10px 0}nav a[aria-current=page]{color:var(--wine);box-shadow:inset 0 -2px var(--wine)}.eyebrow{font:650 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px}.meta,.metadata,time{font:13px/1.6 var(--sans);color:var(--muted)}.intro{font-size:17px;color:var(--muted);line-height:1.6}.profile{padding:76px 0 45px}.chinese-name{font:400 clamp(22px,3vw,31px)/1.5 var(--sans);letter-spacing:0;white-space:nowrap;vertical-align:middle;color:var(--muted);margin-left:12px}.affiliation{font-size:17px;line-height:1.6;margin:19px 0 12px}.profile-links,.links,.paper-links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font:14px/1.6 var(--sans)}.profile-links{margin-top:26px}.primary-link{background:var(--wine);color:white;text-decoration:none;padding:11px 18px;border:1px solid var(--wine);border-radius:4px;font-weight:550;display:inline-flex;gap:18px;align-items:center}.primary-link:hover{background:#744454;color:#fff}.archive-overview{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--soft);border-block:1px solid var(--line);padding:24px 27px;margin:0 0 43px}.archive-overview p{margin:0}.archive-overview .eyebrow{margin-bottom:6px}.archive-number{font:400 46px/1.1 var(--serif);color:var(--wine)}.archive-number span{font:400 20px var(--serif)}.archive-overview .meta{margin-top:6px}.text-link,.all-link{font-size:14px;font-weight:550}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:15px}.update-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;padding:17px 0;border-top:1px solid var(--line)}.update-row time{padding-top:4px}.update-row h3{font-size:19px}.update-row h3 a,.paper-title{color:var(--wine);text-decoration:none}.update-row h3 a:hover,.paper-title:hover{text-decoration:underline}.update-row p{margin:3px 0 0}.all-link{margin:15px 0 40px}.contact{padding:27px 0 42px;border-top:1px solid var(--line)}.contact h2{font-size:26px;margin:0 0 12px}.sep{margin:0 8px;color:var(--muted)}.site-footer{border-top:1px solid var(--line);padding:21px 0 28px;font:12px/1.6 var(--sans);color:var(--muted)}.footer-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.page-intro{padding:49px 0 18px}.page-intro h1{font-size:48px;margin-bottom:10px}.library-main{padding-bottom:45px}.paper-filter{background:var(--soft);border:1px solid var(--line);padding:18px;border-radius:4px;margin:18px 0 17px}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.filter-search{grid-column:1/-1}.filter-field{display:grid;gap:5px;min-width:0}.filter-field label{font-size:12px;color:var(--muted);font-weight:600}.paper-filter input,.paper-filter select{width:100%;min-width:0;max-width:100%;border:1px solid #d3c8c5;border-radius:4px;background:#fff;color:var(--ink);padding:10px 11px;font-size:14px}.filter-bottom,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filter-bottom{margin-top:14px}.filter-bottom p{margin:0}.small-button,.copy-bibtex,.pager button{background:transparent;color:var(--wine);border:1px solid #d3c8c5;border-radius:4px;padding:7px 12px;font:13px/1.5 var(--sans)}.paper{padding:19px 0;border-top:1px solid var(--line);scroll-margin-top:20px}.paper:target{background:var(--soft)}.paper .metadata{margin-bottom:5px}.paper h3{font-size:21px;font-weight:400}.paper .authors{font-size:14px;color:var(--ink);margin:6px 0 3px}.paper .paper-links{margin:7px 0 0;gap:8px 15px;font-size:13px}.paper .paper-links a:first-child{font-weight:550}.paper .category-line{font-size:12px;color:var(--muted);margin:5px 0 0}.pager{border-top:1px solid var(--line);padding:18px 0 0;margin-top:12px}.pager .meta{margin:0}.pager-buttons{display:flex;gap:8px}.detail-main{max-width:880px;padding-top:26px;padding-bottom:48px}.breadcrumb{margin:0 0 25px;font-size:13px;color:var(--muted)}.detail-main h1{font-size:clamp(32px,4.7vw,48px);line-height:1.2;margin:8px 0 15px}.detail-main .detail-authors{font-size:17px;color:var(--ink);margin:0 0 5px}.detail-main .links{margin:19px 0 25px}.detail-main h2{margin:23px 0 10px;font-size:27px}.abstract{font:17px/1.7 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}.abstract-section{border-top:1px solid var(--line);padding-top:5px;margin-bottom:24px}.detail-main details{border-top:1px solid var(--line);padding:14px 0;margin:0}.detail-main details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--wine);font-size:14px;font-weight:600}details p{margin:10px 0}.citation,.versions{overflow-wrap:anywhere}.versions{padding-left:20px}.bibtex{background:var(--soft);padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;border:1px solid var(--line)}.keywords{font-size:14px}.archive-note{margin:20px 0 0}.empty{padding:25px 0;color:var(--muted)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}.math-content{min-width:0}.no-math{overflow-wrap:anywhere}@media(max-width:760px){.wrap{width:calc(100% - 40px)}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{padding:48px 0 35px}.archive-overview{padding:19px;gap:14px}.update-row{grid-template-columns:100px minmax(0,1fr);gap:12px}}@media(max-width:480px){.wrap{width:calc(100% - 32px)}.nav-wrap{min-height:64px;gap:8px}.brand{font-size:16px}.brand span{display:none}nav{gap:15px}nav a{font-size:13px}.profile{padding:38px 0 28px}.chinese-name{display:block;margin:6px 0 0}.archive-overview{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-heading{align-items:flex-start}.section-heading h2{font-size:26px}.section-heading .meta{font-size:11px}.update-row{grid-template-columns:1fr;gap:3px;padding:13px 0}.update-row time{padding:0;font-size:12px}.page-intro{padding:30px 0 9px}.page-intro h1{font-size:42px}.paper-filter{padding:12px}.filter-grid{gap:9px}.paper-filter select,.paper-filter input{font-size:13px;padding:8px}.paper h3{font-size:20px}.footer-wrap{flex-direction:column;gap:5px}}
+
+/* Research navigation, v9 */
+.v9-home{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.v9-tabs{display:flex;gap:clamp(12px,3vw,34px);border-bottom:1px solid var(--line);margin:0 0 19px}
+.v9-tabs a{padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:14px}
+.v9-tabs a[aria-current],.v9-tabs a:hover{color:var(--wine);box-shadow:inset 0 -2px var(--accent)}
+.v9-tabs a[aria-current]{font-weight:600}
+.series-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+#series-search{border:1px solid #d3c8c5;border-radius:4px;background:white;font:14px var(--sans);padding:9px 12px;width:min(320px,55%)}
+.area-row,.area-return{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--wine);transition:background .16s}
+.area-row{border-top:1px solid var(--line);padding:17px 0;font:22px/1.32 var(--serif)}
+.area-row:last-child{border-bottom:1px solid var(--line)}
+.area-row .meta{margin-left:auto;white-space:nowrap}
+.area-row:after,.area-return:before{content:"";width:28px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18' fill='none' stroke='%23834b5a' stroke-width='1.5'%3E%3Cpath d='M1 9h29m-8-8 8 8-8 8'/%3E%3C/svg%3E");transition:transform .18s}
+.area-row:hover,.area-return:hover{background:var(--soft)}
+.area-row:hover:after{transform:translateX(4px)}
+.area-return:before{transform:rotate(180deg)}
+.area-return{width:fit-content;min-height:44px;font:500 15px var(--sans);gap:12px;color:var(--accent)}
+.area-return:last-child{width:100%;margin-top:32px;border-block:1px solid var(--line);padding:17px 0}
+.area-page h2{font-size:clamp(29px,4vw,39px);margin:15px 0 12px}
+.area-page>p{max-width:75ch;color:var(--muted);font-size:16px;line-height:1.65}
+.area-page h3{font:600 14px var(--sans);color:var(--accent);margin:32px 0 12px}
+.area-page ul{list-style:none;padding:0;margin:18px 0;counter-reset:paper}
+.area-page li{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.area-page li:before{counter-increment:paper;content:counter(paper,decimal-leading-zero);font:13px var(--sans);color:var(--muted)}
+.area-page li a{font:19px/1.4 var(--serif);text-decoration:none;color:var(--wine)}
+.area-page li a:hover{text-decoration:underline}
+@media(max-width:620px){.series-toolbar{flex-direction:column-reverse;align-items:stretch;gap:7px;margin-bottom:9px}#series-search{width:100%}.area-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:19px;padding:14px 0}.area-row .meta{margin:0}.area-row:after{grid-column:2;grid-row:1/3}.area-page li a{font-size:17px}.area-page li{gap:10px}}
+
+.project-lines{padding:10px 0 4px}.project-lines a,.project-paper a{font-weight:550;text-underline-offset:3px}.project-paper{margin:9px 0 4px}
+</style><style>/* Shared project shelf, reading rooms and home page. */
+.portal{--line:#ded8d0;--wine:#532735;--muted:#655f5d;--accent:#814252;--paper:#fcfaf7;--gold:#ac8852}
+.portal .wrap{width:min(1080px,100% - 72px)}
+.portal a{text-decoration:none}
+.portal a:hover{text-decoration:underline}
+.portal .brand:hover,.portal nav a:hover{text-decoration:none;color:var(--wine)}
+.portal a:focus-visible{outline-offset:4px}
+.portal .primary-link,.outline-link{font:550 14px/1.4 var(--sans);padding:12px 19px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.portal .primary-link:hover,.portal .outline-link:hover{text-decoration:none}
+.outline-link{border:1px solid #bdaaae;color:var(--wine)}
+.outline-link:hover{background:#f4eeeb}
+.portal .eyebrow{letter-spacing:.16em;font-size:11px;line-height:1.6}
+.portal .contact a,.portal .site-footer a,.portal .chapter-block p a{text-decoration:underline}
+.skip{position:absolute;left:-200vw}.skip:focus{top:0;left:0;background:white;z-index:5;padding:10px}
+.identity,.project-hero{display:grid;grid-template-columns:1.23fr 1fr;gap:30px;align-items:center;padding:47px 0 46px}
+.identity h1{font-size:clamp(54px,5.7vw,76px);letter-spacing:-.046em}
+.identity .chinese-name{font-size:clamp(22px,2vw,29px);margin-left:10px}
+.identity .affiliation{margin:16px 0;line-height:1.65;font-size:17px}
+.identity .profile-links{gap:13px;margin-top:24px}
+.identity-figure,.project-hero>img{width:100%;height:auto;display:block}
+.shelf-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:0 0 14px}
+.shelf-title h2,.chapter-block h2,.volume-section h2,.twin-feeds h2{font-size:clamp(26px,2.4vw,32px)}
+.more,.view-book{font:550 14px/1.45 var(--sans);color:var(--accent)}
+.more{white-space:nowrap}
+.more span,.view-book span{margin-left:3px}
+.shelf-grid,.twin-feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}
+.shelf-item{display:flex;flex-direction:column;padding:29px 0 30px;min-width:0}
+.shelf-item:nth-child(n+3){border-top:1px solid var(--line)}
+.shelf-item:nth-child(odd){position:relative}
+.shelf-item:nth-child(odd):not(:last-child):after{position:absolute;content:"";right:-25px;top:29px;bottom:29px;width:1px;background:var(--line)}
+.book-link{display:flex;align-items:flex-start;gap:24px;flex:1}
+.book-copy{min-width:0;flex:1;align-self:stretch;display:flex;flex-direction:column}
+.book-copy h3{color:var(--ink);font:400 clamp(22px,1.95vw,26px)/1.15 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.book-spec,.vol-name{text-transform:uppercase;font:650 11px/1.5 var(--sans);letter-spacing:.1em;color:var(--tone);margin:0 0 8px}
+.book-spec span{margin:0 3px}
+.book-question{font-size:14px;color:var(--muted);line-height:1.55;margin:10px 0 14px}
+.view-book{margin-top:auto;font-size:13px;color:var(--tone)}
+.portal .book-link:hover,.portal .volume:hover{text-decoration:none}
+.book-link:hover h3,.volume:hover .vol-title{color:var(--tone);text-decoration:underline;text-decoration-thickness:1px}
+.book-link:hover .folio{transform:translateY(-3px)}
+[data-book]{--tone:#2e5c51;--ground:#194339;--shine:#376657;--pale:#f0f3ef;--type:#f9e5b6}
+[data-book="unification"]{--tone:#733347;--ground:#512033;--shine:#7c4051;--pale:#f4efeb}
+[data-book="quantum-reconstruction"]{--tone:#295373;--ground:#183650;--shine:#375f7f;--pale:#eef2f5}
+.folio{flex:none;display:flex;position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;width:120px;aspect-ratio: .70;padding:14px 9px 12px 13px;overflow:hidden;color:var(--type);background:linear-gradient(90deg,#0004,#fff3 2.6%,#0003 4%,#0004 5%,#fff1 6%,transparent 8%),repeating-linear-gradient(108deg,#fff0 0 1.7px,#ffffff09 1.7px 2.4px),linear-gradient(115deg,var(--shine),var(--ground) 80%);border-radius:3px 1px 2px 3px;box-shadow:inset 0 0 0 1px #26151e33,1px 1px 0 #e4d2ba,2px 2px 0 #fff7e8,3px 3px 0 #b8a896,3px 4px 0 var(--ground),5px 7px 11px -3px #2e242456;transition:transform .18s ease;text-align:center}
+.folio:before{position:absolute;content:"";inset:5.7% 6% 5.5% 10%;border:1px solid currentColor;opacity:.4;pointer-events:none}
+.cover-label,.cover-base{font:500 6px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.195em;position:relative;white-space:nowrap}
+.cover-label{padding-top:5px}
+.cover-base{margin:0 0 4px}
+.cover-title{margin:13% 0 0;font:400 14px/1.12 var(--serif);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.folio img{width:75%;height:38%;object-fit:contain;margin:auto 0}
+.archive-strip{display:flex;gap:4%;align-items:center;justify-content:space-between;padding:18px 26px;background:#f2ede7;border-block:1px solid var(--line)}
+.archive-strip a:not(.more){display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px}
+.archive-strip strong{font:400 34px/1.2 var(--serif);color:var(--wine)}
+.twin-feeds{padding:44px 0 36px}
+.twin-feeds h2{padding-bottom:12px}.twin-feeds article{padding:14px 0 17px;border-top:1px solid var(--line)}
+.twin-feeds article h3{font-size:19px;line-height:1.35;margin-top:3px}.twin-feeds article h3 a{color:var(--wine)}
+.twin-feeds article p{font:14px/1.6 var(--sans);margin:6px 0 0;color:var(--muted)}
+.dir-title{padding:56px 0 37px}.dir-title h1{font-size:clamp(41px,5vw,57px);margin-bottom:14px}
+.dir-title .intro{max-width:62ch;margin-bottom:0}
+.directory .shelf{margin-bottom:26px}.area-links{margin-bottom:28px}
+.quick,.end-links{display:flex;gap:10px 21px;flex-wrap:wrap;font:500 13px/1.5 var(--sans)}
+.quick{padding:18px 0 0;margin-top:21px;border-top:1px solid var(--line)}
+.quick a{color:var(--tone);text-decoration:underline;text-decoration-color:#bbaea1}
+.end-links{margin:12px 0 34px;padding-top:23px;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}
+.back-index{display:inline-block;font-size:14px;margin-top:24px}
+.project-hero{grid-template-columns:1.44fr 1fr;padding:24px 0 39px;gap:34px}
+.project-hero h1{font-size:clamp(36px,3.8vw,49px);line-height:1.09;letter-spacing:-.029em;color:var(--tone);text-wrap:balance}
+.project-hero .eyebrow{color:var(--tone);margin-bottom:10px}
+.lede{font:16px/1.6 var(--sans);max-width:61ch;color:var(--muted);margin:17px 0 21px}
+.front-cover{display:grid;place-content:center}
+.front-cover .folio{transform:scale(1.18)}
+.hero-links{gap:11px 22px}
+.monograph a,.monograph h2,.monograph h3{color:var(--tone)}
+.monograph .primary-link{background:var(--tone);border-color:var(--tone);color:white;font-size:14px;padding:12px 17px;gap:9px}
+.monograph .primary-link:hover{opacity:.9}
+.edition-meta{color:var(--muted);font:14px/1.6 var(--sans);margin:14px 0 18px}
+.edition-meta strong{color:var(--tone)}.edition-meta a{display:inline-block;margin-left:13px}
+#edition-alert{background:var(--pale);font-size:15px;padding:14px 18px;border-left:2px solid var(--tone);margin-bottom:20px}
+#current-files>.inline-guide{display:none}
+.reading{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:26px 28px;gap:52px}
+.reading-item{display:flex;gap:23px;align-items:center}
+.reading-item+.reading-item{position:relative}
+.reading-item+.reading-item:before{content:"";width:1px;position:absolute;top:2px;bottom:2px;left:-26px;background:var(--tone);opacity:.18}
+.reading-item h3{font-size:24px;line-height:1.17}
+.reading-item p{color:var(--muted);font-size:14px;line-height:1.54;margin:7px 0 10px}
+.reading-item .links{gap:7px 16px;font-size:13px}.reading-item .links a:first-child{font-weight:650}
+.reading-item .folio{width:92px;padding:10px 7px 8px 10px}
+.reading-item .cover-title{font-size:11px}.reading-item .cover-label,.reading-item .cover-base{font-size:5px}
+.light-book .folio{--type:var(--tone);--shine:#fff8e9;--ground:#eee1c9}
+.light-book .folio img{filter:brightness(.52) saturate(.55)}
+.volumes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding:0;margin:16px 0 0;list-style:none}
+.volume-section{padding:37px 0 28px}
+.volumes li{border-top:1px solid var(--line);display:flex;align-items:flex-start;position:relative}
+.volume{flex:1;min-width:0;display:flex;flex-direction:column;padding:19px 0 23px;align-self:stretch}
+.vol-name{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-right:6px}.vol-name span{letter-spacing:0;font-weight:500;color:var(--muted)}
+.vol-title{font:19px/1.3 var(--serif);color:var(--ink)}
+.vol-download{display:grid;place-content:center;width:32px;height:42px;margin:6px -4px 0 0}
+.vol-download:hover{background:var(--pale)}
+.research-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,318px),1fr));gap:20px 48px;padding:28px 30px 16px;background:var(--pale);margin-bottom:12px}
+.research-notes h2{font-size:26px;margin-bottom:13px}.research-notes p{margin-bottom:15px}
+.chapter-block{padding:25px 0 18px}.chapter-block h2{margin:0 0 14px}
+.chapter-block p{max-width:82ch}.monograph .meta{font-size:14px}
+.monograph summary{color:var(--tone);min-height:44px;line-height:1.5;padding:12px 0}
+.monograph details{border-top:1px solid var(--line)}.monograph details:last-child{border-bottom:1px solid var(--line)}
+.papers-linked ol{padding-left:30px;margin:0 0 16px}.papers-linked li{padding:8px 0 8px 6px;font:18px/1.35 var(--serif)}.papers-linked li::marker{font:13px var(--sans);color:var(--muted)}
+.bibtex{background:var(--pale);line-height:1.6}.bib button{margin-bottom:16px}
+.revision summary span{margin-left:1em;font-weight:400;color:var(--muted)}.release-notes{white-space:pre-line}
+.revision[open]{padding-bottom:20px}.past-files{padding-top:12px}
+@media(max-width:1040px){
+ .portal .wrap{width:calc(100% - 52px)}
+ .shelf-grid,.twin-feeds{column-gap:36px}.shelf-item:nth-child(odd):not(:last-child):after{right:-18px}
+ .folio{width:101px;padding:10px 6px 9px 10px}.cover-title{font-size:12px}.cover-base,.cover-label{font-size:5.5px}
+ .book-link{gap:19px}.identity{grid-template-columns:1.28fr 1fr}.reading{padding:22px 20px;gap:34px}.reading-item+.reading-item:before{left:-17px}
+ .reading-item{gap:16px}.reading-item h3{font-size:22px}.hero-links{font-size:13px;gap:11px 17px}
+ .archive-strip{gap:2%}.project-hero{gap:18px}
+}
+@media(max-width:860px){
+ .shelf-grid{grid-template-columns:1fr}.shelf-item{padding:24px 0}.shelf-item:nth-child(n+2){border-top:1px solid var(--line)}.shelf-item:after{display:none}
+ .shelf-item .folio{width:110px}.cover-title{font-size:13px}.book-link{gap:24px}.book-copy h3{font-size:25px}
+ .shelf-item .book-question{margin-bottom:12px}
+ .identity .chinese-name{margin:6px 0 0;display:block;font-size:22px}.identity{padding:36px 0}
+ .archive-strip{padding:16px;flex-wrap:wrap;gap:8px 20px}.archive-strip strong{font-size:28px}.archive-strip .more{font-size:13px}
+ .project-hero{grid-template-columns:1.6fr 1fr}.reading{grid-template-columns:1fr;gap:22px}.reading-item+.reading-item{padding-top:20px;border-top:1px solid var(--line)}.reading-item+.reading-item:before{display:none}
+ .volumes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reading-item .folio{width:81px}.reading-item .cover-title{font-size:10px}
+}
+@media(max-width:660px){
+ .portal .wrap{width:calc(100% - 36px)}.twin-feeds,.identity,.project-hero{grid-template-columns:1fr}
+ .identity-figure,.project-hero>img,.front-cover{display:none}
+ .identity{padding:39px 0 40px}.identity h1{font-size:clamp(39px,9.6vw,52px)}.identity .chinese-name{display:inline-block;margin:0 0 0 4px;font-size:19px}
+ .portal .eyebrow{font-size:10px;letter-spacing:.135em}.identity .affiliation{font-size:16px}
+ .portal .primary-link,.outline-link{font-size:13px;padding:12px 14px;gap:8px}.identity .profile-links{margin-top:20px;gap:10px}
+ .shelf-title h2,.twin-feeds h2{font-size:25px}.shelf-title{gap:9px;padding-bottom:11px}.more{font-size:12px}
+ .book-link{gap:18px}.shelf-item{padding:23px 0}.shelf-item .folio{width:84px}.cover-title{font-size:10px}.cover-base,.cover-label{font-size:4.5px}
+ .book-copy h3{font-size:21px}.book-question{font-size:13px;line-height:1.55}.view-book{font-size:13px}.book-spec{font-size:10px}
+ .archive-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 7px;text-align:center;padding:17px 8px}
+ .archive-strip a:not(.more){display:block;font-size:12px}.archive-strip strong{display:block}
+ .archive-strip .more{grid-column:1/-1;font-size:13px}.twin-feeds{gap:29px;padding:35px 0}.twin-feeds article h3{font-size:18px}
+ .dir-title{padding:37px 0 29px}.dir-title .intro{font-size:16px}.quick{gap:10px 17px;margin-top:15px;padding-top:13px}
+ .project-hero{padding:18px 0 32px}.project-hero h1{font-size:clamp(32px,7.8vw,39px)}.lede{font-size:15px}
+ .hero-links{gap:14px}.edition-meta{font-size:13px}.edition-meta time{font-size:13px}.edition-meta a{display:block;margin:7px 0 0}
+ .reading{padding:19px 16px}.reading-item h3{font-size:20px}.reading-item p{font-size:13px}.reading-item .links{gap:6px 13px}
+ .reading-item .folio{width:76px}.reading-item .cover-title{font-size:9px}.reading-item .cover-label,.reading-item .cover-base{font-size:4px}
+ .volumes{grid-template-columns:1fr}.vol-title{font-size:18px}.volume{padding:14px 0 17px}.vol-download{margin-top:1px}
+ .research-notes{padding:21px 17px 9px;gap:14px}.research-notes h2{font-size:23px}.research-notes p{font-size:14px}
+ .chapter-block h2,.volume-section h2{font-size:25px}.monograph .meta{font-size:13px}.volume-section{padding:26px 0 20px}
+}
+@media(max-width:360px){
+ .identity .chinese-name{display:block;margin:4px 0}.portal .primary-link,.outline-link{padding:11px 10px}
+ .book-copy h3{font-size:19px}.book-link{gap:14px}.shelf-item .folio{width:74px}.cover-title{font-size:9px}.shelf-title h2{font-size:22px}.reading-item .folio{width:66px}
+}
+@media(prefers-reduced-motion:reduce){.folio{transition:none}}
+.book-spec .label-version{margin:0;text-transform:none}
+.external{vertical-align:-.06em}
+.portal .hero-links .primary-link{white-space:nowrap}
+@media(max-width:490px){
+ .portal .hero-links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 21px}
+ .portal .hero-links .primary-link{grid-column:1/-1;justify-self:start}
+ .portal .hero-links a:not(.primary-link){font-size:14px}
+}
+
+/* Observation and Reconstruction, first web edition */
+[data-book="observation"]{--tone:#6e3347;--ground:#532133;--shine:#814055;--pale:#f4eeea}
+[data-book="observation"] .folio.or-cover{height:auto;aspect-ratio:298/421;padding:0;object-fit:cover}
+[data-book="observation"] .project-hero>img{max-width:326px;justify-self:center}
+[data-book="observation"] .project-hero{padding-bottom:30px}
+.obs-lookup{margin-top:24px;scroll-margin-top:20px}
+.obs-lookup .or-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;justify-content:space-between}
+.obs-lookup h2{font-size:clamp(23px,2.25vw,29px)}
+.obs-lookup form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;margin:14px 0}
+.obs-lookup input,.obs-lookup select,.obs-lookup button{color:var(--ink);background:#fffdfb;border:1px solid #cfc2ba;border-radius:4px;font:14px/1.55 var(--sans);padding:10px 14px;min-width:0}
+.obs-lookup form button{font-weight:570;color:var(--tone)}
+.obs-lookup .or-try{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.obs-lookup .or-try button{border:none;background:var(--pale);color:var(--tone);padding:3px 9px;font-size:13px}
+.obs-lookup button:hover{background:var(--tone);color:white}
+.obs-lookup summary{cursor:pointer;color:var(--tone);font:600 14px/1.5 var(--sans);padding:14px 0 4px}
+.obs-lookup .entry{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;font:18px/1.45 var(--serif);overflow-wrap:anywhere}
+.obs-lookup .entry span{margin-right:10px;color:var(--tone);font:620 14px/1.5 var(--sans)}
+.obs-lookup .rowlinks{display:flex;gap:8px 18px;flex-wrap:wrap;font:550 13px/1.6 var(--sans)}
+.obs-lookup .rowlinks a,.obs-lookup .or-heading a,.obs-reading a{text-decoration:underline;text-underline-offset:3px}
+.obs-lookup .or-heading a{font-size:14px}
+.obs-reading{margin:13px 0 3px;color:var(--muted);font-size:14px}
+.obs-pair{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--muted)}
+.obs-pair a{white-space:nowrap}
+.or-code{font:620 .75em/1.7 var(--sans);letter-spacing:.035em}
+@media(max-width:760px){
+ .obs-lookup form{grid-template-columns:minmax(0,1fr) auto}
+ .obs-lookup input{grid-column:1/-1;font-size:16px}
+ .obs-lookup .entry{grid-template-columns:1fr}
+ .obs-lookup .rowlinks{gap:5px 15px}
+ .obs-lookup .or-heading{display:block}
+}
+.obs-reading a{white-space:nowrap}
+.shelf-item[data-book="observation"]{--tone:#674064;--ground:#422846;--shine:#774d70}
+.shelf-item[data-book="observation"] .cover-title{font-size:12.5px;overflow-wrap:normal}
+@media(max-width:1040px){.shelf-item[data-book="observation"] .cover-title{font-size:10.8px}}
+@media(max-width:600px){.shelf-item[data-book="observation"] .cover-title{font-size:8.5px}}
+@media(max-width:375px){.shelf-item[data-book="observation"] .cover-title{font-size:7.6px}}
+@media(min-width:940px){.featured-three [data-book="observation"] .cover-title{font-size:8.2px}}
+
+@media(min-width:940px){
+ .featured-three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}
+ .featured-three .shelf-item{border:0;position:relative}
+ .featured-three .shelf-item:nth-child(odd):not(:last-child):after,.featured-three .shelf-item:not(:last-child):after{position:absolute;content:"";right:clamp(-20px,-1.5vw,-12px);top:29px;bottom:29px;width:1px;background:var(--line)}
+ .featured-three .book-copy{display:contents}
+ .featured-three .book-link{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto minmax(100px,auto) 1fr auto;gap:0 16px;align-items:start}
+ .featured-three .folio{width:80px;grid-row:1/3;padding:9px 5px 8px 8px}
+ .featured-three .cover-title{font-size:10px}
+ .featured-three .cover-base,.featured-three .cover-label{font-size:4.5px}
+ .featured-three .book-copy h3{font-size:clamp(19px,1.8vw,22px);text-wrap:balance}
+ .featured-three .book-spec{font-size:10px;margin-bottom:6px}
+ .featured-three .book-question,.featured-three .view-book{grid-column:1/-1}
+ .featured-three .book-question{margin:14px 0;line-height:1.58}
+}
+@media(max-width:939px){
+ .featured-three{grid-template-columns:1fr}
+ .featured-three .shelf-item:nth-child(n+2){border-top:1px solid var(--line)}
+ .featured-three .shelf-item:after{display:none}
+}
+
+/* Subject shelves and arithmetic edition */
+.home-main .shelf-grid+.shelf-grid{border-top:1px solid var(--line)}
+.portal .shelf-grid.featured-three .quick{align-items:center;gap:7px 14px;flex-wrap:wrap;font-size:12px}
+.shelf-item[data-book="arithmetic-realizability"],.monograph[data-book="arithmetic-realizability"]{--tone:#805125;--ground:#654320;--shine:#a07137;--pale:#f5efe5;--type:#fff1ca}
+.monograph[data-book="arithmetic-realizability"] .project-hero>img{width:100%;max-width:430px;justify-self:center}
+.monograph[data-book="arithmetic-realizability"] .reading-item img.folio{padding:0;height:auto;aspect-ratio:612/792;object-fit:contain}
+.asr-front{background:#fff;border:1px solid #e4d9cc}
+.asr-finder{margin:24px 0 6px;scroll-margin-top:20px}
+.asr-finder h2{font-size:clamp(23px,2.3vw,29px)}
+.asr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.asr-top>a,.asr-ref small,.asr-try,.asr-status,.asr-links,.asr-meta{font:14px/1.6 var(--sans)}
+.asr-top>a,.asr-links a,.asr-meta a,.asr-nav a{text-decoration:underline;text-underline-offset:3px}
+.asr-controls form{display:grid;grid-template-columns:minmax(0,1fr) 175px 165px auto;gap:10px;margin:13px 0}
+.asr-controls input,.asr-controls select,.asr-controls button{font:14px/1.55 var(--sans);padding:10px 13px;border:1px solid #cec2b2;border-radius:4px;background:#fffdfa;color:var(--ink);min-width:0}
+.asr-controls button{color:var(--tone);font-weight:580}
+.asr-try{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.asr-try button{font-size:13px;padding:4px 10px;background:var(--pale);border:none;font-weight:530}
+.asr-controls button:hover{background:var(--tone);color:white}
+.asr-status{color:var(--tone);font-weight:600;margin:14px 0 6px}
+.asr-status:empty{display:none}
+.asr-hit{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font:17px/1.45 var(--serif)}
+.asr-ref{font:14px/1.5 var(--sans);color:var(--tone)}
+.asr-ref small{display:block;color:var(--muted);font-size:12px}
+.asr-title{overflow-wrap:anywhere}
+.asr-links{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:13px;font-weight:560}
+.asr-links a{white-space:nowrap}
+.asr-nav{display:flex;gap:5px 20px;flex-wrap:wrap;font-size:14px;margin:17px 0 5px}
+.asr-meta{margin:10px 0;color:var(--muted)}
+.asr-paper-code{font:600 13px var(--sans)}
+.asr-nav+.asr-meta{font-size:13px;margin:6px 0 0}
+.asr-more{margin:8px 0}
+.asr-series{list-style:none;padding-left:0!important}
+.asr-series li{display:grid;grid-template-columns:66px 1fr;align-items:baseline;gap:5px}
+@media(max-width:940px){
+ .asr-controls form{grid-template-columns:1fr 1fr auto;gap:8px}
+ .asr-controls input{grid-column:1/-1;font-size:16px}
+ .asr-hit{grid-template-columns:155px minmax(0,1fr);gap:4px 10px}.asr-links{grid-column:2}
+}
+@media(max-width:620px){
+ .asr-hit{grid-template-columns:1fr}.asr-links{grid-column:1}
+ .asr-controls form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+ .asr-controls select,.asr-controls button{font-size:13px;padding:8px 6px}
+ .asr-try{gap:5px 7px}.asr-try button{padding:4px 7px}
+ .asr-top>a{font-size:13px}.asr-series li{grid-template-columns:1fr}
+ .asr-nav{gap:5px 12px}
+}
+@media(min-width:940px){
+ .featured-three .shelf-item:nth-child(3n):after{display:none}
+ .featured-three .shelf-item:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:385px){
+ .asr-controls form{grid-template-columns:1fr 1fr}
+ .asr-controls form button{grid-column:1/-1;padding-top:5px;padding-bottom:5px}
+ .asr-controls select{font-size:13px}
+}
+
+/* Subject shelves and project lookup */
+.subject-heading{display:flex;gap:15px;align-items:baseline;padding-top:23px}
+.subject-heading h3{font:600 12px/1.6 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--wine)}
+.subject-heading span,.more-news summary,#project-filter{color:var(--muted);font:14px/1.6 var(--sans)}
+.shelf-grid+.subject-heading{border-top:1px solid var(--line)}
+.subject-heading+.shelf-grid .shelf-item{padding-top:19px}
+.more-news summary{cursor:pointer;color:var(--wine);padding:13px 0;border-block:1px solid var(--line)}
+#project-filter{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:-7px 0 24px}
+#project-filter label{font-weight:600;color:var(--wine)}
+#project-filter input{border:1px solid #c5bbb2;border-radius:4px;padding:10px 13px;background:#fffdfb;flex:1;min-width:0;max-width:450px}
+@media(max-width:600px){#project-filter input{order:3;flex:1 0 100%;max-width:none;font-size:16px}#project-filter{justify-content:space-between}.subject-heading h3{font-size:10px}.subject-heading span{font-size:12px}.directory .shelf-title h2{font-size:21px}.directory .shelf-title .meta{white-space:nowrap}}
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3){border-top:none}
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3n):after{display:none}
+ .directory .shelf-grid:has([hidden]) .shelf-item:after{display:none}
+}
+.shelf-item[data-book="qtt"],.monograph[data-book="qtt"]{--tone:#145963;--ground:#142c42;--shine:#195f68;--pale:#ecf3f1;--type:#ffdfb6}
+[data-book="qtt"] .cover-title{font-size:13px}
+@media(max-width:1040px){[data-book="qtt"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="qtt"] .cover-title{font-size:9px}}
+@media(max-width:375px){[data-book="qtt"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="qtt"] .cover-title{font-size:8.8px}}
+[data-book="qtt"] .project-hero>img{max-width:385px;justify-self:center}
+[data-book="qtt"] .project-hero h1{color:#142c42}
+
+/* Subject shelves and the four-label lattice */
+[data-book="structural-dependency"]{--tone:#443676;--ground:#29204e;--shine:#574582;--pale:#f1eef6;--type:#ffe4ae}
+[data-book="structural-dependency"] .project-hero>img{max-width:415px;justify-self:center}
+[data-book="structural-dependency"] .project-hero h1{color:#2d2553;font-size:clamp(34px,3.55vw,48px)}
+[data-book="structural-dependency"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="structural-dependency"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="structural-dependency"] .cover-title{font-size:9px}[data-book="structural-dependency"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="structural-dependency"] .cover-title{font-size:8px}}
+@media(min-width:940px){
+ .featured-three [data-book="structural-dependency"] .cover-title{font-size:8.5px}
+ .featured-three .shelf-item .quick{margin-top:15px;gap:5px 11px;padding-top:13px}
+ .featured-three .shelf-item .book-copy h3{font-size:clamp(18px,1.64vw,21px)}
+ .featured-three .shelf-item .book-link{grid-template-columns:80px minmax(0,1fr)}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item{grid-column:span 2}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4){grid-column:span 3}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4) .book-link{grid-template-rows:auto minmax(78px,auto) 1fr auto}
+}
+
+/* Compatibility Theory */
+[data-book="compatibility"]{--tone:#095e58;--ground:#073a39;--shine:#136b62;--pale:#e8f2ee;--type:#f9db9f}
+[data-book="compatibility"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="compatibility"] .project-hero h1{color:#103e3b;font-size:clamp(34px,3.55vw,48px)}
+[data-book="compatibility"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="compatibility"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="compatibility"] .cover-title{font-size:9px}[data-book="compatibility"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="compatibility"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="compatibility"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="compatibility"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+
+/* Structural Generation */
+[data-book="structural-generation"]{--tone:#284582;--ground:#172b57;--shine:#345395;--pale:#eaf0fa;--type:#ffdfa6}
+[data-book="structural-generation"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="structural-generation"] .project-hero h1{color:#1c3262;font-size:clamp(34px,3.55vw,48px)}
+[data-book="structural-generation"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="structural-generation"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="structural-generation"] .cover-title{font-size:9px}[data-book="structural-generation"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="structural-generation"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="structural-generation"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="structural-generation"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+/* Balance a last row of one or two projects across larger collections. */
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three:not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .portal .shelf-grid.featured-three:not(:has([hidden]))>.shelf-item{grid-column:span 2}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(-n+4),
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+2):last-child)>.shelf-item:nth-last-child(-n+2){grid-column:span 3}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(3):after{display:none}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(2):after{display:block}
+}
+</style>
+<script>document.addEventListener('DOMContentLoaded',function(){
+(() => {
+  'use strict';
+  const root = document.querySelector('.monograph');
+  const current = root.dataset.current;
+  const id = new URLSearchParams(location.search).get('edition');
+  const get = key => document.getElementById(key);
+  const message = get('edition-alert');
+  if (id && id !== current) {
+    const record = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === id);
+    const archive = record?.querySelector('.past-files');
+    message.hidden = false;
+    if (archive) {
+      const prefix = id + '-';
+      const files = get('current-files');
+      files.replaceChildren(...[...archive.children].map(el => el.cloneNode(true)));
+      for (const el of files.querySelectorAll('[id]')) el.id = el.id.slice(prefix.length);
+      for (const link of files.querySelectorAll('a[href^="#"]')) link.hash = link.hash.replace('#'+prefix,'#');
+      const {title,question} = files.querySelector('.edition-meta').dataset;
+      get('project-title').textContent = title;
+      document.title = title + ' | Yangcheng Li';
+      root.querySelector('.lede').textContent = question;
+      root.querySelector('a[href="#volumes"]').hidden = !get('volumes');
+      const guide = files.querySelector('.inline-guide');
+      get('guide-link').hidden = !guide;
+      if (guide) get('guide-link').href = guide.href;
+      get('edition-heading').textContent = 'Archived edition';
+      message.textContent = 'You are reading an earlier edition. ';
+      const back = document.createElement('a');
+      back.href = location.pathname + '#edition';
+      back.textContent = 'Return to the current edition →';
+      message.append(back);
+      const nav = root.querySelector('.hero-links a[href="#related"]');
+      if (nav) nav.hidden = !get('related');
+    } else message.textContent = 'The requested edition could not be found. The current edition is shown below.';
+  }
+  function reveal() {
+    if (location.hash === '#related') {
+      const list = get('related')?.querySelector('details');
+      if (list) list.open = true;
+    }
+    if (location.hash === '#history') {
+      const item = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === (id||current));
+      if (item) item.open = true;
+    }
+  }
+  reveal();
+  addEventListener('hashchange', reveal);
+  if (navigator.clipboard?.writeText) for (const btn of document.querySelectorAll('.bib button')) {
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.previousElementSibling.textContent);
+        btn.nextElementSibling.textContent = ' Copied.';
+      } catch (_) {
+        btn.nextElementSibling.textContent = ' Select and copy the citation above.';
+      }
+    });
+  }
+})();
+
+});</script>
+
+</head>
+<body class="portal"><a href="#main" class="skip">Skip to the manuscript</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="https://liyc-math.github.io/">Yangcheng Li <span lang="zh-CN">李阳成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="https://liyc-math.github.io/">Home</a>
+      <a href="https://liyc-math.github.io/projects.html" aria-current="page">Projects</a>
+      <a href="https://liyc-math.github.io/papers.html">Papers</a>
+      <a href="https://liyc-math.github.io/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<style>
+@media(max-width:620px){
+.site-header .nav-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0 0}
+.site-header .brand{font-size:19px}.site-header .brand span{display:inline;font-size:12px}
+.site-header nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-header nav a{font-size:clamp(13px,3.6vw,14px);padding:7px 0 12px}
+}
+</style>
+
+
+<main class="wrap monograph" id="main" data-book="structural-generation" data-area="Mathematics" data-current="r000001-01fa86c13317">
+  <a class="back-index" href="https://liyc-math.github.io/projects.html">← All projects</a>
+  <header class="project-hero">
+    <div><p class="eyebrow">Mathematics · Research manuscript</p>
+      <h1 id="project-title">Foundations of Structural Generation Theory</h1>
+      <p class="lede">How many inputs does it take to span a finite-dimensional algebra by products? Which identities control how this cost grows?</p>
+      <div class="links hero-links">
+        <a class="primary-link" id="guide-link" href="../w001/guide.pdf">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"></path></svg>Reading guide</a>
+        <a href="#volumes">Browse volumes ↓</a>
+        <a href="#related">Related papers ↓</a>
+      </div>
+    </div>
+    <img src="./sg-hero.svg" alt="A balanced binary product tree branches from its central root to 128 leaves in seven levels.">
+    
+  </header>
+  <p id="edition-alert" class="meta" role="status" hidden></p>
+  <section id="edition" aria-labelledby="edition-heading">
+    <div class="shelf-title"><h2 id="edition-heading">Current edition</h2>
+      <a class="more" href="#history">Version history ↓</a></div>
+    <div id="current-files">
+      
+
+  <link rel="stylesheet" href="./book.css">
+<div class="edition-meta" data-title="Foundations of Structural Generation Theory" data-question="How many inputs does it take to span a finite-dimensional algebra by products? Which identities control how this cost grows?">
+<strong>w001</strong> · Revision v1.138 · <time datetime="2027-01-02">January 2, 2027</time> · 8 of 8 volumes
+<div class="sgt-jump"><a href="#finder">Search the book ↓</a><a href="#paths">Reading paths ↓</a><a href="#example">Try the example ↓</a><a href="#results">Results ↓</a><a href="#questions">Questions ↓</a><a href="#cite">Cite ↓</a></div></div>
+<a class="inline-guide" href="../w001/guide.pdf">Reading guide</a>
+<div class="reading"><div class="reading-item"><img class="folio sgt-cover" src="./overview.png" alt="" width="90" height="127">
+ <div><h3><a href="../w001/overview.pdf">Research overview</a></h3><p>Ten readings follow the main results from the first missing direction to the limits of effective comparison.</p><div class="links">
+ <a href="../w001/overview.pdf" target="_blank" rel="noopener" aria-label="Read Research overview">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="../w001/overview.pdf" download="SGT-overview-w001.pdf">Download · 11 pages</a></div></div></div><div class="reading-item"><img class="folio sgt-cover" src="./monograph.png" alt="" width="90" height="127">
+ <div><h3><a href="../w001/monograph.pdf">Complete monograph</a></h3><p>All eight volumes, with 46 chapters, 381 numbered sections and 26 appendices.</p><div class="links">
+ <a href="../w001/monograph.pdf" target="_blank" rel="noopener" aria-label="Read Complete monograph">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="../w001/monograph.pdf" download="SGT-monograph-w001.pdf">Download · 1,801 pages</a></div></div></div></div>
+<section class="sgt-find" id="finder" data-root="../w001/" aria-label="Search the book">
+ <div class="sgt-head"><h2>Find a result</h2><a href="../w001/guide.pdf" download="SGT-guide-w001.pdf">Reading guide · 13 pages ↓</a></div>
+ <div class="sgt-controls" hidden>
+ <form role="search" aria-label="Search Structural Generation Theory">
+ <input type="search" maxlength="160" autocomplete="off" aria-label="Number, title or keyword" placeholder="Number, title or keyword">
+ <select aria-label="Entry type"><option value="">All entries</option></select>
+ <select aria-label="Volume"><option value="">All volumes</option><option value="1">Volume I</option><option value="2">Volume II</option><option value="3">Volume III</option><option value="4">Volume IV</option><option value="5">Volume V</option><option value="6">Volume VI</option><option value="7">Volume VII</option><option value="8">Volume VIII</option><option value="0">Book only</option></select>
+ <button type="reset">Clear</button></form>
+ <div class="sgt-try">Browse <button data-query="291.1">291.1</button><button data-query="Theorem 295.1">Theorem 295.1</button><button data-query="Chapter">46 chapters</button><button data-query="core">35 guide selections</button><button data-query="SG05">SG05</button><button data-query="Fibonacci">Fibonacci</button></div>
+ <div class="sgt-try sgt-questions">Problems <button data-query="register">All 73</button><button data-query="Open">11 open</button><button data-query="Partial">37 partial</button><button data-query="Resolved">19 resolved</button><button data-query="Reduction">4 reductions</button><button data-query="Superseded">2 superseded</button></div>
+ <div class="sgt-count" role="status" aria-live="polite"></div><div class="sgt-hits"></div>
+ <div class="sgt-actions"><button type="button" class="small-button sgt-more" hidden>Show more</button><button type="button" class="sgt-copy" hidden>Copy search link</button></div></div>
+ <p class="sgt-tip">4,466 entries · Links use physical PDF pages. The reference lists track explicit citations in numbered statements and their associated proofs. A citation can be a comparison.</p>
+ <div class="sgt-nav"><a href="../w001/monograph.pdf#page=4">First example</a><a href="../w001/monograph.pdf#page=5">The common argument</a><a href="../w001/monograph.pdf#page=8">Paper concordance</a><a href="../w001/monograph.pdf#page=1747">Proof guide</a><a href="../w001/index.html" target="_blank" rel="noopener">Original index</a><a href="https://liyc-math.github.io/structural-generation.html">Current project page</a></div>
+ <noscript><p>The reading guide lists both sets of page numbers. Interactive search requires JavaScript.</p></noscript>
+</section>
+<script defer src="./catalogue.js"></script><script defer src="./finder.js"></script>
+<section id="paths"><h2>Six reading paths</h2><p class="sgt-flow">Each route below connects three entries across the manuscript. For the original chapter lists, open the <a href="../w001/guide.pdf">reading guide</a>.</p><div class="sgt-paths"><details class="sgt-route"><summary>From a word to an exponential rate</summary><ol><li><b>Theorem 6.4 · Exact dimension from context ranks</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=24" target="_blank" rel="noopener">Book · p. 24</a><a href="../w001/volume-01.pdf#page=16" target="_blank" rel="noopener">Vol. I · p. 16</a></div></li><li><b>Theorem 68.1 · Existence and finite bounds for the exponential rate</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=41" target="_blank" rel="noopener">Book · p. 41</a><a href="../w001/volume-01.pdf#page=33" target="_blank" rel="noopener">Vol. I · p. 33</a></div></li><li><b>Theorem 91.1 · Fixed systems have sub-square-root cost</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=105" target="_blank" rel="noopener">Book · p. 105</a><a href="../w001/volume-01.pdf#page=97" target="_blank" rel="noopener">Vol. I · p. 97</a></div></li></ol></details><details class="sgt-route"><summary>Intermediate and slow growth</summary><ol><li><b>Theorem 51.3 · Prescribing the exponent and coefficient</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=335" target="_blank" rel="noopener">Book · p. 335</a><a href="../w001/volume-02.pdf#page=192" target="_blank" rel="noopener">Vol. II · p. 192</a></div></li><li><b>Theorem 351.2 · Uniform lower bound</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=741" target="_blank" rel="noopener">Book · p. 741</a><a href="../w001/volume-04.pdf#page=197" target="_blank" rel="noopener">Vol. IV · p. 197</a></div></li><li><b>Theorem 357.2 · Uniform sharpness</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=755" target="_blank" rel="noopener">Book · p. 755</a><a href="../w001/volume-04.pdf#page=211" target="_blank" rel="noopener">Vol. IV · p. 211</a></div></li></ol></details><details class="sgt-route"><summary>Critical classes and the cost of a rate</summary><ol><li><b>Theorem 98.8 · Existence of rate-critical cores</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=413" target="_blank" rel="noopener">Book · p. 413</a><a href="../w001/volume-03.pdf#page=11" target="_blank" rel="noopener">Vol. III · p. 11</a></div></li><li><b>Theorem 291.1 · Universal minimum on a real interval</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=683" target="_blank" rel="noopener">Book · p. 683</a><a href="../w001/volume-04.pdf#page=139" target="_blank" rel="noopener">Vol. IV · p. 139</a></div></li><li><b>Theorem 295.1 · The full inverse formula</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=702" target="_blank" rel="noopener">Book · p. 702</a><a href="../w001/volume-04.pdf#page=158" target="_blank" rel="noopener">Vol. IV · p. 158</a></div></li></ol></details><details class="sgt-route"><summary>When a finite list suffices</summary><ol><li><b>Theorem 102.6 · Essential Fibonacci degrees</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=447" target="_blank" rel="noopener">Book · p. 447</a><a href="../w001/volume-03.pdf#page=45" target="_blank" rel="noopener">Vol. III · p. 45</a></div></li><li><b>Theorem 300.1 · The three attainment questions over any field</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=726" target="_blank" rel="noopener">Book · p. 726</a><a href="../w001/volume-04.pdf#page=182" target="_blank" rel="noopener">Vol. IV · p. 182</a></div></li><li><b>Theorem 325.1 · The full rate in paired alternation</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1440" target="_blank" rel="noopener">Book · p. 1440</a><a href="../w001/volume-06.pdf#page=14" target="_blank" rel="noopener">Vol. VI · p. 14</a></div></li></ol></details><details class="sgt-route"><summary>Arithmetic and detection</summary><ol><li><b>Theorem 125.6 · All arithmetic rate spectra</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=891" target="_blank" rel="noopener">Book · p. 891</a><a href="../w001/volume-05.pdf#page=43" target="_blank" rel="noopener">Vol. V · p. 43</a></div></li><li><b>Theorem 303.1 · The lower endpoint of alternation growth</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1369" target="_blank" rel="noopener">Book · p. 1369</a><a href="../w001/volume-05.pdf#page=521" target="_blank" rel="noopener">Vol. V · p. 521</a></div></li><li><b>Theorem 316.1 · An effective neighborhood for exact comparison</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1657" target="_blank" rel="noopener">Book · p. 1657</a><a href="../w001/volume-07.pdf#page=97" target="_blank" rel="noopener">Vol. VII · p. 97</a></div></li></ol></details><details class="sgt-route"><summary>What measurements can decide</summary><ol><li><b>Theorem 127.6 · Faithful marked inverse generation</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1613" target="_blank" rel="noopener">Book · p. 1613</a><a href="../w001/volume-07.pdf#page=53" target="_blank" rel="noopener">Vol. VII · p. 53</a></div></li><li><b>Theorem 301.1 · A fixed binary signature and cubic identities</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1644" target="_blank" rel="noopener">Book · p. 1644</a><a href="../w001/volume-07.pdf#page=84" target="_blank" rel="noopener">Vol. VII · p. 84</a></div></li><li><b>Theorem 313.1 · Comparison with an algebraic base</b><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1651" target="_blank" rel="noopener">Book · p. 1651</a><a href="../w001/volume-07.pdf#page=91" target="_blank" rel="noopener">Vol. VII · p. 91</a></div></li></ol></details></div></section><section id="example" class="gx-example" data-gx-example>
+ <h2>How many leaves does a product need?</h2>
+ <p>Both algebras have dimension four and one generator. Each copy of the generator costs one leaf. Choose a budget to see which nodes can be reached and how many independent directions their products span.</p>
+ <div class="gx-controls"><span>At most <i>j</i> leaves</span><div class="gx-choices" role="group" aria-label="Maximum number of leaves"><button type="button" data-gx-budget="1" aria-pressed="false" disabled>1</button><button type="button" data-gx-budget="2" aria-pressed="false" disabled>2</button><button type="button" data-gx-budget="3" aria-pressed="false" disabled>3</button><button type="button" data-gx-budget="4" aria-pressed="true" disabled>4</button><button type="button" data-gx-budget="5" aria-pressed="false" disabled>5</button><button type="button" data-gx-budget="6" aria-pressed="false" disabled>6</button><button type="button" data-gx-budget="7" aria-pressed="false" disabled>7</button><button type="button" data-gx-budget="8" aria-pressed="false" disabled>8</button></div></div>
+ <div class="gx-comparison">
+  <div class="gx-entry">
+   <div class="gx-head"><h3>Successive powers</h3><span><b class="gx-powers">4</b> of 4</span></div>
+   <p>Start from <i>x</i> in the ideal (<i>x</i>) of <i>K</i>[<i>x</i>] / (<i>x</i>⁵). Multiply by one more <i>x</i> at each step.</p>
+   <svg viewbox="0 0 320 185" class="gx-tree" role="img" aria-label="Four leaves yield the fourth power."><g><path class="gx-on" data-gx-cost="4" d="M148 21L97 69"></path><path class="gx-on" data-gx-cost="4" d="M148 21L222 69"></path><path class="gx-on" data-gx-cost="3" d="M97 69L48 117"></path><path class="gx-on" data-gx-cost="3" d="M97 69L148 117"></path><path class="gx-on" data-gx-cost="2" d="M48 117L21 165"></path><path class="gx-on" data-gx-cost="2" d="M48 117L75 165"></path></g><g><g class="gx-on" data-gx-cost="4" transform="translate(148 21)"><circle r="14"></circle><text y="5">x⁴</text></g><g class="gx-on" data-gx-cost="1" transform="translate(222 69)"><circle r="14"></circle><text y="5">x</text></g><g class="gx-on" data-gx-cost="3" transform="translate(97 69)"><circle r="14"></circle><text y="5">x³</text></g><g class="gx-on" data-gx-cost="1" transform="translate(148 117)"><circle r="14"></circle><text y="5">x</text></g><g class="gx-on" data-gx-cost="2" transform="translate(48 117)"><circle r="14"></circle><text y="5">x²</text></g><g class="gx-on" data-gx-cost="1" transform="translate(21 165)"><circle r="14"></circle><text y="5">x</text></g><g class="gx-on" data-gx-cost="1" transform="translate(75 165)"><circle r="14"></circle><text y="5">x</text></g></g></svg>
+   <div class="gx-sign">First lengths   <b>1, 2, 3, 4</b></div>
+  </div>
+  <div class="gx-entry">
+   <div class="gx-head"><h3>Successive squares</h3><span><b class="gx-squares">3</b> of 4</span></div>
+   <p>Start from <i>e</i>₀. Each basis vector squares to the next, up to <i>e</i>₃. All other products vanish.</p>
+   <svg viewbox="0 0 320 185" class="gx-tree" role="img" aria-label="Three rounds of squaring need eight leaves."><g><path class="gx-off" data-gx-cost="8" d="M160 21L84 69"></path><path class="gx-off" data-gx-cost="8" d="M160 21L236 69"></path><path class="gx-on" data-gx-cost="4" d="M84 69L46 117"></path><path class="gx-on" data-gx-cost="4" d="M84 69L122 117"></path><path class="gx-on" data-gx-cost="4" d="M236 69L198 117"></path><path class="gx-on" data-gx-cost="4" d="M236 69L274 117"></path><path class="gx-on" data-gx-cost="2" d="M46 117L27 165"></path><path class="gx-on" data-gx-cost="2" d="M46 117L65 165"></path><path class="gx-on" data-gx-cost="2" d="M122 117L103 165"></path><path class="gx-on" data-gx-cost="2" d="M122 117L141 165"></path><path class="gx-on" data-gx-cost="2" d="M198 117L179 165"></path><path class="gx-on" data-gx-cost="2" d="M198 117L217 165"></path><path class="gx-on" data-gx-cost="2" d="M274 117L255 165"></path><path class="gx-on" data-gx-cost="2" d="M274 117L293 165"></path></g><g><g class="gx-off" data-gx-cost="8" transform="translate(160 21)"><circle r="14"></circle><text y="5">e₃</text></g><g class="gx-on" data-gx-cost="4" transform="translate(84 69)"><circle r="14"></circle><text y="5">e₂</text></g><g class="gx-on" data-gx-cost="4" transform="translate(236 69)"><circle r="14"></circle><text y="5">e₂</text></g><g class="gx-on" data-gx-cost="2" transform="translate(46 117)"><circle r="14"></circle><text y="5">e₁</text></g><g class="gx-on" data-gx-cost="2" transform="translate(122 117)"><circle r="14"></circle><text y="5">e₁</text></g><g class="gx-on" data-gx-cost="2" transform="translate(198 117)"><circle r="14"></circle><text y="5">e₁</text></g><g class="gx-on" data-gx-cost="2" transform="translate(274 117)"><circle r="14"></circle><text y="5">e₁</text></g><g class="gx-on" data-gx-cost="1" transform="translate(27 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(65 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(103 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(141 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(179 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(217 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(255 165)"><circle r="14"></circle><text y="5">e₀</text></g><g class="gx-on" data-gx-cost="1" transform="translate(293 165)"><circle r="14"></circle><text y="5">e₀</text></g></g></svg>
+   <div class="gx-sign">First lengths   <b>1, 2, 4, 8</b></div>
+  </div>
+ </div>
+ <p class="gx-note" role="status" aria-atomic="true">Four leaves reach <i>x</i>⁴ and <i>e</i>₂. Only the powers span all four dimensions.</p>
+ <p class="gx-source">Compare the <a href="../w001/monograph.pdf#page=2">preface</a>, the table in <a href="../w001/monograph.pdf#page=15">Section 1</a> (<a href="../w001/volume-01.pdf#page=7">Vol. I, p. 7</a>) and the <a href="../w001/overview.pdf#page=2">overview</a>.</p>
+</section>
+<section class="volume-section" id="volumes"><h2>Individual volumes</h2><ol class="volumes"><li id="volume-01"><div class="sgt-v"><a class="volume" href="../w001/volume-01.pdf"><span class="vol-name">Volume I <span>150 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Foundations and generator bounds</span></a>
+ <p class="sgt-blurb">Compare powers with repeated squaring. Then ask why reaching exactly seven inputs can require more dimensions than reaching eight.</p>
+ <div class="sgt-nav"><a href="../w001/volume-01.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=12">Book · p. 12</a></div></div>
+ <a class="vol-download" href="../w001/volume-01.pdf" download="SGT-Volume-I-w001.pdf" aria-label="Download volume 01"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-02"><div class="sgt-v"><a class="volume" href="../w001/volume-02.pdf"><span class="vol-name">Volume II <span>275 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Growth laws and realization</span></a>
+ <p class="sgt-blurb">Compare two systems with the same leading growth law. Stop halfway along the logarithmic length scale and count the directions already gained.</p>
+ <div class="sgt-nav"><a href="../w001/volume-02.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=147">Book · p. 147</a></div></div>
+ <a class="vol-download" href="../w001/volume-02.pdf" download="SGT-Volume-II-w001.pdf" aria-label="Download volume 02"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-03"><div class="sgt-v"><a class="volume" href="../w001/volume-03.pdf"><span class="vol-name">Volume III <span>158 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Critical classes and their representations</span></a>
+ <p class="sgt-blurb">Start with two different products that double length. Follow the passage to a smaller class where every further identity lowers the rate.</p>
+ <div class="sgt-nav"><a href="../w001/volume-03.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=406">Book · p. 406</a></div></div>
+ <a class="vol-download" href="../w001/volume-03.pdf" download="SGT-Volume-III-w001.pdf" aria-label="Download volume 03"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-04"><div class="sgt-v"><a class="volume" href="../w001/volume-04.pdf"><span class="vol-name">Volume IV <span>324 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Sharp bounds and multilinear codimensions</span></a>
+ <p class="sgt-blurb">Fix a target length and minimize the dimension needed to reach it. Then reverse the comparison to bound the slowest possible growth.</p>
+ <div class="sgt-nav"><a href="../w001/volume-04.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=548">Book · p. 548</a></div></div>
+ <a class="vol-download" href="../w001/volume-04.pdf" download="SGT-Volume-IV-w001.pdf" aria-label="Download volume 04"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-05"><div class="sgt-v"><a class="volume" href="../w001/volume-05.pdf"><span class="vol-name">Volume V <span>608 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Arithmetic of growth rates</span></a>
+ <p class="sgt-blurb">Three new directions can multiply length by six. Compare one full cycle with its growth per step, then vary the characteristic.</p>
+ <div class="sgt-nav"><a href="../w001/volume-05.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=852">Book · p. 852</a></div></div>
+ <a class="vol-download" href="../w001/volume-05.pdf" download="SGT-Volume-V-w001.pdf" aria-label="Download volume 05"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-06"><div class="sgt-v"><a class="volume" href="../w001/volume-06.pdf"><span class="vol-name">Volume VI <span>154 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Finite bases and low-degree identities</span></a>
+ <p class="sgt-blurb">Compare vanishing of a trilinear expression with invariance under cyclic permutation. Track the change in the largest possible length.</p>
+ <div class="sgt-nav"><a href="../w001/volume-06.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=1430">Book · p. 1430</a></div></div>
+ <a class="vol-download" href="../w001/volume-06.pdf" download="SGT-Volume-VI-w001.pdf" aria-label="Download volume 06"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-07"><div class="sgt-v"><a class="volume" href="../w001/volume-07.pdf"><span class="vol-name">Volume VII <span>148 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Inverse problems and computability</span></a>
+ <p class="sgt-blurb">Start with a test for commutativity in characteristic two. Then compare the information available before and after marking the inputs.</p>
+ <div class="sgt-nav"><a href="../w001/volume-07.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=1564">Book · p. 1564</a></div></div>
+ <a class="vol-download" href="../w001/volume-07.pdf" download="SGT-Volume-VII-w001.pdf" aria-label="Download volume 07"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-08"><div class="sgt-v"><a class="volume" href="../w001/volume-08.pdf"><span class="vol-name">Volume VIII <span>300 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Problems, synthesis and computational appendices</span></a>
+ <p class="sgt-blurb">Start with the seven groups of questions in Section 381. Use the question index to distinguish complete answers, partial results and reductions.</p>
+ <div class="sgt-nav"><a href="../w001/volume-08.pdf#page=3">Introduction · p. 3</a><a href="../w001/monograph.pdf#page=1688">Book · p. 1688</a></div></div>
+ <a class="vol-download" href="../w001/volume-08.pdf" download="SGT-Volume-VIII-w001.pdf" aria-label="Download volume 08"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li></ol></section><div class="research-notes sgt-claims"><section id="results"><h2>Main results</h2><details open><summary>Two dimension budgets give one rate</summary><p>For a fixed field and a finite multilinear signature of arities at least two, the maximal length has the same exponential rate whether the budget counts all dimensions or just those beyond the generating space. The family of multilinear identities of degree at least two may be infinite.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=41" target="_blank" rel="noopener">Theorem 68.1 · p. 41</a><a href="../w001/volume-01.pdf#page=33" target="_blank" rel="noopener">Vol. I · p. 33</a><a href="../w001/monograph.pdf#page=43" target="_blank" rel="noopener">Proof · p. 43</a><a href="../w001/overview.pdf#page=3" target="_blank" rel="noopener">Overview · p. 3</a></div></details><details><summary>Prescribing intermediate growth</summary><p>Choose polynomial-time computable numbers 0 &lt; α &lt; 1 and c &gt; 0. A finite list of integral multilinear identities in one bilinear product makes the base-two logarithm of maximal length asymptotic to c · N<sup>α</sup> over every field, where N is the dimension budget.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=335" target="_blank" rel="noopener">Theorem 51.3 · p. 335</a><a href="../w001/volume-02.pdf#page=192" target="_blank" rel="noopener">Vol. II · p. 192</a><a href="../w001/monograph.pdf#page=335" target="_blank" rel="noopener">Proof · p. 335</a><a href="../w001/overview.pdf#page=4" target="_blank" rel="noopener">Overview · p. 4</a></div></details><details><summary>Keeping the rate while adding identities</summary><p>Every class of positive rate contains a subclass of the same rate in which each new multilinear identity lowers the rate. The field and signature stay fixed. The construction adds finitely many identities at each degree and can require infinitely many degrees.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=413" target="_blank" rel="noopener">Theorem 98.8 · p. 413</a><a href="../w001/volume-03.pdf#page=11" target="_blank" rel="noopener">Vol. III · p. 11</a><a href="../w001/monograph.pdf#page=413" target="_blank" rel="noopener">Proof · p. 413</a><a href="../w001/overview.pdf#page=5" target="_blank" rel="noopener">Overview · p. 5</a></div></details><details><summary>A lower bound for unbounded length</summary><p>For a fixed finite signature of arities at least two, unbounded maximal length eventually reaches at least 4 log₂ N / log₂ log₂ N. The starting dimension depends only on the signature. Theorem 357.2 gives a uniform sharp example with a computable list.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=741" target="_blank" rel="noopener">Theorem 351.2 · p. 741</a><a href="../w001/volume-04.pdf#page=197" target="_blank" rel="noopener">Vol. IV · p. 197</a><a href="../w001/monograph.pdf#page=741" target="_blank" rel="noopener">Proof · p. 741</a><a href="../w001/overview.pdf#page=6" target="_blank" rel="noopener">Overview · p. 6</a></div></details><details><summary>A rational rate with an irrational minimum</summary><p>Fix the growth rate at 10/19 and allow the finite binary signature to vary. The least possible leading coefficient of multilinear codimension growth is irrational over every field. Restricting to critical classes gives the same minimum.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=683" target="_blank" rel="noopener">Theorem 291.1 · p. 683</a><a href="../w001/volume-04.pdf#page=139" target="_blank" rel="noopener">Vol. IV · p. 139</a><a href="../w001/monograph.pdf#page=685" target="_blank" rel="noopener">Proof · p. 685</a></div></details><details><summary>Growth across characteristics</summary><p>For integral lists of maximum arity r, the geometric rates in prime characteristic lie between the characteristic-zero rate and log₂ r, and converge to the former as the primes grow. Every such spectrum occurs with two operations of arity r. The list may be infinite.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=891" target="_blank" rel="noopener">Theorem 125.6 · p. 891</a><a href="../w001/volume-05.pdf#page=43" target="_blank" rel="noopener">Vol. V · p. 43</a><a href="../w001/monograph.pdf#page=891" target="_blank" rel="noopener">Proof · p. 891</a><a href="../w001/overview.pdf#page=8" target="_blank" rel="noopener">Overview · p. 8</a></div></details><details><summary>Alternation forced by cubic identities</summary><p>In a finite binary signature, suppose the defining multilinear identities have degree at most three. A positive geometric rate forces exponentially many sibling pairs, as a function of tree height, on which alternating one marked input per pair gives a nonidentity. The argument works in every characteristic.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1440" target="_blank" rel="noopener">Theorem 325.1 · p. 1440</a><a href="../w001/volume-06.pdf#page=14" target="_blank" rel="noopener">Vol. VI · p. 14</a><a href="../w001/monograph.pdf#page=1440" target="_blank" rel="noopener">Proof · p. 1440</a><a href="../w001/overview.pdf#page=10" target="_blank" rel="noopener">Overview · p. 10</a></div></details><details><summary>Recovering inclusion by marking inputs</summary><p>In the prescribed enlarged signature, comparing lengths with one generator against every finitely based finite-height test detects inclusion of identity classes over any field. The marking changes what the tests can observe.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1613" target="_blank" rel="noopener">Theorem 127.6 · p. 1613</a><a href="../w001/volume-07.pdf#page=53" target="_blank" rel="noopener">Vol. VII · p. 53</a><a href="../w001/monograph.pdf#page=1614" target="_blank" rel="noopener">Proof · p. 1614</a><a href="../w001/overview.pdf#page=11" target="_blank" rel="noopener">Overview · p. 11</a></div></details><details><summary>An undecidable threshold</summary><p>Fix a field of characteristic zero and a rational threshold strictly between zero and one. For a suitable fixed finite binary signature, no algorithm decides from a finite integral multilinear presentation whether the rate exceeds that threshold. The construction allows only commutative operations and identities of degree at most three.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1644" target="_blank" rel="noopener">Theorem 301.1 · p. 1644</a><a href="../w001/volume-07.pdf#page=84" target="_blank" rel="noopener">Vol. VII · p. 84</a><a href="../w001/monograph.pdf#page=1644" target="_blank" rel="noopener">Proof · p. 1644</a><a href="../w001/overview.pdf#page=11" target="_blank" rel="noopener">Overview · p. 11</a></div></details><details><summary>What finite presentations still leave open</summary><p>The sharp examples of slow unbounded growth use identities of unbounded degree. Section 381 compares the exclusions proved for special families and identifies what is missing for a general finite presentation.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1704" target="_blank" rel="noopener">Section 381 · p. 1704</a><a href="../w001/volume-08.pdf#page=20" target="_blank" rel="noopener">Vol. VIII · p. 20</a></div></details></section><section id="questions"><h2>Research questions</h2><details open><summary>The lower edge for finite lists</summary><p>Can a finite list of multilinear identities give unbounded length that grows more slowly than log N? The sharp examples use identities of unbounded degree.</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1692" target="_blank" rel="noopener">Problem 142.8 · p. 1692</a><a href="../w001/volume-08.pdf#page=8" target="_blank" rel="noopener">Vol. VIII · p. 8</a><a href="../w001/overview.pdf#page=11" target="_blank" rel="noopener">Overview · p. 11</a></div></details><details><summary>A fixed number of generators</summary><p>Keep the generating dimension fixed and consider models close to maximal length. Which distributions can describe where the new directions appear on the logarithmic length scale?</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1695" target="_blank" rel="noopener">Problem 142.17 · p. 1695</a><a href="../w001/volume-08.pdf#page=11" target="_blank" rel="noopener">Vol. VIII · p. 11</a><a href="../w001/overview.pdf#page=11" target="_blank" rel="noopener">Overview · p. 11</a></div></details><details><summary>Exact maximizers</summary><p>Can a single presentation approximate every admissible distribution at every sufficiently large budget if each model must attain the exact maximum length?</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1695" target="_blank" rel="noopener">Problem 142.18 · p. 1695</a><a href="../w001/volume-08.pdf#page=11" target="_blank" rel="noopener">Vol. VIII · p. 11</a></div></details><details><summary>The cost of using one product</summary><p>For a single binary product, how few equations and how low a degree suffice to make the logarithm of maximal length grow on the scale of the square root of dimension?</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1699" target="_blank" rel="noopener">Problem 142.29 · p. 1699</a><a href="../w001/volume-08.pdf#page=15" target="_blank" rel="noopener">Vol. VIII · p. 15</a></div></details><details><summary>Finding the intervals for a matrix representation</summary><p>For a finitely based critical class of positive rate in a finite binary signature over a finite or algebraically closed field, can one find optimizing intervals with a fixed rank bound outside a negligible number of occupied cuts?</p><div class="sgt-nav"><a href="../w001/monograph.pdf#page=1078" target="_blank" rel="noopener">Problem 179.2 · p. 1078</a><a href="../w001/volume-05.pdf#page=230" target="_blank" rel="noopener">Vol. V · p. 230</a><a href="../w001/overview.pdf#page=8" target="_blank" rel="noopener">Overview · p. 8</a></div></details></section></div>
+<aside class="sgt-caveat"><strong>Scope of the assessments.</strong> The problem assessments describe what this edition establishes. A reduction can leave the original question undecided. The computational appendices check specified finite cases. See the <a href="../w001/guide.pdf#page=10">problem register</a> for the status of all 73 questions.</aside>
+<section id="related" class="chapter-block">
+ <h2>Related papers</h2>
+ <p class="meta">The <a href="../w001/monograph.pdf#page=8">concordance</a> connects 15 papers to 49 places in the book. The labels SG01–SG15 follow the manuscript. Cite the version used.</p>
+ <p class="sgt-flow"><strong>On SG05.</strong> The book distinguishes a bound for each characteristic from a single threshold valid over all fields. For the uniform sharp example see <a href="../w001/monograph.pdf#page=755" target="_blank" rel="noopener">Theorem 357.2 · p. 755</a>. The finite-list question remains open.</p>
+ <details class="papers-linked"><summary>15 companion papers</summary><ol class="sgt-ref"><li id="SG01"><span>SG01</span><div><a href="https://liyc-math.github.io/papers/foundations-of-structural-generation-length-profiles-quotient-bounds-and-exponential-growth-rates/v1/record.html" class="math-content">Foundations of Structural Generation: Length Profiles, Quotient Bounds and Exponential Growth Rates</a>
+ <p class="sgt-cap">Length and the two budgets · Sections 68, 349</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=41" target="_blank" rel="noopener">Theorem 68.1 · p. 41</a><a href="../w001/volume-01.pdf#page=33" target="_blank" rel="noopener">Vol. I · p. 33</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=140" target="_blank" rel="noopener">Lemma 349.1 · p. 140</a><a href="../w001/volume-01.pdf#page=132" target="_blank" rel="noopener">Vol. I · p. 132</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=141" target="_blank" rel="noopener">Corollary 349.2 · p. 141</a><a href="../w001/volume-01.pdf#page=133" target="_blank" rel="noopener">Vol. I · p. 133</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#foundations-of-structural-generation-length-profiles-quotient-bounds-and-exponential-growth-rates">Paper index</a><a href="https://doi.org/10.5281/zenodo.25684006">10.5281/zenodo.25684006</a></div></div></li><li id="SG02"><span>SG02</span><div><a href="https://liyc-math.github.io/papers/growth-laws-and-the-existence-of-critical-cores-in-algebraic-generation/v1/record.html" class="math-content">Growth Laws and the Existence of Critical Cores in Algebraic Generation</a>
+ <p class="sgt-cap">Existence of cores · Sections 98, 110, 111</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=413" target="_blank" rel="noopener">Theorem 98.8 · p. 413</a><a href="../w001/volume-03.pdf#page=11" target="_blank" rel="noopener">Vol. III · p. 11</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=489" target="_blank" rel="noopener">Theorem 110.3 · p. 489</a><a href="../w001/volume-03.pdf#page=87" target="_blank" rel="noopener">Vol. III · p. 87</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=496" target="_blank" rel="noopener">Theorem 111.1 · p. 496</a><a href="../w001/volume-03.pdf#page=94" target="_blank" rel="noopener">Vol. III · p. 94</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#growth-laws-and-the-existence-of-critical-cores-in-algebraic-generation">Paper index</a><a href="https://doi.org/10.5281/zenodo.25684387">10.5281/zenodo.25684387</a></div></div></li><li id="SG03"><span>SG03</span><div><a href="https://liyc-math.github.io/papers/optimal-generator-bounds-for-algebraic-generation/v1/record.html" class="math-content">Optimal Generator Bounds for Algebraic Generation</a>
+ <p class="sgt-cap">Generator bounds · Sections 91, 82, 349</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=105" target="_blank" rel="noopener">Theorem 91.1 · p. 105</a><a href="../w001/volume-01.pdf#page=97" target="_blank" rel="noopener">Vol. I · p. 97</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=76" target="_blank" rel="noopener">Theorem 82.1 · p. 76</a><a href="../w001/volume-01.pdf#page=68" target="_blank" rel="noopener">Vol. I · p. 68</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=142" target="_blank" rel="noopener">Proposition 349.3 · p. 142</a><a href="../w001/volume-01.pdf#page=134" target="_blank" rel="noopener">Vol. I · p. 134</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#optimal-generator-bounds-for-algebraic-generation">Paper index</a><a href="https://doi.org/10.5281/zenodo.25684578">10.5281/zenodo.25684578</a></div></div></li><li id="SG04"><span>SG04</span><div><a href="https://liyc-math.github.io/papers/rigidity-and-representations-of-critical-cores-in-algebraic-generation/v1/record.html" class="math-content">Rigidity and Representations of Critical Cores in Algebraic Generation</a>
+ <p class="sgt-cap">Representations of cores · Sections 140, 141, 350</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=531" target="_blank" rel="noopener">Theorem 140.5 · p. 531</a><a href="../w001/volume-03.pdf#page=129" target="_blank" rel="noopener">Vol. III · p. 129</a></div><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=536" target="_blank" rel="noopener">Theorem 141.3 · p. 536</a><a href="../w001/volume-03.pdf#page=134" target="_blank" rel="noopener">Vol. III · p. 134</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=541" target="_blank" rel="noopener">Proposition 350.1 · p. 541</a><a href="../w001/volume-03.pdf#page=139" target="_blank" rel="noopener">Vol. III · p. 139</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=542" target="_blank" rel="noopener">Theorem 350.2 · p. 542</a><a href="../w001/volume-03.pdf#page=140" target="_blank" rel="noopener">Vol. III · p. 140</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#rigidity-and-representations-of-critical-cores-in-algebraic-generation">Paper index</a><a href="https://doi.org/10.5281/zenodo.25684882">10.5281/zenodo.25684882</a></div></div></li><li id="SG05"><span>SG05</span><div><a href="https://liyc-math.github.io/papers/the-sharp-lower-bound-for-unbounded-generation-length/v1/record.html" class="math-content">The Sharp Lower Bound for Unbounded Generation Length</a>
+ <p class="sgt-cap">Unbounded length · Sections 351, 352, 361</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=741" target="_blank" rel="noopener">Theorem 351.2 · p. 741</a><a href="../w001/volume-04.pdf#page=197" target="_blank" rel="noopener">Vol. IV · p. 197</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=746" target="_blank" rel="noopener">Theorem 352.1 · p. 746</a><a href="../w001/volume-04.pdf#page=202" target="_blank" rel="noopener">Vol. IV · p. 202</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=784" target="_blank" rel="noopener">Theorem 361.1 · p. 784</a><a href="../w001/volume-04.pdf#page=240" target="_blank" rel="noopener">Vol. IV · p. 240</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#the-sharp-lower-bound-for-unbounded-generation-length">Paper index</a><a href="https://doi.org/10.5281/zenodo.25685043">10.5281/zenodo.25685043</a></div></div></li><li id="SG06"><span>SG06</span><div><a href="https://liyc-math.github.io/papers/recovering-multilinear-identities-from-generation-length/v1/record.html" class="math-content">Recovering Multilinear Identities from Generation Length</a>
+ <p class="sgt-cap">Inverse observations · Sections 127, 353</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=1611" target="_blank" rel="noopener">Theorem 127.1 · p. 1611</a><a href="../w001/volume-07.pdf#page=51" target="_blank" rel="noopener">Vol. VII · p. 51</a></div><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=1613" target="_blank" rel="noopener">Theorem 127.6 · p. 1613</a><a href="../w001/volume-07.pdf#page=53" target="_blank" rel="noopener">Vol. VII · p. 53</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1676" target="_blank" rel="noopener">Theorem 353.1 · p. 1676</a><a href="../w001/volume-07.pdf#page=116" target="_blank" rel="noopener">Vol. VII · p. 116</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1679" target="_blank" rel="noopener">Theorem 353.4 · p. 1679</a><a href="../w001/volume-07.pdf#page=119" target="_blank" rel="noopener">Vol. VII · p. 119</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#recovering-multilinear-identities-from-generation-length">Paper index</a><a href="https://doi.org/10.5281/zenodo.25753081">10.5281/zenodo.25753081</a></div></div></li><li id="SG07"><span>SG07</span><div><a href="https://liyc-math.github.io/papers/undecidable-growth-of-generation-length-in-nonassociative-algebras/v1/record.html" class="math-content">Undecidable Growth of Generation Length in Nonassociative Algebras</a>
+ <p class="sgt-cap">Undecidable growth · Sections 70, 356</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=882" target="_blank" rel="noopener">Theorem 70.1 · p. 882</a><a href="../w001/volume-05.pdf#page=34" target="_blank" rel="noopener">Vol. V · p. 34</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1680" target="_blank" rel="noopener">Proposition 356.1 · p. 1680</a><a href="../w001/volume-07.pdf#page=120" target="_blank" rel="noopener">Vol. VII · p. 120</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1682" target="_blank" rel="noopener">Theorem 356.2 · p. 1682</a><a href="../w001/volume-07.pdf#page=122" target="_blank" rel="noopener">Vol. VII · p. 122</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#undecidable-growth-of-generation-length-in-nonassociative-algebras">Paper index</a><a href="https://doi.org/10.5281/zenodo.25753411">10.5281/zenodo.25753411</a></div></div></li><li id="SG08"><span>SG08</span><div><a href="https://liyc-math.github.io/papers/realization-of-arbitrary-growth-rates-and-universal-critical-spectra/v1/record.html" class="math-content">Realization of Arbitrary Growth Rates and Universal Critical Spectra</a>
+ <p class="sgt-cap">Realization and spectra · Sections 101, 107, 354</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=440" target="_blank" rel="noopener">Theorem 101.6 · p. 440</a><a href="../w001/volume-03.pdf#page=38" target="_blank" rel="noopener">Vol. III · p. 38</a></div><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=463" target="_blank" rel="noopener">Theorem 107.5 · p. 463</a><a href="../w001/volume-03.pdf#page=61" target="_blank" rel="noopener">Vol. III · p. 61</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=400" target="_blank" rel="noopener">Theorem 354.1 · p. 400</a><a href="../w001/volume-02.pdf#page=257" target="_blank" rel="noopener">Vol. II · p. 257</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=401" target="_blank" rel="noopener">Corollary 354.2 · p. 401</a><a href="../w001/volume-02.pdf#page=258" target="_blank" rel="noopener">Vol. II · p. 258</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#realization-of-arbitrary-growth-rates-and-universal-critical-spectra">Paper index</a><a href="https://doi.org/10.5281/zenodo.25753852">10.5281/zenodo.25753852</a></div></div></li><li id="SG09"><span>SG09</span><div><a href="https://liyc-math.github.io/papers/irrational-critical-growth-rates-for-one-binary-product/v1/record.html" class="math-content">Irrational Critical Growth Rates for One Binary Product</a>
+ <p class="sgt-cap">One ordered product · Sections 135, 355</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=917" target="_blank" rel="noopener">Theorem 135.7 · p. 917</a><a href="../w001/volume-05.pdf#page=69" target="_blank" rel="noopener">Vol. V · p. 69</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1423" target="_blank" rel="noopener">Theorem 355.1 · p. 1423</a><a href="../w001/volume-05.pdf#page=575" target="_blank" rel="noopener">Vol. V · p. 575</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1424" target="_blank" rel="noopener">Theorem 355.2 · p. 1424</a><a href="../w001/volume-05.pdf#page=576" target="_blank" rel="noopener">Vol. V · p. 576</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#irrational-critical-growth-rates-for-one-binary-product">Paper index</a><a href="https://doi.org/10.5281/zenodo.25754023">10.5281/zenodo.25754023</a></div></div></li><li id="SG10"><span>SG10</span><div><a href="https://liyc-math.github.io/papers/power-and-stretched-exponential-spectra-for-algebra-length/v1/record.html" class="math-content">Power and Stretched-Exponential Spectra for Algebra Length</a>
+ <p class="sgt-cap">Power and stretched laws · Sections 58, 356</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=358" target="_blank" rel="noopener">Theorem 58.1 · p. 358</a><a href="../w001/volume-02.pdf#page=215" target="_blank" rel="noopener">Vol. II · p. 215</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1683" target="_blank" rel="noopener">Theorem 356.3 · p. 1683</a><a href="../w001/volume-07.pdf#page=123" target="_blank" rel="noopener">Vol. VII · p. 123</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#power-and-stretched-exponential-spectra-for-algebra-length">Paper index</a><a href="https://doi.org/10.5281/zenodo.25754371">10.5281/zenodo.25754371</a></div></div></li><li id="SG11"><span>SG11</span><div><a href="https://liyc-math.github.io/papers/finite-bases-and-critical-cores-of-algebra-generation/v1/record.html" class="math-content">Finite Bases and Critical Cores of Algebra Generation</a>
+ <p class="sgt-cap">Finite bases of cores · Sections 102, 103, 317</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=447" target="_blank" rel="noopener">Theorem 102.6 · p. 447</a><a href="../w001/volume-03.pdf#page=45" target="_blank" rel="noopener">Vol. III · p. 45</a></div><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=456" target="_blank" rel="noopener">Theorem 103.6 · p. 456</a><a href="../w001/volume-03.pdf#page=54" target="_blank" rel="noopener">Vol. III · p. 54</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1439" target="_blank" rel="noopener">Proposition 317.2 · p. 1439</a><a href="../w001/volume-06.pdf#page=13" target="_blank" rel="noopener">Vol. VI · p. 13</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#finite-bases-and-critical-cores-of-algebra-generation">Paper index</a><a href="https://doi.org/10.5281/zenodo.25791441">10.5281/zenodo.25791441</a></div></div></li><li id="SG12"><span>SG12</span><div><a href="https://liyc-math.github.io/papers/growth-rate-spectra-across-characteristics/v1/record.html" class="math-content">Growth Rate Spectra across Characteristics</a>
+ <p class="sgt-cap">Change of characteristic · Sections 125, 126</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=891" target="_blank" rel="noopener">Theorem 125.6 · p. 891</a><a href="../w001/volume-05.pdf#page=43" target="_blank" rel="noopener">Vol. V · p. 43</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=900" target="_blank" rel="noopener">Theorem 126.6 · p. 900</a><a href="../w001/volume-05.pdf#page=52" target="_blank" rel="noopener">Vol. V · p. 52</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=901" target="_blank" rel="noopener">Theorem 126.9 · p. 901</a><a href="../w001/volume-05.pdf#page=53" target="_blank" rel="noopener">Vol. V · p. 53</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#growth-rate-spectra-across-characteristics">Paper index</a><a href="https://doi.org/10.5281/zenodo.25791770">10.5281/zenodo.25791770</a></div></div></li><li id="SG13"><span>SG13</span><div><a href="https://liyc-math.github.io/papers/projective-critical-spectra-of-algebra-generation/v1/record.html" class="math-content">Projective Critical Spectra of Algebra Generation</a>
+ <p class="sgt-cap">Projective spectra · Sections 108, 109</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=472" target="_blank" rel="noopener">Theorem 108.8 · p. 472</a><a href="../w001/volume-03.pdf#page=70" target="_blank" rel="noopener">Vol. III · p. 70</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=474" target="_blank" rel="noopener">Theorem 108.9 · p. 474</a><a href="../w001/volume-03.pdf#page=72" target="_blank" rel="noopener">Vol. III · p. 72</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=483" target="_blank" rel="noopener">Theorem 109.6 · p. 483</a><a href="../w001/volume-03.pdf#page=81" target="_blank" rel="noopener">Vol. III · p. 81</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=485" target="_blank" rel="noopener">Corollary 109.8 · p. 485</a><a href="../w001/volume-03.pdf#page=83" target="_blank" rel="noopener">Vol. III · p. 83</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#projective-critical-spectra-of-algebra-generation">Paper index</a><a href="https://doi.org/10.5281/zenodo.25791915">10.5281/zenodo.25791915</a></div></div></li><li id="SG14"><span>SG14</span><div><a href="https://liyc-math.github.io/papers/degree-six-identities-and-growth-bases-of-unbounded-algebraic-degree/v1/record.html" class="math-content">Degree-Six Identities and Growth Bases of Unbounded Algebraic Degree</a>
+ <p class="sgt-cap">Algebraic degrees · Section 136</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=919" target="_blank" rel="noopener">Theorem 136.1 · p. 919</a><a href="../w001/volume-05.pdf#page=71" target="_blank" rel="noopener">Vol. V · p. 71</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=924" target="_blank" rel="noopener">Theorem 136.5 · p. 924</a><a href="../w001/volume-05.pdf#page=76" target="_blank" rel="noopener">Vol. V · p. 76</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=925" target="_blank" rel="noopener">Theorem 136.6 · p. 925</a><a href="../w001/volume-05.pdf#page=77" target="_blank" rel="noopener">Vol. V · p. 77</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#degree-six-identities-and-growth-bases-of-unbounded-algebraic-degree">Paper index</a><a href="https://doi.org/10.5281/zenodo.25792045">10.5281/zenodo.25792045</a></div></div></li><li id="SG15"><span>SG15</span><div><a href="https://liyc-math.github.io/papers/the-exact-computational-cost-of-selecting-a-critical-core/v1/record.html" class="math-content">The Exact Computational Cost of Selecting a Critical Core</a>
+ <p class="sgt-cap">Selecting a core · Sections 104, 105, 106</p><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=1583" target="_blank" rel="noopener">Theorem 104.2 · p. 1583</a><a href="../w001/volume-07.pdf#page=23" target="_blank" rel="noopener">Vol. VII · p. 23</a></div><div class="sgt-nav"><span>Main argument</span><a href="../w001/monograph.pdf#page=1596" target="_blank" rel="noopener">Theorem 105.5 · p. 1596</a><a href="../w001/volume-07.pdf#page=36" target="_blank" rel="noopener">Vol. VII · p. 36</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1605" target="_blank" rel="noopener">Theorem 106.8 · p. 1605</a><a href="../w001/volume-07.pdf#page=45" target="_blank" rel="noopener">Vol. VII · p. 45</a></div><div class="sgt-nav"><span>Related result</span><a href="../w001/monograph.pdf#page=1606" target="_blank" rel="noopener">Corollary 106.9 · p. 1606</a><a href="../w001/volume-07.pdf#page=46" target="_blank" rel="noopener">Vol. VII · p. 46</a></div><div class="sgt-nav"><a href="https://liyc-math.github.io/papers.html#the-exact-computational-cost-of-selecting-a-critical-core">Paper index</a><a href="https://doi.org/10.5281/zenodo.25792147">10.5281/zenodo.25792147</a></div></div></li></ol></details></section>
+<section id="cite" class="chapter-block">
+ <h2>How to cite</h2><p>Yangcheng Li, <em>Foundations of Structural Generation Theory</em>, edition w001 (v1.138), January 2027. Include the volume and result number, e.g. Vol. IV, Theorem 291.1.</p>
+ <p class="meta">School of Mathematical Sciences, South China Normal University · <a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a></p>
+ <div class="sgt-nav"><a href="./citation.bib" download>Download BibTeX</a><a href="https://liyc-math.github.io/structural-generation.html?edition=r000001-01fa86c13317#edition">Permanent link to w001</a><a href="./SHA256SUMS.txt">SHA-256 checksums</a></div>
+ <details class="bib"><summary>BibTeX</summary><pre class="bibtex">@misc{LiSGTw001,
+  author = {Li, Yangcheng},
+  affiliation = {School of Mathematical Sciences, South China Normal University},
+  email = {liyc@m.scnu.edu.cn},
+  title = {Foundations of Structural Generation Theory},
+  year = {2027},
+  month = jan,
+  url = {https://liyc-math.github.io/structural-generation.html?edition=r000001-01fa86c13317},
+  note = {Research monograph in eight volumes. Web edition w001 (v1.138)}
+}
+</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+ <p class="meta sgt-note">When reporting a correction, give the edition, result number and step in question.</p>
+</section>
+
+
+    </div>
+  </section>
+  <section id="history" class="chapter-block" aria-labelledby="history-heading">
+    <h2 id="history-heading">Version history</h2>
+    
+      <details class="revision" data-edition="r000001-01fa86c13317">
+        <summary>w001 <span>2027-01-02 · Current</span></summary>
+        <p class="release-notes">First web edition, based on revision v1.138. Eight volumes examine growth laws, critical classes and inverse problems. The guide tracks 73 research problems.</p>
+        <p><a href="https://liyc-math.github.io/structural-generation.html?edition=r000001-01fa86c13317#edition">Permanent link to this edition →</a></p>
+        <a href="https://liyc-math.github.io/structural-generation.html#edition">View current files ↑</a>
+        
+      </details>
+    
+  </section>
+  <div class="end-links"><a href="https://liyc-math.github.io/projects.html">← Research projects</a><a href="https://liyc-math.github.io/papers.html#series">Research Series →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-wrap"><span>Yangcheng Li · Mathematics and Theoretical Physics</span><span><a href="https://github.com/liyc-math/liyc-math.github.io">Repository</a> · GitHub Pages</span></div></footer>
+
+
+
+
+</body></html>

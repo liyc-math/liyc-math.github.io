@@ -328,3 +328,23 @@
 @media(max-width:375px){[data-book="compatibility"] .cover-title{font-size:8px}}
 @media(min-width:940px){.featured-three [data-book="compatibility"] .cover-title{font-size:9px}}
 @media(max-width:760px){.monograph[data-book="compatibility"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+
+/* Structural Generation */
+[data-book="structural-generation"]{--tone:#284582;--ground:#172b57;--shine:#345395;--pale:#eaf0fa;--type:#ffdfa6}
+[data-book="structural-generation"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="structural-generation"] .project-hero h1{color:#1c3262;font-size:clamp(34px,3.55vw,48px)}
+[data-book="structural-generation"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="structural-generation"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="structural-generation"] .cover-title{font-size:9px}[data-book="structural-generation"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="structural-generation"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="structural-generation"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="structural-generation"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+/* Balance a last row of one or two projects across larger collections. */
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three:not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .portal .shelf-grid.featured-three:not(:has([hidden]))>.shelf-item{grid-column:span 2}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(-n+4),
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+2):last-child)>.shelf-item:nth-last-child(-n+2){grid-column:span 3}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(3):after{display:none}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(2):after{display:block}
+}
