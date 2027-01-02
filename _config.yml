@@ -1,0 +1,4 @@
+# The historical record is kept byte-for-byte in Git. Its page is rendered
+# by plucker-extension-v1.html at the original address using the paper layout.
+exclude:
+  - "papers/generalized-hamming-weights-and-reconstruction-of-pl-ucker-extension-codes/v1/record.md"

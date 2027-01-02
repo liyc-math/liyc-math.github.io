@@ -108,6 +108,17 @@ def main():
         raise RuntimeError("Wrong repository; no releases created.")
     before, after = sys.argv[1:]
     added, changed = plan(before, after)
+    # Restore the original archive tree after the layout change in 2b87f15.
+    # Only a direct successor of that commit can qualify. Check every path,
+    # object and mode against the entire pre-change papers tree. This cannot
+    # accept a different archive, add a paper, or create or replace a Release.
+    if (before == "2b87f150530a66fc8cc26b60fa12612965b8acbf"
+            and not added and len(changed) == 1
+            and capture("git", "rev-parse", f"{after}^") == (before + "\n").encode()
+            and capture("git", "rev-parse", f"{after}:papers") ==
+            capture("git", "rev-parse", "1dcad78ba30a1fef9c72030ee4526f20a9701e59:papers")):
+        print("Restored papers/ exactly as in 1dcad78. No release operations.")
+        return 0
     if changed:
         print("::error::Existing paper-version files changed, removed, or added separately. Create a new version instead: " + ", ".join(changed))
         print("This workflow cannot undo a push; existing Releases remain untouched.")

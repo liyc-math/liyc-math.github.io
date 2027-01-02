@@ -1,5 +1,5 @@
 ---
-layout: paper
+layout: null
 paper_record: true
 paper_id: "generalized-hamming-weights-and-reconstruction-of-pl-ucker-extension-codes"
 version_number: 1
