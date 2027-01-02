@@ -20,8 +20,8 @@ permalink: /projects.html
 {% assign by_area = project_list | group_by: 'area' | sort: 'name' %}
 <main id="main" class="wrap directory">
   <div class="dir-title"><p class="eyebrow">Research manuscripts</p><h1>Research projects</h1>
-  <p class="intro">Read the complete manuscripts, explore individual volumes or find related papers.</p></div>
-  <div id="project-filter" hidden><label for="project-query">Find a project</label><input id="project-query" type="search" placeholder="Title, topic or version" autocomplete="off"><span aria-live="polite" role="status"></span></div>
+  <p class="intro">Start with a <a href="/papers.html?project=surveys">survey article</a>, browse the volumes or <a href="/search.html">search across books</a>.</p></div>
+  <div id="project-filter" hidden><label for="project-query">Find a project</label><input id="project-query" type="search" placeholder="Title, project code, topic or version" autocomplete="off"><span aria-live="polite" role="status"></span></div>
   {% if by_area.size > 1 %}<div class="area-links links">{% for section in by_area %}<a href="#field-{{ forloop.index }}">{{ section.name | escape }} ↓</a>{% endfor %}</div>{% endif %}
   {% for section in by_area %}
   <section class="shelf" aria-labelledby="field-{{ forloop.index }}">
@@ -41,7 +41,7 @@ permalink: /projects.html
  const form=document.getElementById('project-filter'), field=form.querySelector('input'), status=form.querySelector('span');
  const entries=[...document.querySelectorAll('.shelf-item')], shelves=[...document.querySelectorAll('.shelf')];
  const keywords={ {% for entry in project_pages %}{{ entry.project_slug | jsonify }}:{{ entry.project_keywords | default: '' | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %} };
- const codes=new Map([{% for entry in project_pages %}{% if entry.project_code %}[{{ entry.project_code | downcase | jsonify }},{{ entry.project_slug | jsonify }}],{% endif %}{% endfor %}]);
+ const codes=new Map([{% for entry in project_pages %}{% assign code = entry.project_code | default: site.data.project_codes[entry.project_slug] %}{% if code %}[{{ code | downcase | jsonify }},{{ entry.project_slug | jsonify }}],{% endif %}{% endfor %}]);
  const text=entries.map(el=>(el.dataset.book+' '+(keywords[el.dataset.book]||'')+' '+el.dataset.area+' '+el.textContent).toLowerCase());
  function filter(){
   const terms=field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);

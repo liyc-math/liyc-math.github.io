@@ -1,0 +1,13 @@
+{% assign articles = site.data.surveys[book_id] %}
+{% if articles.size > 0 %}
+<section id="surveys" class="project-surveys" aria-labelledby="survey-heading">
+  <div class="survey-caption"><h2 id="survey-heading">Survey article{% if articles.size > 1 %}s{% endif %}</h2>
+  <a href="/papers.html?project={{ book_id | escape }}">All project papers →</a></div>
+  {% for sid in articles %}
+    {% assign sr = site.pages | where: 'paper_id',sid | where: 'paper_record',true | sort: 'version_number' | last %}
+    {% if sr %}<article data-survey-id="{{ sid | escape }}"><h3><a href="{{ sr.url | escape }}">{{ sr.title | escape }}</a></h3>
+    <div class="survey-links"><a href="{{ sr.url | escape }}">Abstract &amp; citation</a>
+    {% include paper-external-links.html record=sr %}</div></article>{% endif %}
+  {% endfor %}
+</section>
+{% endif %}

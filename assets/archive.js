@@ -21,6 +21,8 @@ if (!list && location.pathname === '/' && location.hash) {
  if(id && !document.getElementById(id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !['research','problems','resources','main','contact','preprints'].includes(id)) location.replace('/papers.html#'+encodeURIComponent(id));
 }
 if (list && $('paper-search')) {
+ const project=$('paper-project');
+ const aliases=new Map([...project.options].filter(o=>o.dataset.code).map(o=>[o.dataset.code.toLowerCase(),o.value]));
  const input=$('paper-search'), topic=$('paper-topic'), status=$('paper-status'), kind=$('paper-kind'), year=$('paper-year'), sort=$('paper-sort');
  const data=$('series-data'), mapped=new Map(), collections=[];
  try{
@@ -76,18 +78,20 @@ if (list && $('paper-search')) {
   // Only independent manuscripts may fall back to first archive date for publication sorting.
   const date=publication||(d.paperKind==='local'?first:'');
   const sources=new Set([d.paperKind,...(d.paperSources||'').split(/\s+/)]);
-  return {a,i,topics,updated,date,year:(publication||first).slice(0,4),sources,title:cleanTitle(d.paperTitle),kind:d.paperKind,hay:normal([a.textContent,d.paperMsc,topics.join(' ')].join(' '))};
+  const groups=new Set([...a.querySelectorAll('[data-project-id]')].map(n=>n.dataset.projectId));
+  if(a.querySelector('[data-survey]'))groups.add('surveys');
+  return {a,i,topics,groups,updated,date,year:(publication||first).slice(0,4),sources,title:cleanTitle(d.paperTitle),kind:d.paperKind,hay:normal([a.textContent,d.paperMsc,topics.join(' ')].join(' '))};
  });
  const option=(el,value,label=value)=>{const o=document.createElement('option');o.value=value;o.textContent=label;el.append(o);};
  const topics=[...new Set(entries.flatMap(e=>e.topics))];
  for(const t of [...categories.map(c=>c[0]).filter(t=>topics.includes(t)),...topics.filter(t=>!categories.some(c=>c[0]===t)).sort()])option(topic,t);
  for(const y of [...new Set(entries.map(e=>e.year).filter(Boolean))].sort().reverse())option(year,y);
  const params=new URLSearchParams(location.search);input.value=params.get('q')||'';
- for(const [el,key] of [[topic,'topic'],[status,'status'],[kind,'source'],[year,'year'],[sort,'sort']])if([...el.options].some(o=>o.value===params.get(key)))el.value=params.get(key);
+ for(const [el,key] of [[project,'project'],[topic,'topic'],[status,'status'],[kind,'source'],[year,'year'],[sort,'sort']])if([...el.options].some(o=>o.value===params.get(key)))el.value=params.get(key);
  let page=1, pageSize=15, target='';try{target=decodeURIComponent(location.hash.slice(1));}catch(_){}
  const update=(focusHash=false)=>{
   const words=normal(input.value).trim().split(/\s+/).filter(Boolean);
-  const matches=entries.filter(e=>(topic.value==='all'||e.topics.includes(topic.value))&&(status.value==='all'||(status.value==='journal'?e.kind==='journal':e.kind!=='journal'))&&(kind.value==='all'||e.sources.has(kind.value))&&(year.value==='all'||e.year===year.value)&&words.every(w=>e.hay.includes(w)));
+  const matches=entries.filter(e=>(project.value==='all'||e.groups.has(project.value))&&(topic.value==='all'||e.topics.includes(topic.value))&&(status.value==='all'||(status.value==='journal'?e.kind==='journal':e.kind!=='journal'))&&(kind.value==='all'||e.sources.has(kind.value))&&(year.value==='all'||e.year===year.value)&&words.every(w=>aliases.has(w)&&(w!=='or'||words.length===1||input.value.startsWith('OR '))?e.groups.has(aliases.get(w)):e.hay.includes(w)));
   matches.sort((a,b)=>sort.value==='title'?a.title.localeCompare(b.title,'en')||a.i-b.i:sort.value==='published'?(b.date||'').localeCompare(a.date||'')||b.updated.localeCompare(a.updated)||a.i-b.i:b.updated.localeCompare(a.updated)||a.i-b.i);
   if(focusHash&&target){const n=matches.findIndex(e=>e.a.id===target);if(n>=0)page=Math.floor(n/pageSize)+1;}
   const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.min(page,pages);
@@ -102,13 +106,21 @@ if (list && $('paper-search')) {
   if(focusHash&&target){const e=shown.find(e=>e.a.id===target);if(e)requestAnimationFrame(()=>e.a.scrollIntoView({block:'start'}));}
  };
  const resetHash=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);target='';};
- const changed=()=>{page=1;resetHash();update();};
- input.addEventListener('input',changed);for(const el of [topic,status,kind,year,sort])el.addEventListener('change',changed);
- $('paper-reset').addEventListener('click',()=>{input.value='';topic.value=status.value=kind.value=year.value='all';sort.value='updated';changed();});
+ const changed=()=>{
+  page=1;target='';
+  const p=new URLSearchParams(location.search);
+  for(const [k,v] of [['q',input.value.trim()],['project',project.value],['status',status.value],['source',kind.value],['year',year.value],['sort',sort.value],['topic',topic.value]]){
+   if(v&&!(k==='sort'&&v==='updated')&&!(k!=='q'&&v==='all'))p.set(k,v);else p.delete(k);
+  }
+  history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''));
+  update();
+ };
+ input.addEventListener('input',changed);for(const el of [project,topic,status,kind,year,sort])el.addEventListener('change',changed);
+ $('paper-reset').addEventListener('click',()=>{input.value='';project.value=topic.value=status.value=kind.value=year.value='all';sort.value='updated';changed();});
  for(const [id,delta] of [['paper-prev',-1],['paper-next',1]])$(id).addEventListener('click',()=>{page+=delta;resetHash();update();list.scrollIntoView({block:'start'});});
- window.addEventListener('hashchange',()=>{try{target=decodeURIComponent(location.hash.slice(1));}catch(_){target='';}if(target&&entries.some(e=>e.a.id===target)){input.value='';topic.value=status.value=kind.value=year.value='all';update(true);}});
+ window.addEventListener('hashchange',()=>{try{target=decodeURIComponent(location.hash.slice(1));}catch(_){target='';}if(target&&entries.some(e=>e.a.id===target)){input.value='';project.value=topic.value=status.value=kind.value=year.value='all';update(true);}});
  input.closest('.paper-filter').hidden=false;
- if(target&&entries.some(e=>e.a.id===target)){input.value='';topic.value=status.value=kind.value=year.value='all';}
+ if(target&&entries.some(e=>e.a.id===target)){input.value='';project.value=topic.value=status.value=kind.value=year.value='all';}
  update(true);
  if(collections.length&&$('views')){
   const byId=new Map(entries.map(e=>[e.a.id,e]));

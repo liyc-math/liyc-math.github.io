@@ -359,3 +359,12 @@
 @media(max-width:375px){[data-book="scmm"] .cover-title{font-size:8px}}
 @media(min-width:940px){.featured-three [data-book="scmm"] .cover-title{font-size:9px}}
 @media(max-width:760px){.monograph[data-book="scmm"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+
+.project-surveys{margin:0 0 38px;border-block:1px solid var(--line);padding:23px 0 25px;scroll-margin-top:16px}
+.survey-caption,.survey-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px 21px;font:500 14px/1.55 var(--sans)}
+.survey-caption{justify-content:space-between}
+.project-surveys .survey-caption h2{font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.13em;margin:0}
+.project-surveys article+article{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.project-surveys article h3{font:normal clamp(21px,2vw,28px)/1.24 Georgia,serif;max-width:53ch;margin:12px 0}
+.project-surveys .survey-links a,.dir-title .intro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:600px){.survey-caption,.survey-links{font-size:13px;gap:9px 15px}.project-surveys{margin-bottom:24px}}

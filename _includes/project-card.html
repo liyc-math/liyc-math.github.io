@@ -9,12 +9,17 @@
       <span class="view-book">View project <span aria-hidden="true">→</span></span>
     </div>
   </a>
-  {% if page.url == '/projects.html' %}
+  {% assign sids = site.data.surveys[book_id] %}{% assign allids = book_meta.papers %}{% if sids %}{% assign allids = allids | concat: sids | uniq %}{% endif %}
+  {% if sids or page.url == '/projects.html' %}
     <div class="quick">
+      {% if sids %}<a href="/{{ book_id | escape }}.html#surveys">Survey{% if sids.size > 1 %}s ({{ sids.size }}){% endif %}</a>{% endif %}
+      {% if page.url == '/projects.html' %}
       {% if book_head.files.guide %}<a href="{{ book_head.files.guide.url | escape }}">Reading guide</a>{% endif %}
       {% if book_head.files.monograph %}<a href="{{ book_head.files.monograph.url | escape }}">Full text</a>{% endif %}
       {% if book_meta.volume_count > 0 %}<a href="/{{ book_id | escape }}.html#volumes">Volumes</a>{% endif %}
-      {% if book_meta.papers.size > 0 %}<a href="/{{ book_id | escape }}.html#related">Papers ({{ book_meta.papers.size }})</a>{% endif %}
+      {% if allids.size > 0 %}<a href="/papers.html?project={{ book_id | escape }}">Papers ({{ allids.size }})</a>{% endif %}
+      {% endif %}
+      <a href="/search.html?project={{ book_id | escape }}">Search book</a>
     </div>
   {% endif %}
 </article>

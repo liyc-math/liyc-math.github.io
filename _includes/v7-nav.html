@@ -5,6 +5,7 @@
       <a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="/projects.html"{% if page.project_page or page.url == '/projects.html' %} aria-current="page"{% endif %}>Projects</a>
       <a href="/papers.html"{% if page.paper_record or page.url contains '/papers' %} aria-current="page"{% endif %}>Papers</a>
+      <a href="/search.html"{% if page.url == '/search.html' %} aria-current="page"{% endif %}>Search</a>
       <a href="/#contact">Contact</a>
     </nav>
   </div>
@@ -19,7 +20,7 @@
 </style>
 {% if page.paper_id %}
 {% include project-list.html %}
-{% for item in project_list %}{% if item.papers contains page.paper_id %}
-<div class="wrap" style="padding-top:1rem;font-size:14px"><a href="/{{ item.slug | escape }}.html">Research project · {{ item.short | escape }} →</a></div>
+{% for item in project_list %}{% assign survey_ids = site.data.surveys[item.slug] %}{% if item.papers contains page.paper_id or survey_ids contains page.paper_id %}
+<div class="wrap" style="padding-top:1rem;font-size:14px"><a href="/{{ item.slug | escape }}.html">{% if survey_ids contains page.paper_id %}Project survey{% else %}Research project{% endif %} · {{ item.short | escape }} →</a></div>
 {% endif %}{% endfor %}
 {% endif %}

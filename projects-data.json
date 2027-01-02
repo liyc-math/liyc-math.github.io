@@ -15,7 +15,10 @@ permalink: /projects-data.json
     "results":{{ item.results | jsonify }},
     "questions":{{ item.questions | jsonify }},
     "volume_count":{{ item.volume_count | jsonify }},
-    "papers":{{ item.papers | jsonify }},
+    {% assign page_code = project_pages | where: "project_slug", book_id | first %}{% assign surveys = site.data.surveys[book_id] %}{% assign catalog_ids = item.papers %}{% if surveys %}{% assign catalog_ids = catalog_ids | concat: surveys | uniq %}{% endif %}
+    "papers":{{ item.papers | jsonify }}, "catalog_papers":{{ catalog_ids | jsonify }},
+    "surveys":{% if surveys %}{{ surveys | jsonify }}{% else %}[]{% endif %},
+    "code":{{ page_code.project_code | default: site.data.project_codes[book_id] | default: '' | jsonify }},
     "editions":[{% for doc in book_docs %}{{ doc.archive | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
     "missing":[{% assign sep = '' %}{% for pair in book_head.files %}{% assign f = pair[1] %}{% assign lead = f.url | slice: 0, 1 %}{% if lead == '/' %}{% assign asset = site.static_files | where: 'path', f.url | first %}{% unless asset %}{{ sep }}{{ pair[0] | jsonify }}{% assign sep = ',' %}{% endunless %}{% endif %}{% endfor %}]
   }{% unless forloop.last %},{% endunless %}

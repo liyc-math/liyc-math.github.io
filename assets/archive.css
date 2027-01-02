@@ -29,3 +29,7 @@
 @media(max-width:620px){.series-toolbar{flex-direction:column-reverse;align-items:stretch;gap:7px;margin-bottom:9px}#series-search{width:100%}.area-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:19px;padding:14px 0}.area-row .meta{margin:0}.area-row:after{grid-column:2;grid-row:1/3}.area-page li a{font-size:17px}.area-page li{gap:10px}}
 
 .project-lines{padding:10px 0 4px}.project-lines a,.project-paper a{font-weight:550;text-underline-offset:3px}.project-paper{margin:9px 0 4px}
+
+.filter-grid .filter-field{min-width:0}.filter-field select{max-width:100%;text-overflow:ellipsis}
+@media(min-width:851px){.filter-grid .filter-search{grid-column:1/4}.filter-grid .filter-project{grid-column:4/-1}}
+@media(max-width:850px){.paper-filter .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-grid .filter-project{grid-column:1/-1}}

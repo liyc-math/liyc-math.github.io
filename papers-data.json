@@ -5,6 +5,8 @@ permalink: /papers-data.json
 {%- assign records = site.pages | where: "paper_record", true -%}
 { "schema": 2, "papers": [
 {%- for record in records -%}
+{% assign archive_area = record.research_area %}{% if archive_area == 'pending' and site.data.surveys.existence contains record.paper_id %}{% assign archive_area = 'A10' %}{% endif %}
+{% assign archive_hex = record.hexagon_id | default: site.data.hexagon[record.paper_id] | default: '' %}
   {%- assign base = '/papers/' | append: record.paper_id | append: '/v' | append: record.version_number | append: '/' -%}
   {%- assign pdf_path = base | append: 'paper.pdf' -%}
   {%- assign tex_path = base | append: 'paper.tex' -%}
@@ -14,7 +16,7 @@ permalink: /papers-data.json
     "paper_id": {{ record.paper_id | jsonify }},
     "version_number": {{ record.version_number | jsonify }},
     "release_date": {{ record.release_date | date: "%Y-%m-%d" | jsonify }},
-    "research_area": {{ record.research_area | default: "" | jsonify }},
+    "research_area": {{ archive_area | default: "" | jsonify }},
     "research_series": {{ record.research_series | default: "" | jsonify }},
     "title": {{ record.title | jsonify }},
     "subjects": {{ record.subjects | jsonify }},
@@ -29,7 +31,7 @@ permalink: /papers-data.json
     "arxiv_id": {{ record.arxiv_id | jsonify }},
     "zenodo_id": {{ record.zenodo_id | jsonify }},
     "zenodo_doi": {{ record.zenodo_doi | jsonify }},
-    "hexagon_id": {{ record.hexagon_id | jsonify }},
+    "hexagon_id": {{ archive_hex | jsonify }},
     "doi": {{ record.doi | jsonify }},
     "external_url": {{ record.external_url | jsonify }},
     "journal": {{ record.journal | jsonify }},

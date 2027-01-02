@@ -28,6 +28,8 @@
         <a class="primary-link" id="guide-link" {% if book_head.files.guide %}href="{{ book_head.files.guide.url | escape }}"{% else %}hidden{% endif %}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>Reading guide</a>
         <a href="#volumes"{% if book_meta.volume_count == 0 %} hidden{% endif %}>Browse volumes ↓</a>
+        {% if site.data.surveys[book_id] %}<a href="#surveys">Survey{% if site.data.surveys[book_id].size > 1 %}s{% endif %} ↓</a>{% endif %}
+        {% if book_id == 'observation' or book_id == 'quantum-reconstruction' %}<a href="#book-search">Search book ↓</a>{% else %}<a href="/search.html?project={{ book_id | escape }}">Search book</a>{% endif %}
         <a href="#related"{% if book_meta.papers.size == 0 %} hidden{% endif %}>Related papers ↓</a>
       </div>
     </div>
@@ -36,6 +38,7 @@
     {% elsif book_id == 'unification' %}<img src="/assets/relational.svg" alt="">
     {% else %}<div class="front-cover">{% include folio.html %}</div>{% endif %}
   </header>
+  {% include project-surveys.html %}
   <p id="edition-alert" class="meta" role="status" hidden></p>
   <section id="edition" aria-labelledby="edition-heading">
     <div class="shelf-title"><h2 id="edition-heading">Current edition</h2>
@@ -44,6 +47,11 @@
       {% assign ed = book_head %}{% assign prefix = '' %}{% include edition-panel.html %}
     </div>
   </section>
+  {% if book_id == 'observation' or book_id == 'quantum-reconstruction' %}
+  <link rel="stylesheet" href="/assets/book-search/search.css">
+  <section data-book-search="{{ book_id | escape }}" id="book-search" aria-label="Book search"><a href="/search.html?project={{ book_id | escape }}">Search this book →</a></section>
+  <script defer src="/assets/book-search/search.js"></script>
+  {% endif %}
   <section id="history" class="chapter-block" aria-labelledby="history-heading">
     <h2 id="history-heading">Version history</h2>
     {% for row in book_docs %}{% assign ed = row.archive %}

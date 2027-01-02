@@ -1,0 +1,33 @@
+{
+  "unification": [
+    "relational-dynamics-and-the-emergence-of-physical-structure-main-results-and-open-problems",
+    "relational-dynamics-and-the-emergence-of-physical-structure-ii-from-physical-realization-to-gravitat"
+  ],
+  "quantum-reconstruction": [
+    "reconstructing-quantum-theory-from-physical-operations"
+  ],
+  "existence": [
+    "relative-existence-mechanisms-of-mathematical-objects-from-existence-tests-to-natural-constructions"
+  ],
+  "observation": [
+    "observation-and-reconstruction-of-mathematical-structures-common-answers-query-costs-and-local-proje"
+  ],
+  "arithmetic-realizability": [
+    "arithmetic-theory-of-structural-realizability-which-fields-detect-a-missing-point"
+  ],
+  "qtt": [
+    "quantitative-transfer-theory-how-many-matrices-must-we-prepare"
+  ],
+  "structural-dependency": [
+    "structural-dependency-theory-of-mathematical-properties-what-can-we-infer-and-what-can-we-prove"
+  ],
+  "compatibility": [
+    "compatibility-theory-of-mathematical-structures-can-one-witness-explain-every-observation"
+  ],
+  "structural-generation": [
+    "foundations-of-structural-generation-theory-how-long-must-a-product-be"
+  ],
+  "scmm": [
+    "structural-complexity-of-mathematical-methods-when-does-sharing-a-lemma-change-the-cost"
+  ]
+}

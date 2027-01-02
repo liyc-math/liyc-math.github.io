@@ -864,6 +864,16 @@
       ],
       "overview": "How might physical structure emerge from relational dynamics? The overview presents the proposed framework, its limitations and open problems.",
       "id": "A09"
+    },
+    {
+      "id": "A10",
+      "name": "数学基础与数学对象的存在性",
+      "name_en": "Foundations and Mathematical Existence",
+      "overview": "How does the existence of mathematical objects depend on the structures in which they can be realized?",
+      "series": [],
+      "independent": [
+        "relative-existence-mechanisms-of-mathematical-objects-from-existence-tests-to-natural-constructions"
+      ]
     }
   ]
 }
