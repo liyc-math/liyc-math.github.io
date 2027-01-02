@@ -25,7 +25,8 @@
         <a href="#related"{% if book_meta.papers.size == 0 %} hidden{% endif %}>Related papers ↓</a>
       </div>
     </div>
-    {% if book_id == 'quantum-reconstruction' %}<img src="/assets/qr-projection.svg" alt="Two joint states project to the same table of local measurement outcomes.">
+    {% if page.project_figure %}<img src="{{ page.project_figure | escape }}" alt="{{ page.figure_alt | escape }}">
+    {% elsif book_id == 'quantum-reconstruction' %}<img src="/assets/qr-projection.svg" alt="Two joint states project to the same table of local measurement outcomes.">
     {% elsif book_id == 'unification' %}<img src="/assets/relational.svg" alt="">
     {% else %}<div class="front-cover">{% include folio.html %}</div>{% endif %}
   </header>

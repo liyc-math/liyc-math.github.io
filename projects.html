@@ -9,6 +9,11 @@ permalink: /projects.html
 <meta name="description" content="Multi-volume research manuscripts by Yangcheng Li, with reading guides, related papers and archived editions.">
 <link rel="canonical" href="https://liyc-math.github.io/projects.html">
 <link rel="stylesheet" href="/assets/archive.css"><link rel="stylesheet" href="/assets/projects.css">
+<style>
+.field-figure{display:flex;align-items:center;justify-content:center;margin:24px 0}
+.field-figure img{display:block;width:min(100%,395px);height:auto;mix-blend-mode:multiply}
+@media(max-width:900px){.field-figure{display:none}.shelf-grid .shelf-item:nth-child(odd):has(+.field-figure):after{display:none}}
+</style>
 </head>
 <body class="portal">
 {% include v7-nav.html %}{% include project-list.html %}
@@ -21,7 +26,11 @@ permalink: /projects.html
   <section class="shelf" aria-labelledby="field-{{ forloop.index }}">
     <div class="shelf-title"><h2 id="field-{{ forloop.index }}">{{ section.name | escape }}</h2>
     <span class="meta">{{ section.items.size }} project{% if section.items.size != 1 %}s{% endif %}</span></div>
-    <div class="shelf-grid">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}</div>
+    <div class="shelf-grid">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}
+    {% if section.items.size == 1 %}{% assign single = section.items | first %}{% assign single_page = project_pages | where: 'project_slug', single.slug | first %}
+      {% if single_page.project_figure %}<div class="field-figure"><img src="{{ single_page.project_figure | escape }}" alt="{{ single_page.figure_alt | escape }}"></div>{% endif %}
+    {% endif %}
+    </div>
   </section>
   {% endfor %}
   <div class="end-links"><a href="/papers.html#series">Browse papers by research area →</a><a href="/papers.html">Complete paper index →</a></div>
