@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural Complexity of Mathematical Methods · w001 | Yangcheng Li</title>
+<meta name="description" content="When can two methods give a short proof together, and how can we find that proof from partial information?">
+<meta name="author" content="Yangcheng Li"><link rel="canonical" href="https://liyc-math.github.io/scmm.html">
+<meta name="citation_title" content="Structural Complexity of Mathematical Methods">
+<meta name="citation_author" content="Yangcheng Li">
+<meta name="citation_author_institution" content="School of Mathematical Sciences, South China Normal University">
+<meta name="citation_author_email" content="liyc@m.scnu.edu.cn">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://liyc-math.github.io/scmm/v1-152/monograph.pdf">
+<meta property="og:title" content="Structural Complexity of Mathematical Methods"><meta property="og:type" content="website">
+<meta property="og:url" content="https://liyc-math.github.io/scmm.html"><meta property="og:description" content="When can two methods give a short proof together, and how can we find that proof from partial information?">
+<style>:root{color-scheme:light;--bg:#fcfaf7;--wine:#59323e;--accent:#884c5b;--ink:#262626;--muted:#6d6465;--line:#e8e0dd;--soft:#f3eeea;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans)}[hidden]{display:none!important}.wrap{width:min(100% - 64px,1000px);margin-inline:auto}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--wine)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}h1,h2,h3{font-family:var(--serif);color:var(--wine);font-weight:400;margin:0;overflow-wrap:anywhere}h1{font-size:clamp(42px,6vw,65px);line-height:1.12;letter-spacing:-.035em}h2{font-size:30px;line-height:1.25;letter-spacing:-.02em}h3{font-size:21px;line-height:1.4}p{margin:0 0 10px}.site-header{border-bottom:1px solid var(--line)}.nav-wrap{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 20px/1.2 var(--serif);text-decoration:none;color:var(--wine);white-space:nowrap}.brand span{font:400 13px var(--sans);color:var(--muted);margin-left:5px}nav{display:flex;align-items:center;gap:27px}nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:10px 0}nav a[aria-current=page]{color:var(--wine);box-shadow:inset 0 -2px var(--wine)}.eyebrow{font:650 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px}.meta,.metadata,time{font:13px/1.6 var(--sans);color:var(--muted)}.intro{font-size:17px;color:var(--muted);line-height:1.6}.profile{padding:76px 0 45px}.chinese-name{font:400 clamp(22px,3vw,31px)/1.5 var(--sans);letter-spacing:0;white-space:nowrap;vertical-align:middle;color:var(--muted);margin-left:12px}.affiliation{font-size:17px;line-height:1.6;margin:19px 0 12px}.profile-links,.links,.paper-links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font:14px/1.6 var(--sans)}.profile-links{margin-top:26px}.primary-link{background:var(--wine);color:white;text-decoration:none;padding:11px 18px;border:1px solid var(--wine);border-radius:4px;font-weight:550;display:inline-flex;gap:18px;align-items:center}.primary-link:hover{background:#744454;color:#fff}.archive-overview{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--soft);border-block:1px solid var(--line);padding:24px 27px;margin:0 0 43px}.archive-overview p{margin:0}.archive-overview .eyebrow{margin-bottom:6px}.archive-number{font:400 46px/1.1 var(--serif);color:var(--wine)}.archive-number span{font:400 20px var(--serif)}.archive-overview .meta{margin-top:6px}.text-link,.all-link{font-size:14px;font-weight:550}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:15px}.update-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;padding:17px 0;border-top:1px solid var(--line)}.update-row time{padding-top:4px}.update-row h3{font-size:19px}.update-row h3 a,.paper-title{color:var(--wine);text-decoration:none}.update-row h3 a:hover,.paper-title:hover{text-decoration:underline}.update-row p{margin:3px 0 0}.all-link{margin:15px 0 40px}.contact{padding:27px 0 42px;border-top:1px solid var(--line)}.contact h2{font-size:26px;margin:0 0 12px}.sep{margin:0 8px;color:var(--muted)}.site-footer{border-top:1px solid var(--line);padding:21px 0 28px;font:12px/1.6 var(--sans);color:var(--muted)}.footer-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.page-intro{padding:49px 0 18px}.page-intro h1{font-size:48px;margin-bottom:10px}.library-main{padding-bottom:45px}.paper-filter{background:var(--soft);border:1px solid var(--line);padding:18px;border-radius:4px;margin:18px 0 17px}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.filter-search{grid-column:1/-1}.filter-field{display:grid;gap:5px;min-width:0}.filter-field label{font-size:12px;color:var(--muted);font-weight:600}.paper-filter input,.paper-filter select{width:100%;min-width:0;max-width:100%;border:1px solid #d3c8c5;border-radius:4px;background:#fff;color:var(--ink);padding:10px 11px;font-size:14px}.filter-bottom,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filter-bottom{margin-top:14px}.filter-bottom p{margin:0}.small-button,.copy-bibtex,.pager button{background:transparent;color:var(--wine);border:1px solid #d3c8c5;border-radius:4px;padding:7px 12px;font:13px/1.5 var(--sans)}.paper{padding:19px 0;border-top:1px solid var(--line);scroll-margin-top:20px}.paper:target{background:var(--soft)}.paper .metadata{margin-bottom:5px}.paper h3{font-size:21px;font-weight:400}.paper .authors{font-size:14px;color:var(--ink);margin:6px 0 3px}.paper .paper-links{margin:7px 0 0;gap:8px 15px;font-size:13px}.paper .paper-links a:first-child{font-weight:550}.paper .category-line{font-size:12px;color:var(--muted);margin:5px 0 0}.pager{border-top:1px solid var(--line);padding:18px 0 0;margin-top:12px}.pager .meta{margin:0}.pager-buttons{display:flex;gap:8px}.detail-main{max-width:880px;padding-top:26px;padding-bottom:48px}.breadcrumb{margin:0 0 25px;font-size:13px;color:var(--muted)}.detail-main h1{font-size:clamp(32px,4.7vw,48px);line-height:1.2;margin:8px 0 15px}.detail-main .detail-authors{font-size:17px;color:var(--ink);margin:0 0 5px}.detail-main .links{margin:19px 0 25px}.detail-main h2{margin:23px 0 10px;font-size:27px}.abstract{font:17px/1.7 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}.abstract-section{border-top:1px solid var(--line);padding-top:5px;margin-bottom:24px}.detail-main details{border-top:1px solid var(--line);padding:14px 0;margin:0}.detail-main details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--wine);font-size:14px;font-weight:600}details p{margin:10px 0}.citation,.versions{overflow-wrap:anywhere}.versions{padding-left:20px}.bibtex{background:var(--soft);padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;border:1px solid var(--line)}.keywords{font-size:14px}.archive-note{margin:20px 0 0}.empty{padding:25px 0;color:var(--muted)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}.math-content{min-width:0}.no-math{overflow-wrap:anywhere}@media(max-width:760px){.wrap{width:calc(100% - 40px)}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{padding:48px 0 35px}.archive-overview{padding:19px;gap:14px}.update-row{grid-template-columns:100px minmax(0,1fr);gap:12px}}@media(max-width:480px){.wrap{width:calc(100% - 32px)}.nav-wrap{min-height:64px;gap:8px}.brand{font-size:16px}.brand span{display:none}nav{gap:15px}nav a{font-size:13px}.profile{padding:38px 0 28px}.chinese-name{display:block;margin:6px 0 0}.archive-overview{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-heading{align-items:flex-start}.section-heading h2{font-size:26px}.section-heading .meta{font-size:11px}.update-row{grid-template-columns:1fr;gap:3px;padding:13px 0}.update-row time{padding:0;font-size:12px}.page-intro{padding:30px 0 9px}.page-intro h1{font-size:42px}.paper-filter{padding:12px}.filter-grid{gap:9px}.paper-filter select,.paper-filter input{font-size:13px;padding:8px}.paper h3{font-size:20px}.footer-wrap{flex-direction:column;gap:5px}}
+
+/* Research navigation, v9 */
+.v9-home{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.v9-tabs{display:flex;gap:clamp(12px,3vw,34px);border-bottom:1px solid var(--line);margin:0 0 19px}
+.v9-tabs a{padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:14px}
+.v9-tabs a[aria-current],.v9-tabs a:hover{color:var(--wine);box-shadow:inset 0 -2px var(--accent)}
+.v9-tabs a[aria-current]{font-weight:600}
+.series-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+#series-search{border:1px solid #d3c8c5;border-radius:4px;background:white;font:14px var(--sans);padding:9px 12px;width:min(320px,55%)}
+.area-row,.area-return{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--wine);transition:background .16s}
+.area-row{border-top:1px solid var(--line);padding:17px 0;font:22px/1.32 var(--serif)}
+.area-row:last-child{border-bottom:1px solid var(--line)}
+.area-row .meta{margin-left:auto;white-space:nowrap}
+.area-row:after,.area-return:before{content:"";width:28px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18' fill='none' stroke='%23834b5a' stroke-width='1.5'%3E%3Cpath d='M1 9h29m-8-8 8 8-8 8'/%3E%3C/svg%3E");transition:transform .18s}
+.area-row:hover,.area-return:hover{background:var(--soft)}
+.area-row:hover:after{transform:translateX(4px)}
+.area-return:before{transform:rotate(180deg)}
+.area-return{width:fit-content;min-height:44px;font:500 15px var(--sans);gap:12px;color:var(--accent)}
+.area-return:last-child{width:100%;margin-top:32px;border-block:1px solid var(--line);padding:17px 0}
+.area-page h2{font-size:clamp(29px,4vw,39px);margin:15px 0 12px}
+.area-page>p{max-width:75ch;color:var(--muted);font-size:16px;line-height:1.65}
+.area-page h3{font:600 14px var(--sans);color:var(--accent);margin:32px 0 12px}
+.area-page ul{list-style:none;padding:0;margin:18px 0;counter-reset:paper}
+.area-page li{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.area-page li:before{counter-increment:paper;content:counter(paper,decimal-leading-zero);font:13px var(--sans);color:var(--muted)}
+.area-page li a{font:19px/1.4 var(--serif);text-decoration:none;color:var(--wine)}
+.area-page li a:hover{text-decoration:underline}
+@media(max-width:620px){.series-toolbar{flex-direction:column-reverse;align-items:stretch;gap:7px;margin-bottom:9px}#series-search{width:100%}.area-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:19px;padding:14px 0}.area-row .meta{margin:0}.area-row:after{grid-column:2;grid-row:1/3}.area-page li a{font-size:17px}.area-page li{gap:10px}}
+
+.project-lines{padding:10px 0 4px}.project-lines a,.project-paper a{font-weight:550;text-underline-offset:3px}.project-paper{margin:9px 0 4px}
+</style><style>/* Shared project shelf, reading rooms and home page. */
+.portal{--line:#ded8d0;--wine:#532735;--muted:#655f5d;--accent:#814252;--paper:#fcfaf7;--gold:#ac8852}
+.portal .wrap{width:min(1080px,100% - 72px)}
+.portal a{text-decoration:none}
+.portal a:hover{text-decoration:underline}
+.portal .brand:hover,.portal nav a:hover{text-decoration:none;color:var(--wine)}
+.portal a:focus-visible{outline-offset:4px}
+.portal .primary-link,.outline-link{font:550 14px/1.4 var(--sans);padding:12px 19px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.portal .primary-link:hover,.portal .outline-link:hover{text-decoration:none}
+.outline-link{border:1px solid #bdaaae;color:var(--wine)}
+.outline-link:hover{background:#f4eeeb}
+.portal .eyebrow{letter-spacing:.16em;font-size:11px;line-height:1.6}
+.portal .contact a,.portal .site-footer a,.portal .chapter-block p a{text-decoration:underline}
+.skip{position:absolute;left:-200vw}.skip:focus{top:0;left:0;background:white;z-index:5;padding:10px}
+.identity,.project-hero{display:grid;grid-template-columns:1.23fr 1fr;gap:30px;align-items:center;padding:47px 0 46px}
+.identity h1{font-size:clamp(54px,5.7vw,76px);letter-spacing:-.046em}
+.identity .chinese-name{font-size:clamp(22px,2vw,29px);margin-left:10px}
+.identity .affiliation{margin:16px 0;line-height:1.65;font-size:17px}
+.identity .profile-links{gap:13px;margin-top:24px}
+.identity-figure,.project-hero>img{width:100%;height:auto;display:block}
+.shelf-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:0 0 14px}
+.shelf-title h2,.chapter-block h2,.volume-section h2,.twin-feeds h2{font-size:clamp(26px,2.4vw,32px)}
+.more,.view-book{font:550 14px/1.45 var(--sans);color:var(--accent)}
+.more{white-space:nowrap}
+.more span,.view-book span{margin-left:3px}
+.shelf-grid,.twin-feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}
+.shelf-item{display:flex;flex-direction:column;padding:29px 0 30px;min-width:0}
+.shelf-item:nth-child(n+3){border-top:1px solid var(--line)}
+.shelf-item:nth-child(odd){position:relative}
+.shelf-item:nth-child(odd):not(:last-child):after{position:absolute;content:"";right:-25px;top:29px;bottom:29px;width:1px;background:var(--line)}
+.book-link{display:flex;align-items:flex-start;gap:24px;flex:1}
+.book-copy{min-width:0;flex:1;align-self:stretch;display:flex;flex-direction:column}
+.book-copy h3{color:var(--ink);font:400 clamp(22px,1.95vw,26px)/1.15 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.book-spec,.vol-name{text-transform:uppercase;font:650 11px/1.5 var(--sans);letter-spacing:.1em;color:var(--tone);margin:0 0 8px}
+.book-spec span{margin:0 3px}
+.book-question{font-size:14px;color:var(--muted);line-height:1.55;margin:10px 0 14px}
+.view-book{margin-top:auto;font-size:13px;color:var(--tone)}
+.portal .book-link:hover,.portal .volume:hover{text-decoration:none}
+.book-link:hover h3,.volume:hover .vol-title{color:var(--tone);text-decoration:underline;text-decoration-thickness:1px}
+.book-link:hover .folio{transform:translateY(-3px)}
+[data-book]{--tone:#2e5c51;--ground:#194339;--shine:#376657;--pale:#f0f3ef;--type:#f9e5b6}
+[data-book="unification"]{--tone:#733347;--ground:#512033;--shine:#7c4051;--pale:#f4efeb}
+[data-book="quantum-reconstruction"]{--tone:#295373;--ground:#183650;--shine:#375f7f;--pale:#eef2f5}
+.folio{flex:none;display:flex;position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;width:120px;aspect-ratio: .70;padding:14px 9px 12px 13px;overflow:hidden;color:var(--type);background:linear-gradient(90deg,#0004,#fff3 2.6%,#0003 4%,#0004 5%,#fff1 6%,transparent 8%),repeating-linear-gradient(108deg,#fff0 0 1.7px,#ffffff09 1.7px 2.4px),linear-gradient(115deg,var(--shine),var(--ground) 80%);border-radius:3px 1px 2px 3px;box-shadow:inset 0 0 0 1px #26151e33,1px 1px 0 #e4d2ba,2px 2px 0 #fff7e8,3px 3px 0 #b8a896,3px 4px 0 var(--ground),5px 7px 11px -3px #2e242456;transition:transform .18s ease;text-align:center}
+.folio:before{position:absolute;content:"";inset:5.7% 6% 5.5% 10%;border:1px solid currentColor;opacity:.4;pointer-events:none}
+.cover-label,.cover-base{font:500 6px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.195em;position:relative;white-space:nowrap}
+.cover-label{padding-top:5px}
+.cover-base{margin:0 0 4px}
+.cover-title{margin:13% 0 0;font:400 14px/1.12 var(--serif);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.folio img{width:75%;height:38%;object-fit:contain;margin:auto 0}
+.archive-strip{display:flex;gap:4%;align-items:center;justify-content:space-between;padding:18px 26px;background:#f2ede7;border-block:1px solid var(--line)}
+.archive-strip a:not(.more){display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px}
+.archive-strip strong{font:400 34px/1.2 var(--serif);color:var(--wine)}
+.twin-feeds{padding:44px 0 36px}
+.twin-feeds h2{padding-bottom:12px}.twin-feeds article{padding:14px 0 17px;border-top:1px solid var(--line)}
+.twin-feeds article h3{font-size:19px;line-height:1.35;margin-top:3px}.twin-feeds article h3 a{color:var(--wine)}
+.twin-feeds article p{font:14px/1.6 var(--sans);margin:6px 0 0;color:var(--muted)}
+.dir-title{padding:56px 0 37px}.dir-title h1{font-size:clamp(41px,5vw,57px);margin-bottom:14px}
+.dir-title .intro{max-width:62ch;margin-bottom:0}
+.directory .shelf{margin-bottom:26px}.area-links{margin-bottom:28px}
+.quick,.end-links{display:flex;gap:10px 21px;flex-wrap:wrap;font:500 13px/1.5 var(--sans)}
+.quick{padding:18px 0 0;margin-top:21px;border-top:1px solid var(--line)}
+.quick a{color:var(--tone);text-decoration:underline;text-decoration-color:#bbaea1}
+.end-links{margin:12px 0 34px;padding-top:23px;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}
+.back-index{display:inline-block;font-size:14px;margin-top:24px}
+.project-hero{grid-template-columns:1.44fr 1fr;padding:24px 0 39px;gap:34px}
+.project-hero h1{font-size:clamp(36px,3.8vw,49px);line-height:1.09;letter-spacing:-.029em;color:var(--tone);text-wrap:balance}
+.project-hero .eyebrow{color:var(--tone);margin-bottom:10px}
+.lede{font:16px/1.6 var(--sans);max-width:61ch;color:var(--muted);margin:17px 0 21px}
+.front-cover{display:grid;place-content:center}
+.front-cover .folio{transform:scale(1.18)}
+.hero-links{gap:11px 22px}
+.monograph a,.monograph h2,.monograph h3{color:var(--tone)}
+.monograph .primary-link{background:var(--tone);border-color:var(--tone);color:white;font-size:14px;padding:12px 17px;gap:9px}
+.monograph .primary-link:hover{opacity:.9}
+.edition-meta{color:var(--muted);font:14px/1.6 var(--sans);margin:14px 0 18px}
+.edition-meta strong{color:var(--tone)}.edition-meta a{display:inline-block;margin-left:13px}
+#edition-alert{background:var(--pale);font-size:15px;padding:14px 18px;border-left:2px solid var(--tone);margin-bottom:20px}
+#current-files>.inline-guide{display:none}
+.reading{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:26px 28px;gap:52px}
+.reading-item{display:flex;gap:23px;align-items:center}
+.reading-item+.reading-item{position:relative}
+.reading-item+.reading-item:before{content:"";width:1px;position:absolute;top:2px;bottom:2px;left:-26px;background:var(--tone);opacity:.18}
+.reading-item h3{font-size:24px;line-height:1.17}
+.reading-item p{color:var(--muted);font-size:14px;line-height:1.54;margin:7px 0 10px}
+.reading-item .links{gap:7px 16px;font-size:13px}.reading-item .links a:first-child{font-weight:650}
+.reading-item .folio{width:92px;padding:10px 7px 8px 10px}
+.reading-item .cover-title{font-size:11px}.reading-item .cover-label,.reading-item .cover-base{font-size:5px}
+.light-book .folio{--type:var(--tone);--shine:#fff8e9;--ground:#eee1c9}
+.light-book .folio img{filter:brightness(.52) saturate(.55)}
+.volumes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding:0;margin:16px 0 0;list-style:none}
+.volume-section{padding:37px 0 28px}
+.volumes li{border-top:1px solid var(--line);display:flex;align-items:flex-start;position:relative}
+.volume{flex:1;min-width:0;display:flex;flex-direction:column;padding:19px 0 23px;align-self:stretch}
+.vol-name{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-right:6px}.vol-name span{letter-spacing:0;font-weight:500;color:var(--muted)}
+.vol-title{font:19px/1.3 var(--serif);color:var(--ink)}
+.vol-download{display:grid;place-content:center;width:32px;height:42px;margin:6px -4px 0 0}
+.vol-download:hover{background:var(--pale)}
+.research-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,318px),1fr));gap:20px 48px;padding:28px 30px 16px;background:var(--pale);margin-bottom:12px}
+.research-notes h2{font-size:26px;margin-bottom:13px}.research-notes p{margin-bottom:15px}
+.chapter-block{padding:25px 0 18px}.chapter-block h2{margin:0 0 14px}
+.chapter-block p{max-width:82ch}.monograph .meta{font-size:14px}
+.monograph summary{color:var(--tone);min-height:44px;line-height:1.5;padding:12px 0}
+.monograph details{border-top:1px solid var(--line)}.monograph details:last-child{border-bottom:1px solid var(--line)}
+.papers-linked ol{padding-left:30px;margin:0 0 16px}.papers-linked li{padding:8px 0 8px 6px;font:18px/1.35 var(--serif)}.papers-linked li::marker{font:13px var(--sans);color:var(--muted)}
+.bibtex{background:var(--pale);line-height:1.6}.bib button{margin-bottom:16px}
+.revision summary span{margin-left:1em;font-weight:400;color:var(--muted)}.release-notes{white-space:pre-line}
+.revision[open]{padding-bottom:20px}.past-files{padding-top:12px}
+@media(max-width:1040px){
+ .portal .wrap{width:calc(100% - 52px)}
+ .shelf-grid,.twin-feeds{column-gap:36px}.shelf-item:nth-child(odd):not(:last-child):after{right:-18px}
+ .folio{width:101px;padding:10px 6px 9px 10px}.cover-title{font-size:12px}.cover-base,.cover-label{font-size:5.5px}
+ .book-link{gap:19px}.identity{grid-template-columns:1.28fr 1fr}.reading{padding:22px 20px;gap:34px}.reading-item+.reading-item:before{left:-17px}
+ .reading-item{gap:16px}.reading-item h3{font-size:22px}.hero-links{font-size:13px;gap:11px 17px}
+ .archive-strip{gap:2%}.project-hero{gap:18px}
+}
+@media(max-width:860px){
+ .shelf-grid{grid-template-columns:1fr}.shelf-item{padding:24px 0}.shelf-item:nth-child(n+2){border-top:1px solid var(--line)}.shelf-item:after{display:none}
+ .shelf-item .folio{width:110px}.cover-title{font-size:13px}.book-link{gap:24px}.book-copy h3{font-size:25px}
+ .shelf-item .book-question{margin-bottom:12px}
+ .identity .chinese-name{margin:6px 0 0;display:block;font-size:22px}.identity{padding:36px 0}
+ .archive-strip{padding:16px;flex-wrap:wrap;gap:8px 20px}.archive-strip strong{font-size:28px}.archive-strip .more{font-size:13px}
+ .project-hero{grid-template-columns:1.6fr 1fr}.reading{grid-template-columns:1fr;gap:22px}.reading-item+.reading-item{padding-top:20px;border-top:1px solid var(--line)}.reading-item+.reading-item:before{display:none}
+ .volumes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reading-item .folio{width:81px}.reading-item .cover-title{font-size:10px}
+}
+@media(max-width:660px){
+ .portal .wrap{width:calc(100% - 36px)}.twin-feeds,.identity,.project-hero{grid-template-columns:1fr}
+ .identity-figure,.project-hero>img,.front-cover{display:none}
+ .identity{padding:39px 0 40px}.identity h1{font-size:clamp(39px,9.6vw,52px)}.identity .chinese-name{display:inline-block;margin:0 0 0 4px;font-size:19px}
+ .portal .eyebrow{font-size:10px;letter-spacing:.135em}.identity .affiliation{font-size:16px}
+ .portal .primary-link,.outline-link{font-size:13px;padding:12px 14px;gap:8px}.identity .profile-links{margin-top:20px;gap:10px}
+ .shelf-title h2,.twin-feeds h2{font-size:25px}.shelf-title{gap:9px;padding-bottom:11px}.more{font-size:12px}
+ .book-link{gap:18px}.shelf-item{padding:23px 0}.shelf-item .folio{width:84px}.cover-title{font-size:10px}.cover-base,.cover-label{font-size:4.5px}
+ .book-copy h3{font-size:21px}.book-question{font-size:13px;line-height:1.55}.view-book{font-size:13px}.book-spec{font-size:10px}
+ .archive-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 7px;text-align:center;padding:17px 8px}
+ .archive-strip a:not(.more){display:block;font-size:12px}.archive-strip strong{display:block}
+ .archive-strip .more{grid-column:1/-1;font-size:13px}.twin-feeds{gap:29px;padding:35px 0}.twin-feeds article h3{font-size:18px}
+ .dir-title{padding:37px 0 29px}.dir-title .intro{font-size:16px}.quick{gap:10px 17px;margin-top:15px;padding-top:13px}
+ .project-hero{padding:18px 0 32px}.project-hero h1{font-size:clamp(32px,7.8vw,39px)}.lede{font-size:15px}
+ .hero-links{gap:14px}.edition-meta{font-size:13px}.edition-meta time{font-size:13px}.edition-meta a{display:block;margin:7px 0 0}
+ .reading{padding:19px 16px}.reading-item h3{font-size:20px}.reading-item p{font-size:13px}.reading-item .links{gap:6px 13px}
+ .reading-item .folio{width:76px}.reading-item .cover-title{font-size:9px}.reading-item .cover-label,.reading-item .cover-base{font-size:4px}
+ .volumes{grid-template-columns:1fr}.vol-title{font-size:18px}.volume{padding:14px 0 17px}.vol-download{margin-top:1px}
+ .research-notes{padding:21px 17px 9px;gap:14px}.research-notes h2{font-size:23px}.research-notes p{font-size:14px}
+ .chapter-block h2,.volume-section h2{font-size:25px}.monograph .meta{font-size:13px}.volume-section{padding:26px 0 20px}
+}
+@media(max-width:360px){
+ .identity .chinese-name{display:block;margin:4px 0}.portal .primary-link,.outline-link{padding:11px 10px}
+ .book-copy h3{font-size:19px}.book-link{gap:14px}.shelf-item .folio{width:74px}.cover-title{font-size:9px}.shelf-title h2{font-size:22px}.reading-item .folio{width:66px}
+}
+@media(prefers-reduced-motion:reduce){.folio{transition:none}}
+.book-spec .label-version{margin:0;text-transform:none}
+.external{vertical-align:-.06em}
+.portal .hero-links .primary-link{white-space:nowrap}
+@media(max-width:490px){
+ .portal .hero-links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 21px}
+ .portal .hero-links .primary-link{grid-column:1/-1;justify-self:start}
+ .portal .hero-links a:not(.primary-link){font-size:14px}
+}
+
+/* Observation and Reconstruction, first web edition */
+[data-book="observation"]{--tone:#6e3347;--ground:#532133;--shine:#814055;--pale:#f4eeea}
+[data-book="observation"] .folio.or-cover{height:auto;aspect-ratio:298/421;padding:0;object-fit:cover}
+[data-book="observation"] .project-hero>img{max-width:326px;justify-self:center}
+[data-book="observation"] .project-hero{padding-bottom:30px}
+.obs-lookup{margin-top:24px;scroll-margin-top:20px}
+.obs-lookup .or-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;justify-content:space-between}
+.obs-lookup h2{font-size:clamp(23px,2.25vw,29px)}
+.obs-lookup form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;margin:14px 0}
+.obs-lookup input,.obs-lookup select,.obs-lookup button{color:var(--ink);background:#fffdfb;border:1px solid #cfc2ba;border-radius:4px;font:14px/1.55 var(--sans);padding:10px 14px;min-width:0}
+.obs-lookup form button{font-weight:570;color:var(--tone)}
+.obs-lookup .or-try{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.obs-lookup .or-try button{border:none;background:var(--pale);color:var(--tone);padding:3px 9px;font-size:13px}
+.obs-lookup button:hover{background:var(--tone);color:white}
+.obs-lookup summary{cursor:pointer;color:var(--tone);font:600 14px/1.5 var(--sans);padding:14px 0 4px}
+.obs-lookup .entry{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;font:18px/1.45 var(--serif);overflow-wrap:anywhere}
+.obs-lookup .entry span{margin-right:10px;color:var(--tone);font:620 14px/1.5 var(--sans)}
+.obs-lookup .rowlinks{display:flex;gap:8px 18px;flex-wrap:wrap;font:550 13px/1.6 var(--sans)}
+.obs-lookup .rowlinks a,.obs-lookup .or-heading a,.obs-reading a{text-decoration:underline;text-underline-offset:3px}
+.obs-lookup .or-heading a{font-size:14px}
+.obs-reading{margin:13px 0 3px;color:var(--muted);font-size:14px}
+.obs-pair{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--muted)}
+.obs-pair a{white-space:nowrap}
+.or-code{font:620 .75em/1.7 var(--sans);letter-spacing:.035em}
+@media(max-width:760px){
+ .obs-lookup form{grid-template-columns:minmax(0,1fr) auto}
+ .obs-lookup input{grid-column:1/-1;font-size:16px}
+ .obs-lookup .entry{grid-template-columns:1fr}
+ .obs-lookup .rowlinks{gap:5px 15px}
+ .obs-lookup .or-heading{display:block}
+}
+.obs-reading a{white-space:nowrap}
+.shelf-item[data-book="observation"]{--tone:#674064;--ground:#422846;--shine:#774d70}
+.shelf-item[data-book="observation"] .cover-title{font-size:12.5px;overflow-wrap:normal}
+@media(max-width:1040px){.shelf-item[data-book="observation"] .cover-title{font-size:10.8px}}
+@media(max-width:600px){.shelf-item[data-book="observation"] .cover-title{font-size:8.5px}}
+@media(max-width:375px){.shelf-item[data-book="observation"] .cover-title{font-size:7.6px}}
+@media(min-width:940px){.featured-three [data-book="observation"] .cover-title{font-size:8.2px}}
+
+@media(min-width:940px){
+ .featured-three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}
+ .featured-three .shelf-item{border:0;position:relative}
+ .featured-three .shelf-item:nth-child(odd):not(:last-child):after,.featured-three .shelf-item:not(:last-child):after{position:absolute;content:"";right:clamp(-20px,-1.5vw,-12px);top:29px;bottom:29px;width:1px;background:var(--line)}
+ .featured-three .book-copy{display:contents}
+ .featured-three .book-link{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto minmax(100px,auto) 1fr auto;gap:0 16px;align-items:start}
+ .featured-three .folio{width:80px;grid-row:1/3;padding:9px 5px 8px 8px}
+ .featured-three .cover-title{font-size:10px}
+ .featured-three .cover-base,.featured-three .cover-label{font-size:4.5px}
+ .featured-three .book-copy h3{font-size:clamp(19px,1.8vw,22px);text-wrap:balance}
+ .featured-three .book-spec{font-size:10px;margin-bottom:6px}
+ .featured-three .book-question,.featured-three .view-book{grid-column:1/-1}
+ .featured-three .book-question{margin:14px 0;line-height:1.58}
+}
+@media(max-width:939px){
+ .featured-three{grid-template-columns:1fr}
+ .featured-three .shelf-item:nth-child(n+2){border-top:1px solid var(--line)}
+ .featured-three .shelf-item:after{display:none}
+}
+
+/* Subject shelves and arithmetic edition */
+.home-main .shelf-grid+.shelf-grid{border-top:1px solid var(--line)}
+.portal .shelf-grid.featured-three .quick{align-items:center;gap:7px 14px;flex-wrap:wrap;font-size:12px}
+.shelf-item[data-book="arithmetic-realizability"],.monograph[data-book="arithmetic-realizability"]{--tone:#805125;--ground:#654320;--shine:#a07137;--pale:#f5efe5;--type:#fff1ca}
+.monograph[data-book="arithmetic-realizability"] .project-hero>img{width:100%;max-width:430px;justify-self:center}
+.monograph[data-book="arithmetic-realizability"] .reading-item img.folio{padding:0;height:auto;aspect-ratio:612/792;object-fit:contain}
+.asr-front{background:#fff;border:1px solid #e4d9cc}
+.asr-finder{margin:24px 0 6px;scroll-margin-top:20px}
+.asr-finder h2{font-size:clamp(23px,2.3vw,29px)}
+.asr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.asr-top>a,.asr-ref small,.asr-try,.asr-status,.asr-links,.asr-meta{font:14px/1.6 var(--sans)}
+.asr-top>a,.asr-links a,.asr-meta a,.asr-nav a{text-decoration:underline;text-underline-offset:3px}
+.asr-controls form{display:grid;grid-template-columns:minmax(0,1fr) 175px 165px auto;gap:10px;margin:13px 0}
+.asr-controls input,.asr-controls select,.asr-controls button{font:14px/1.55 var(--sans);padding:10px 13px;border:1px solid #cec2b2;border-radius:4px;background:#fffdfa;color:var(--ink);min-width:0}
+.asr-controls button{color:var(--tone);font-weight:580}
+.asr-try{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.asr-try button{font-size:13px;padding:4px 10px;background:var(--pale);border:none;font-weight:530}
+.asr-controls button:hover{background:var(--tone);color:white}
+.asr-status{color:var(--tone);font-weight:600;margin:14px 0 6px}
+.asr-status:empty{display:none}
+.asr-hit{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font:17px/1.45 var(--serif)}
+.asr-ref{font:14px/1.5 var(--sans);color:var(--tone)}
+.asr-ref small{display:block;color:var(--muted);font-size:12px}
+.asr-title{overflow-wrap:anywhere}
+.asr-links{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:13px;font-weight:560}
+.asr-links a{white-space:nowrap}
+.asr-nav{display:flex;gap:5px 20px;flex-wrap:wrap;font-size:14px;margin:17px 0 5px}
+.asr-meta{margin:10px 0;color:var(--muted)}
+.asr-paper-code{font:600 13px var(--sans)}
+.asr-nav+.asr-meta{font-size:13px;margin:6px 0 0}
+.asr-more{margin:8px 0}
+.asr-series{list-style:none;padding-left:0!important}
+.asr-series li{display:grid;grid-template-columns:66px 1fr;align-items:baseline;gap:5px}
+@media(max-width:940px){
+ .asr-controls form{grid-template-columns:1fr 1fr auto;gap:8px}
+ .asr-controls input{grid-column:1/-1;font-size:16px}
+ .asr-hit{grid-template-columns:155px minmax(0,1fr);gap:4px 10px}.asr-links{grid-column:2}
+}
+@media(max-width:620px){
+ .asr-hit{grid-template-columns:1fr}.asr-links{grid-column:1}
+ .asr-controls form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+ .asr-controls select,.asr-controls button{font-size:13px;padding:8px 6px}
+ .asr-try{gap:5px 7px}.asr-try button{padding:4px 7px}
+ .asr-top>a{font-size:13px}.asr-series li{grid-template-columns:1fr}
+ .asr-nav{gap:5px 12px}
+}
+@media(min-width:940px){
+ .featured-three .shelf-item:nth-child(3n):after{display:none}
+ .featured-three .shelf-item:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:385px){
+ .asr-controls form{grid-template-columns:1fr 1fr}
+ .asr-controls form button{grid-column:1/-1;padding-top:5px;padding-bottom:5px}
+ .asr-controls select{font-size:13px}
+}
+
+/* Subject shelves and project lookup */
+.subject-heading{display:flex;gap:15px;align-items:baseline;padding-top:23px}
+.subject-heading h3{font:600 12px/1.6 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--wine)}
+.subject-heading span,.more-news summary,#project-filter{color:var(--muted);font:14px/1.6 var(--sans)}
+.shelf-grid+.subject-heading{border-top:1px solid var(--line)}
+.subject-heading+.shelf-grid .shelf-item{padding-top:19px}
+.more-news summary{cursor:pointer;color:var(--wine);padding:13px 0;border-block:1px solid var(--line)}
+#project-filter{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:-7px 0 24px}
+#project-filter label{font-weight:600;color:var(--wine)}
+#project-filter input{border:1px solid #c5bbb2;border-radius:4px;padding:10px 13px;background:#fffdfb;flex:1;min-width:0;max-width:450px}
+@media(max-width:600px){#project-filter input{order:3;flex:1 0 100%;max-width:none;font-size:16px}#project-filter{justify-content:space-between}.subject-heading h3{font-size:10px}.subject-heading span{font-size:12px}.directory .shelf-title h2{font-size:21px}.directory .shelf-title .meta{white-space:nowrap}}
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3){border-top:none}
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3n):after{display:none}
+ .directory .shelf-grid:has([hidden]) .shelf-item:after{display:none}
+}
+.shelf-item[data-book="qtt"],.monograph[data-book="qtt"]{--tone:#145963;--ground:#142c42;--shine:#195f68;--pale:#ecf3f1;--type:#ffdfb6}
+[data-book="qtt"] .cover-title{font-size:13px}
+@media(max-width:1040px){[data-book="qtt"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="qtt"] .cover-title{font-size:9px}}
+@media(max-width:375px){[data-book="qtt"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="qtt"] .cover-title{font-size:8.8px}}
+[data-book="qtt"] .project-hero>img{max-width:385px;justify-self:center}
+[data-book="qtt"] .project-hero h1{color:#142c42}
+
+/* Subject shelves and the four-label lattice */
+[data-book="structural-dependency"]{--tone:#443676;--ground:#29204e;--shine:#574582;--pale:#f1eef6;--type:#ffe4ae}
+[data-book="structural-dependency"] .project-hero>img{max-width:415px;justify-self:center}
+[data-book="structural-dependency"] .project-hero h1{color:#2d2553;font-size:clamp(34px,3.55vw,48px)}
+[data-book="structural-dependency"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="structural-dependency"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="structural-dependency"] .cover-title{font-size:9px}[data-book="structural-dependency"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="structural-dependency"] .cover-title{font-size:8px}}
+@media(min-width:940px){
+ .featured-three [data-book="structural-dependency"] .cover-title{font-size:8.5px}
+ .featured-three .shelf-item .quick{margin-top:15px;gap:5px 11px;padding-top:13px}
+ .featured-three .shelf-item .book-copy h3{font-size:clamp(18px,1.64vw,21px)}
+ .featured-three .shelf-item .book-link{grid-template-columns:80px minmax(0,1fr)}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item{grid-column:span 2}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4){grid-column:span 3}
+ .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4) .book-link{grid-template-rows:auto minmax(78px,auto) 1fr auto}
+}
+
+/* Compatibility Theory */
+[data-book="compatibility"]{--tone:#095e58;--ground:#073a39;--shine:#136b62;--pale:#e8f2ee;--type:#f9db9f}
+[data-book="compatibility"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="compatibility"] .project-hero h1{color:#103e3b;font-size:clamp(34px,3.55vw,48px)}
+[data-book="compatibility"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="compatibility"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="compatibility"] .cover-title{font-size:9px}[data-book="compatibility"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="compatibility"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="compatibility"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="compatibility"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+
+/* Structural Generation */
+[data-book="structural-generation"]{--tone:#284582;--ground:#172b57;--shine:#345395;--pale:#eaf0fa;--type:#ffdfa6}
+[data-book="structural-generation"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="structural-generation"] .project-hero h1{color:#1c3262;font-size:clamp(34px,3.55vw,48px)}
+[data-book="structural-generation"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="structural-generation"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="structural-generation"] .cover-title{font-size:9px}[data-book="structural-generation"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="structural-generation"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="structural-generation"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="structural-generation"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+/* Balance a last row of one or two projects across larger collections. */
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three:not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .portal .shelf-grid.featured-three:not(:has([hidden]))>.shelf-item{grid-column:span 2}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(-n+4),
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+2):last-child)>.shelf-item:nth-last-child(-n+2){grid-column:span 3}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(3):after{display:none}
+ .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(2):after{display:block}
+}
+
+/* Structural Complexity */
+[data-book="scmm"]{--tone:#64203e;--ground:#49182c;--shine:#792b4a;--pale:#f7edf0;--type:#fbe0b5}
+[data-book="scmm"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="scmm"] .project-hero h1{color:#541b32;font-size:clamp(34px,3.55vw,48px)}
+[data-book="scmm"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="scmm"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="scmm"] .cover-title{font-size:9px}[data-book="scmm"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="scmm"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="scmm"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="scmm"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}
+</style>
+<script>document.addEventListener('DOMContentLoaded',function(){
+(() => {
+  'use strict';
+  const root = document.querySelector('.monograph');
+  const current = root.dataset.current;
+  const id = new URLSearchParams(location.search).get('edition');
+  const get = key => document.getElementById(key);
+  const message = get('edition-alert');
+  if (id && id !== current) {
+    const record = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === id);
+    const archive = record?.querySelector('.past-files');
+    message.hidden = false;
+    if (archive) {
+      const prefix = id + '-';
+      const files = get('current-files');
+      files.replaceChildren(...[...archive.children].map(el => el.cloneNode(true)));
+      for (const el of files.querySelectorAll('[id]')) el.id = el.id.slice(prefix.length);
+      for (const link of files.querySelectorAll('a[href^="#"]')) link.hash = link.hash.replace('#'+prefix,'#');
+      const {title,question} = files.querySelector('.edition-meta').dataset;
+      get('project-title').textContent = title;
+      document.title = title + ' | Yangcheng Li';
+      root.querySelector('.lede').textContent = question;
+      root.querySelector('a[href="#volumes"]').hidden = !get('volumes');
+      const guide = files.querySelector('.inline-guide');
+      get('guide-link').hidden = !guide;
+      if (guide) get('guide-link').href = guide.href;
+      get('edition-heading').textContent = 'Archived edition';
+      message.textContent = 'You are reading an earlier edition. ';
+      const back = document.createElement('a');
+      back.href = location.pathname + '#edition';
+      back.textContent = 'Return to the current edition →';
+      message.append(back);
+      const nav = root.querySelector('.hero-links a[href="#related"]');
+      if (nav) nav.hidden = !get('related');
+    } else message.textContent = 'The requested edition could not be found. The current edition is shown below.';
+  }
+  function reveal() {
+    if (location.hash === '#related') {
+      const list = get('related')?.querySelector('details');
+      if (list) list.open = true;
+    }
+    if (location.hash === '#history') {
+      const item = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === (id||current));
+      if (item) item.open = true;
+    }
+  }
+  reveal();
+  addEventListener('hashchange', reveal);
+  if (navigator.clipboard?.writeText) for (const btn of document.querySelectorAll('.bib button')) {
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.previousElementSibling.textContent);
+        btn.nextElementSibling.textContent = ' Copied.';
+      } catch (_) {
+        btn.nextElementSibling.textContent = ' Select and copy the citation above.';
+      }
+    });
+  }
+})();
+
+});</script>
+
+</head>
+<body class="portal"><a href="#main" class="skip">Skip to the manuscript</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="https://liyc-math.github.io/">Yangcheng Li <span lang="zh-CN">李阳成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="https://liyc-math.github.io/">Home</a>
+      <a href="https://liyc-math.github.io/projects.html" aria-current="page">Projects</a>
+      <a href="https://liyc-math.github.io/papers.html">Papers</a>
+      <a href="https://liyc-math.github.io/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<style>
+@media(max-width:620px){
+.site-header .nav-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0 0}
+.site-header .brand{font-size:19px}.site-header .brand span{display:inline;font-size:12px}
+.site-header nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-header nav a{font-size:clamp(13px,3.6vw,14px);padding:7px 0 12px}
+}
+</style>
+
+
+<main class="wrap monograph" id="main" data-book="scmm" data-area="Mathematics" data-current="r000001-587b33a0eca2">
+  <a class="back-index" href="https://liyc-math.github.io/projects.html">← All projects</a>
+  <header class="project-hero">
+    <div><p class="eyebrow">Mathematics · Research manuscript</p>
+      <h1 id="project-title">Structural Complexity of Mathematical Methods</h1>
+      <p class="lede">When can two methods give a short proof together, and how can we find that proof from partial information?</p>
+      <div class="links hero-links">
+        <a class="primary-link" id="guide-link" href="../v1-152/guide.pdf">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"></path></svg>Reading guide</a>
+        <a href="#volumes">Browse volumes ↓</a>
+        <a href="#related">Related papers ↓</a>
+      </div>
+    </div>
+    <img src="../v1-152/trefoil.svg" alt="Three interlaced turns of a trefoil from the original edition.">
+    
+  </header>
+  <p id="edition-alert" class="meta" role="status" hidden></p>
+  <section id="edition" aria-labelledby="edition-heading">
+    <div class="shelf-title"><h2 id="edition-heading">Current edition</h2>
+      <a class="more" href="#history">Version history ↓</a></div>
+    <div id="current-files">
+      
+
+  <link rel="stylesheet" href="./book.css">
+<div class="edition-meta" data-title="Structural Complexity of Mathematical Methods" data-question="When can two methods give a short proof together, and how can we find that proof from partial information?">
+<strong>w001</strong> · Revision v1.152 · <time datetime="2027-01-02">January 2, 2027</time> · 9 of 9 volumes
+<div class="scmm-jump"><a href="#finder">Search the book ↓</a><a href="#paths">Reading paths ↓</a><a href="#example">Try the example ↓</a><a href="#results">Results ↓</a><a href="#questions">Questions ↓</a><a href="#cite">Cite ↓</a></div></div>
+<a class="inline-guide" href="../v1-152/guide.pdf">Reading guide</a>
+<div class="reading"><div class="reading-item"><img class="folio scmm-cover" src="./overview.png" alt="" width="90" height="127">
+ <div><h3><a href="../v1-152/overview.pdf">Research overview</a></h3><p>Start with three fields and compare four ways to combine their proofs. Then follow the cost of information, search and counting.</p><div class="links">
+ <a href="../v1-152/overview.pdf" target="_blank" rel="noopener" aria-label="Read Research overview">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="../v1-152/overview.pdf" download="SCMM-overview-w001.pdf">Download · 6 pages</a></div></div></div><div class="reading-item"><img class="folio scmm-cover" src="./monograph.png" alt="" width="90" height="127">
+ <div><h3><a href="../v1-152/monograph.pdf">Complete monograph</a></h3><p>Nine volumes in 46 chapters. The final section, §397, gathers open problems and research priorities across the book.</p><div class="links">
+ <a href="../v1-152/monograph.pdf" target="_blank" rel="noopener" aria-label="Read Complete monograph">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="../v1-152/monograph.pdf" download="SCMM-monograph-w001.pdf">Download · 1,985 pages</a></div></div></div></div>
+<section class="scmm-find" id="finder" data-root="../v1-152/" aria-label="Search the book">
+ <div class="scmm-head"><h2>Find a result</h2><a href="../v1-152/guide.pdf" download="SCMM-guide-w001.pdf">Reading guide · 25 pages ↓</a></div>
+ <div class="scmm-controls" hidden>
+ <form role="search" aria-label="Search Structural Complexity of Mathematical Methods">
+ <input type="search" maxlength="160" autocomplete="off" aria-label="Number, title or keyword" placeholder="Number, title or keyword">
+ <select aria-label="Entry type"><option value="">All entries</option></select>
+ <select aria-label="Volume"><option value="">All volumes</option><option value="1">Volume I</option><option value="2">Volume II</option><option value="3">Volume III</option><option value="4">Volume IV</option><option value="5">Volume V</option><option value="6">Volume VI</option><option value="7">Volume VII</option><option value="8">Volume VIII</option><option value="9">Volume IX</option><option value="0">Book only</option></select>
+ <button type="reset">Clear</button></form>
+ <div class="scmm-try">Browse <button data-query="Theorem 1.2">Theorem 1.2</button><button data-query="core">104 selected results</button><button data-query="Chapter">46 chapters</button><button data-query="Problem">31 problems</button><button data-query="Question">90 guide questions</button><button data-query="SCMM08">SCMM08</button><button data-query="polynomial calculus">Polynomial calculus</button></div>
+ <details class="scmm-query-info"><summary>How to search by number or by an earlier section</summary><p>Try §87, Lemma followed by its number, or a phrase from a title. A number on its own can match several types of entries. For the section numbers used in v1.133, enter <button data-query="old 371" type="button">old 371</button> to find the corresponding section in v1.152. Try <button data-query="old Theorem 82.3" type="button">old Theorem 82.3</button> to follow a result across editions. Equation numbers are specific to each edition. Use Book only for §397 and its numbered problems. Questions in the subject guide are reading prompts. The 104 selections follow the original contents file. Short titles added to untitled entries are marked as descriptive.</p></details>
+ <div class="scmm-count" role="status" aria-live="polite"></div><div class="scmm-hits"></div>
+ <div class="scmm-actions"><button type="button" class="small-button scmm-more" hidden>Show more</button><button type="button" class="scmm-copy" hidden>Copy search link</button></div></div>
+ <p class="scmm-tip">5,060 entries · Links use physical PDF pages. The reference lists track explicit citations in numbered statements and their associated proofs. A citation can be a comparison.</p>
+ <div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=4">Main results</a><a href="../v1-152/monograph.pdf#page=6">Costs and budgets</a><a href="../v1-152/monograph.pdf#page=7">Paper concordance</a><a href="../v1-152/monograph.pdf#page=8">Nine calculations</a><a href="../v1-152/monograph.pdf#page=1924">Open problems</a><a href="../v1-152/monograph.pdf#page=1951">Earlier numbering</a><a href="../v1-152/monograph.pdf#page=1977">Subject guide</a><a href="../v1-152/index.html">Original edition</a><a href="https://liyc-math.github.io/scmm.html">Current project page</a></div>
+ <noscript><p>The reading guide lists both sets of page numbers. Interactive search requires JavaScript.</p></noscript>
+</section>
+<script defer src="./catalogue.js"></script><script defer src="./finder.js"></script>
+<section id="paths"><h2>Six reading paths</h2><p class="scmm-flow">Each route follows a question through the book. These six routes were compiled for the website. The <a href="../v1-152/guide.pdf#page=25">reading guide</a> offers five further routes.</p><div class="scmm-paths"><details class="scmm-route"><summary>Why exchange a clause?</summary><ol><li><b>Theorem 1.2 · Compare exchange with pure case analysis</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=14" target="_blank" rel="noopener">Book · p. 14</a><a href="../v1-152/volume-01.pdf#page=8" target="_blank" rel="noopener">Vol. I · p. 8</a></div></li><li><b>Theorem 74.8 · Prescribe the two feasibility laws</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=546" target="_blank" rel="noopener">Book · p. 546</a><a href="../v1-152/volume-04.pdf#page=150" target="_blank" rel="noopener">Vol. IV · p. 150</a></div></li><li><b>Corollary 92.9 · Read all four costs on one family</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=718" target="_blank" rel="noopener">Book · p. 718</a><a href="../v1-152/volume-05.pdf#page=85" target="_blank" rel="noopener">Vol. V · p. 85</a></div></li></ol></details><details class="scmm-route"><summary>How many rounds are needed?</summary><ol><li><b>Theorem 39.4 · Let every method see the input bits</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=234" target="_blank" rel="noopener">Book · p. 234</a><a href="../v1-152/volume-02.pdf#page=116" target="_blank" rel="noopener">Vol. II · p. 116</a></div></li><li><b>Theorem 40.4 · Count rounds and bits on one branch</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=243" target="_blank" rel="noopener">Book · p. 243</a><a href="../v1-152/volume-02.pdf#page=125" target="_blank" rel="noopener">Vol. II · p. 125</a></div></li><li><b>Theorem 82.3 · Prescribe minimum batch counts</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=608" target="_blank" rel="noopener">Book · p. 608</a><a href="../v1-152/volume-04.pdf#page=212" target="_blank" rel="noopener">Vol. IV · p. 212</a></div></li></ol></details><details class="scmm-route"><summary>What can an observation tell us?</summary><ol><li><b>Theorem 48.5 · Reconstruct an affine subspace</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=331" target="_blank" rel="noopener">Book · p. 331</a><a href="../v1-152/volume-03.pdf#page=11" target="_blank" rel="noopener">Vol. III · p. 11</a></div></li><li><b>Theorem 53.3 · Change the degree of the tests</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=364" target="_blank" rel="noopener">Book · p. 364</a><a href="../v1-152/volume-03.pdf#page=44" target="_blank" rel="noopener">Vol. III · p. 44</a></div></li><li><b>Theorem 56.6 · Verify a proposed set</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=384" target="_blank" rel="noopener">Book · p. 384</a><a href="../v1-152/volume-03.pdf#page=64" target="_blank" rel="noopener">Vol. III · p. 64</a></div></li></ol></details><details class="scmm-route"><summary>From a proof to a method basis</summary><ol><li><b>Theorem 87.3 · Measure the dictionary of terms</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=662" target="_blank" rel="noopener">Book · p. 662</a><a href="../v1-152/volume-05.pdf#page=29" target="_blank" rel="noopener">Vol. V · p. 29</a></div></li><li><b>Theorem 91.7 · Search for a small dictionary</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=710" target="_blank" rel="noopener">Book · p. 710</a><a href="../v1-152/volume-05.pdf#page=77" target="_blank" rel="noopener">Vol. V · p. 77</a></div></li><li><b>Theorem 114.1 · Recover minimal sets of methods</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=912" target="_blank" rel="noopener">Book · p. 912</a><a href="../v1-152/volume-05.pdf#page=279" target="_blank" rel="noopener">Vol. V · p. 279</a></div></li></ol></details><details class="scmm-route"><summary>Finding a sparse calculation</summary><ol><li><b>Theorem 120.4 · Build a character that detects inconsistency</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=946" target="_blank" rel="noopener">Book · p. 946</a><a href="../v1-152/volume-06.pdf#page=16" target="_blank" rel="noopener">Vol. VI · p. 16</a></div></li><li><b>Theorem 269.2 · Test a supplied mask of rows</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1496" target="_blank" rel="noopener">Book · p. 1496</a><a href="../v1-152/volume-07.pdf#page=143" target="_blank" rel="noopener">Vol. VII · p. 143</a></div></li><li><b>Theorem 343.9 · Use one reply from each failed trial</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1718" target="_blank" rel="noopener">Book · p. 1718</a><a href="../v1-152/volume-08.pdf#page=116" target="_blank" rel="noopener">Vol. VIII · p. 116</a></div></li></ol></details><details class="scmm-route"><summary>Counting and certifying subset sums</summary><ol><li><b>Theorem 390.1 · Bound the cost of a strict first certificate</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1904" target="_blank" rel="noopener">Book · p. 1904</a><a href="../v1-152/volume-09.pdf#page=51" target="_blank" rel="noopener">Vol. IX · p. 51</a></div></li><li><b>Corollary 393.2 · Count representations after deletions</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1913" target="_blank" rel="noopener">Book · p. 1913</a><a href="../v1-152/volume-09.pdf#page=60" target="_blank" rel="noopener">Vol. IX · p. 60</a></div></li><li><b>Corollary 394.2 · Compare four tests modulo 210</b><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1915" target="_blank" rel="noopener">Book · p. 1915</a><a href="../v1-152/volume-09.pdf#page=62" target="_blank" rel="noopener">Vol. IX · p. 62</a></div></li></ol></details></div></section><section id="example" class="cx-example" data-cx-example>
+<h2>When can a third field replace communication?</h2>
+<p>On the family of formulas in the opening example, each method works over a prime field. A proof by cases can choose a different field at each leaf. Exchange lets one field pass a certified clause to another.</p>
+<div class="cx-pair">
+<div>
+<h3>Choose a set of characteristics</h3>
+<div class="cx-lattice" role="group" aria-label="Available prime field characteristics">
+<svg viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true">
+<line x1="50" y1="91" x2="15" y2="63.67" data-cx-edge="1" class="cx-color-1"></line><line x1="50" y1="91" x2="50" y2="63.67" data-cx-edge="2" class="cx-color-1"></line><line x1="50" y1="91" x2="85" y2="63.67" data-cx-edge="4" class="cx-color-1"></line><line x1="15" y1="63.67" x2="15" y2="36.33" data-cx-edge="3" class="cx-color-2"></line><line x1="15" y1="63.67" x2="50" y2="36.33" data-cx-edge="5" class="cx-color-2"></line><line x1="50" y1="63.67" x2="15" y2="36.33" data-cx-edge="3" class="cx-color-2"></line><line x1="50" y1="63.67" x2="85" y2="36.33" data-cx-edge="6" class="cx-color-2"></line><line x1="15" y1="36.33" x2="50" y2="9" data-cx-edge="7" class="cx-color-3"></line><line x1="85" y1="63.67" x2="50" y2="36.33" data-cx-edge="5" class="cx-color-2"></line><line x1="85" y1="63.67" x2="85" y2="36.33" data-cx-edge="6" class="cx-color-2"></line><line x1="50" y1="36.33" x2="50" y2="9" data-cx-edge="7" class="cx-color-3"></line><line x1="85" y1="36.33" x2="50" y2="9" data-cx-edge="7" class="cx-color-3"></line></svg>
+<button type="button" style="left:50%;top:9%" class="cx-color-3" aria-label="Characteristics 2, 3, 5" data-cx-mask="7" aria-pressed="false" disabled>2, 3, 5</button>
+<button type="button" style="left:15%;top:36.33%" class="cx-color-2" aria-label="Characteristics 2, 3" data-cx-mask="3" aria-pressed="true" disabled>2, 3</button>
+<button type="button" style="left:50%;top:36.33%" class="cx-color-2" aria-label="Characteristics 2, 5" data-cx-mask="5" aria-pressed="false" disabled>2, 5</button>
+<button type="button" style="left:85%;top:36.33%" class="cx-color-2" aria-label="Characteristics 3, 5" data-cx-mask="6" aria-pressed="false" disabled>3, 5</button>
+<button type="button" style="left:15%;top:63.67%" class="cx-color-1" aria-label="Characteristic 2" data-cx-mask="1" aria-pressed="false" disabled>2</button>
+<button type="button" style="left:50%;top:63.67%" class="cx-color-1" aria-label="Characteristic 3" data-cx-mask="2" aria-pressed="false" disabled>3</button>
+<button type="button" style="left:85%;top:63.67%" class="cx-color-1" aria-label="Characteristic 5" data-cx-mask="4" aria-pressed="false" disabled>5</button>
+<button type="button" style="left:50%;top:91%" class="cx-color-0" aria-label="No fields" data-cx-mask="0" aria-pressed="false" disabled>∅</button>
+</div>
+<p class="cx-tip">Each step up adds one field. Start with a pair and add the third.</p>
+</div>
+<div class="cx-chart">
+<h3>Proof costs for <span class="cx-choice">{2, 3}</span></h3>
+<dl class="cx-costs">
+<div><dt>One field alone</dt><dd class="cx-cost">Exponential</dd></div>
+<div><dt>Pure cases</dt><dd class="cx-cost">Exponential</dd></div>
+<div><dt>Clause exchange</dt><dd class="cx-cost cx-short">Polynomial</dd></div>
+<div><dt>Cases with exchange</dt><dd class="cx-cost cx-short">Polynomial</dd></div>
+</dl>
+<p class="cx-tip">Costs are measured in the construction parameter <i>n</i>. A short proof has polynomial cost.</p>
+</div>
+</div>
+<p class="cx-result" role="status" aria-live="polite" aria-atomic="true">The pair {2, 3} is a minimal basis for exchange. With these two fields, even arbitrary queries about the original bits leave pure case analysis exponentially expensive.</p>
+<p class="cx-source">Adapted from the <a href="../v1-152/monograph.pdf#page=1">cover diagram</a> and <a href="../v1-152/overview.pdf#page=2">worked example</a>. See the <a href="../v1-152/monograph.pdf#page=4">comparison on p. 4</a>, <a href="../v1-152/monograph.pdf#page=546">Theorem 74.8</a> (<a href="../v1-152/volume-04.pdf#page=150">Vol. IV, p. 150</a>) and <a href="../v1-152/monograph.pdf#page=718">Corollary 92.9</a> (<a href="../v1-152/volume-05.pdf#page=85">Vol. V, p. 85</a>).</p>
+</section>
+<section class="volume-section" id="volumes"><h2>Individual volumes</h2><ol class="volumes"><li id="volume-01"><div class="scmm-v"><a class="volume" href="../v1-152/volume-01.pdf"><span class="vol-name">Volume I <span>119 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Method bases and the price of cooperation</span></a>
+ <p class="scmm-blurb">Follow a parity bit from its truth table to a circuit. The cost depends on how the proof introduces the bit.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-01.pdf#page=5">Introduction · p. 5</a><a href="../v1-152/monograph.pdf#page=11">Book · p. 11</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-01.pdf" download="SCMM-Volume-I-w001.pdf" aria-label="Download volume 01"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-02"><div class="scmm-v"><a class="volume" href="../v1-152/volume-02.pdf"><span class="vol-name">Volume II <span>215 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Rounds, public languages and transport</span></a>
+ <p class="scmm-blurb">Trace eight implications. A code with four symbols lets one exchange replace seven, but the deadline matters.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-02.pdf#page=5">Introduction · p. 5</a><a href="../v1-152/monograph.pdf#page=123">Book · p. 123</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-02.pdf" download="SCMM-Volume-II-w001.pdf" aria-label="Download volume 02"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-03"><div class="scmm-v"><a class="volume" href="../v1-152/volume-03.pdf"><span class="vol-name">Volume III <span>82 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Observation, reconstruction and certificates</span></a>
+ <p class="scmm-blurb">Use four points to compare reconstructing a set, verifying a proposed answer and finding a common point.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-03.pdf#page=5">Introduction · p. 5</a><a href="../v1-152/monograph.pdf#page=325">Book · p. 325</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-03.pdf" download="SCMM-Volume-III-w001.pdf" aria-label="Download volume 03"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-04"><div class="scmm-v"><a class="volume" href="../v1-152/volume-04.pdf"><span class="vol-name">Volume IV <span>257 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Group constraints and algebraic width</span></a>
+ <p class="scmm-blurb">Change the right side of a system of three equations. The contradiction moves to a different prime component.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-04.pdf#page=6">Introduction · p. 6</a><a href="../v1-152/monograph.pdf#page=402">Book · p. 402</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-04.pdf" download="SCMM-Volume-IV-w001.pdf" aria-label="Download volume 04"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-05"><div class="scmm-v"><a class="volume" href="../v1-152/volume-05.pdf"><span class="vol-name">Volume V <span>325 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Definitions, proof search and inverse problems</span></a>
+ <p class="scmm-blurb">Place two sign variables on a ladder graph. Compare the treewidth left by two choices of edges.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-05.pdf#page=6">Introduction · p. 6</a><a href="../v1-152/monograph.pdf#page=639">Book · p. 639</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-05.pdf" download="SCMM-Volume-V-w001.pdf" aria-label="Download volume 05"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-06"><div class="scmm-v"><a class="volume" href="../v1-152/volume-06.pdf"><span class="vol-name">Volume VI <span>436 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Cochains, topology and coupled constraints</span></a>
+ <p class="scmm-blurb">Add the four faces of a tetrahedron in two orders. The largest boundary cost stays fixed while the total charge changes.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-06.pdf#page=8">Introduction · p. 8</a><a href="../v1-152/monograph.pdf#page=938">Book · p. 938</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-06.pdf" download="SCMM-Volume-VI-w001.pdf" aria-label="Download volume 06"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-07"><div class="scmm-v"><a class="volume" href="../v1-152/volume-07.pdf"><span class="vol-name">Volume VII <span>264 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Sparse calculations and hidden support</span></a>
+ <p class="scmm-blurb">Start with a path on four vertices. Count the gates that must contribute to its final output, even when intermediate sums can be reused.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-07.pdf#page=7">Introduction · p. 7</a><a href="../v1-152/monograph.pdf#page=1360">Book · p. 1360</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-07.pdf" download="SCMM-Volume-VII-w001.pdf" aria-label="Download volume 07"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-08"><div class="scmm-v"><a class="volume" href="../v1-152/volume-08.pdf"><span class="vol-name">Volume VIII <span>267 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Search from partial information</span></a>
+ <p class="scmm-blurb">Delete one row and look for distinct outputs with the same projection. Test which differences the calculation can produce.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-08.pdf#page=7">Introduction · p. 7</a><a href="../v1-152/monograph.pdf#page=1609">Book · p. 1609</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-08.pdf" download="SCMM-Volume-VIII-w001.pdf" aria-label="Download volume 08"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-09"><div class="scmm-v"><a class="volume" href="../v1-152/volume-09.pdf"><span class="vol-name">Volume IX <span>74 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Additive bases, products and counting</span></a>
+ <p class="scmm-blurb">Three positions give all five residues as subset sums. Test why a single weighted product of the prescribed form cannot certify this.</p>
+ <div class="scmm-nav"><a href="../v1-152/volume-09.pdf#page=5">Introduction · p. 5</a><a href="../v1-152/monograph.pdf#page=1858">Book · p. 1858</a></div></div>
+ <a class="vol-download" href="../v1-152/volume-09.pdf" download="SCMM-Volume-IX-w001.pdf" aria-label="Download volume 09"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li></ol></section><div class="research-notes scmm-claims"><section id="results"><h2>Main results</h2><details open><summary>When choosing a field is too expensive</summary><p>On one family of Boolean formulas with Θ(n) variables, a proof that chooses between fields of characteristics two and three at each leaf of a case tree requires exponential cost in n. Exchanging certified clauses gives a polynomial bound.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=14" target="_blank" rel="noopener">Theorem 1.2 · p. 14</a><a href="../v1-152/volume-01.pdf#page=8" target="_blank" rel="noopener">Vol. I · p. 8</a><a href="../v1-152/monograph.pdf#page=27" target="_blank" rel="noopener">Proof · p. 27</a><a href="../v1-152/overview.pdf#page=2" target="_blank" rel="noopener">Overview · p. 2</a></div></details><details><summary>One branch carries both costs</summary><p>On the alternating path of L rules with block size m and input size N, suppose log(2 + N) grows more slowly than m. Every polynomial-cost interleaved proof has a branch with at least L − 1 batches and Ω(N) distinct bits exchanged.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=243" target="_blank" rel="noopener">Theorem 40.4 · p. 243</a><a href="../v1-152/volume-02.pdf#page=125" target="_blank" rel="noopener">Vol. II · p. 125</a><a href="../v1-152/monograph.pdf#page=244" target="_blank" rel="noopener">Proof · p. 244</a><a href="../v1-152/overview.pdf#page=3" target="_blank" rel="noopener">Overview · p. 3</a></div></details><details><summary>The cost of asking all questions in advance</summary><p>To reconstruct an unknown affine subspace in dimension d over a fixed finite field, each query asks whether it meets a chosen affine set. The optimal query count grows quadratically with adaptive tests and cubically when all tests are fixed in advance.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=331" target="_blank" rel="noopener">Theorem 48.5 · p. 331</a><a href="../v1-152/volume-03.pdf#page=11" target="_blank" rel="noopener">Vol. III · p. 11</a><a href="../v1-152/monograph.pdf#page=331" target="_blank" rel="noopener">Proof · p. 331</a><a href="../v1-152/overview.pdf#page=3" target="_blank" rel="noopener">Overview · p. 3</a></div></details><details><summary>Three fields and two rules for cooperation</summary><p>Take characteristics two, three and five. One family of Boolean formulas admits short proofs by exchange with any pair. Short proofs by pure case analysis require all three. The general result characterizes which pairs of feasibility laws can occur.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=546" target="_blank" rel="noopener">Theorem 74.8 · p. 546</a><a href="../v1-152/volume-04.pdf#page=150" target="_blank" rel="noopener">Vol. IV · p. 150</a><a href="../v1-152/monograph.pdf#page=546" target="_blank" rel="noopener">Proof · p. 546</a><a href="../v1-152/overview.pdf#page=2" target="_blank" rel="noopener">Overview · p. 2</a></div></details><details><summary>How large a dictionary does a short proof need?</summary><p>Fix a schedule and message cap as in Section 87, with at least one terminal method. For an inconsistent input, the smallest detecting dictionary has size M and the least proof cost is s. The bounds M ≤ 1 + 2s and s ≤ C(1 + M)⁴ relate the two budgets.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=662" target="_blank" rel="noopener">Theorem 87.3 · p. 662</a><a href="../v1-152/volume-05.pdf#page=29" target="_blank" rel="noopener">Vol. V · p. 29</a><a href="../v1-152/monograph.pdf#page=662" target="_blank" rel="noopener">Proof · p. 662</a><a href="../v1-152/overview.pdf#page=4" target="_blank" rel="noopener">Overview · p. 4</a></div></details><details><summary>Detecting a contradiction at arbitrary density</summary><p>Suppose the available characteristics miss every prime divisor of the order of the target class. The conversion from a refutation to a detecting calculation then gives a bound even for dense systems. It can count maximal classes of mutually determining coordinates.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1326" target="_blank" rel="noopener">Theorem 225.1 · p. 1326</a><a href="../v1-152/volume-06.pdf#page=396" target="_blank" rel="noopener">Vol. VI · p. 396</a><a href="../v1-152/monograph.pdf#page=1329" target="_blank" rel="noopener">Proof · p. 1329</a><a href="../v1-152/overview.pdf#page=5" target="_blank" rel="noopener">Overview · p. 5</a></div></details><details><summary>Projecting a calculation onto a tree</summary><p>In the paired-edge model, consider calculations whose unfolded tree uses each vertex once. The minimum width is the larger of the initialization requirement and the optimal projected width. Restoring the edge pairs can still increase the total charge.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1362" target="_blank" rel="noopener">Theorem 232.1 · p. 1362</a><a href="../v1-152/volume-07.pdf#page=9" target="_blank" rel="noopener">Vol. VII · p. 9</a><a href="../v1-152/monograph.pdf#page=1363" target="_blank" rel="noopener">Proof · p. 1363</a><a href="../v1-152/overview.pdf#page=5" target="_blank" rel="noopener">Overview · p. 5</a></div></details><details><summary>Learning from failed trials</summary><p>Select one permitted reply at each failure. If the promise holds and a common space of dimension at most r approximates those replies within the stated tolerance, the search can find a calculation with at most 2r extra positions. It need not know the space.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1718" target="_blank" rel="noopener">Theorem 343.9 · p. 1718</a><a href="../v1-152/volume-08.pdf#page=116" target="_blank" rel="noopener">Vol. VIII · p. 116</a><a href="../v1-152/monograph.pdf#page=1718" target="_blank" rel="noopener">Proof · p. 1718</a><a href="../v1-152/overview.pdf#page=6" target="_blank" rel="noopener">Overview · p. 6</a></div></details><details><summary>Four thresholds modulo 210</summary><p>For independent uniform ordered bases modulo 210, as rank grows, the four thresholds are 8 bases for exponentially accurate counts at every target, 12 for the absolute Fourier test, 441 for one exact product in some field and 1,121 for one over the complex numbers.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1915" target="_blank" rel="noopener">Corollary 394.2 · p. 1915</a><a href="../v1-152/volume-09.pdf#page=62" target="_blank" rel="noopener">Vol. IX · p. 62</a><a href="../v1-152/monograph.pdf#page=1916" target="_blank" rel="noopener">Proof · p. 1916</a><a href="../v1-152/overview.pdf#page=6" target="_blank" rel="noopener">Overview · p. 6</a></div></details></section><section id="questions"><h2>Research questions</h2><details open><summary>Finding the candidate lists</summary><p>Suppose a short calculation exists and the preliminary connected trials fail. Can the input itself supply the lists, features and rules needed to find one witness within the search budget?</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1924" target="_blank" rel="noopener">Problem 397.1 · p. 1924</a><a href="../v1-152/monograph.pdf#page=1776" target="_blank" rel="noopener">Theorem 363.2 · p. 1776</a><a href="../v1-152/volume-08.pdf#page=174" target="_blank" rel="noopener">Vol. VIII · p. 174</a><a href="../v1-152/monograph.pdf#page=1776" target="_blank" rel="noopener">Proof · p. 1776</a></div></details><details><summary>How many generating sets suffice?</summary><p>For every finite Abelian group of exponent M, do 2(M − 1) generating sets suffice to represent every group element by a subset sum? The lower bound for a strict first certificate applies to that proof method alone.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1925" target="_blank" rel="noopener">§397 · p. 1925</a><a href="../v1-152/monograph.pdf#page=1904" target="_blank" rel="noopener">Theorem 390.1 · p. 1904</a><a href="../v1-152/volume-09.pdf#page=51" target="_blank" rel="noopener">Vol. IX · p. 51</a><a href="../v1-152/monograph.pdf#page=1906" target="_blank" rel="noopener">Proof · p. 1906</a></div></details><details><summary>Sharing definitions across tasks</summary><p>How can we decide which auxiliary concepts are worth introducing once for several proofs? Can the test account for reuse of earlier proofs as well as reuse of definitions?</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1929" target="_blank" rel="noopener">Problem 397.6 · p. 1929</a><a href="../v1-152/monograph.pdf#page=927" target="_blank" rel="noopener">Theorem 117.1 · p. 927</a><a href="../v1-152/volume-05.pdf#page=294" target="_blank" rel="noopener">Vol. V · p. 294</a><a href="../v1-152/monograph.pdf#page=927" target="_blank" rel="noopener">Proof · p. 927</a></div></details><details><summary>The price of a shorter deadline</summary><p>What is the exact exchange threshold on alternating paths? How does proof cost vary with the communication budget, and which bounds on the number of distinct bits persist on more general networks?</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1929" target="_blank" rel="noopener">Problem 397.4 · p. 1929</a><a href="../v1-152/monograph.pdf#page=243" target="_blank" rel="noopener">Theorem 40.4 · p. 243</a><a href="../v1-152/volume-02.pdf#page=125" target="_blank" rel="noopener">Vol. II · p. 125</a><a href="../v1-152/monograph.pdf#page=244" target="_blank" rel="noopener">Proof · p. 244</a></div></details><details><summary>Deterministic reconstruction in a few batches</summary><p>Over a fixed finite field, can a constant number of deterministic batches reconstruct every affine subspace with a quadratic number of intersection queries? Two randomized batches attain this order with bounded error.</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1931" target="_blank" rel="noopener">Problem 397.12 · p. 1931</a><a href="../v1-152/monograph.pdf#page=332" target="_blank" rel="noopener">Theorem 48.6 · p. 332</a><a href="../v1-152/volume-03.pdf#page=12" target="_blank" rel="noopener">Vol. III · p. 12</a><a href="../v1-152/monograph.pdf#page=333" target="_blank" rel="noopener">Proof · p. 333</a></div></details><details><summary>Restoring the original edge pairs</summary><p>In lifting a projected tree, the best universal bound on the extra charge per pair lies between 22 and 36. Can several pairs of disjoint edges force a coefficient larger than 22?</p><div class="scmm-nav"><a href="../v1-152/monograph.pdf#page=1927" target="_blank" rel="noopener">§397 · p. 1927</a><a href="../v1-152/monograph.pdf#page=1362" target="_blank" rel="noopener">Theorem 232.1 · p. 1362</a><a href="../v1-152/volume-07.pdf#page=9" target="_blank" rel="noopener">Vol. VII · p. 9</a><a href="../v1-152/monograph.pdf#page=1363" target="_blank" rel="noopener">Proof · p. 1363</a></div></details></section></div>
+<aside class="scmm-caveat"><strong>Scope.</strong> Section 397 sets out the open questions in this edition. Each question links to an earlier result for context. The proof costs depend on the specified encoding, allowed messages and charging rules. See <a href="../v1-152/monograph.pdf#page=1924">§397 in the complete book</a>.</aside>
+<section id="related" class="chapter-block">
+ <h2>Related papers</h2>
+ <p class="meta">The <a href="../v1-152/monograph.pdf#page=7">concordance</a> connects 15 papers to 30 places in the book. The labels SCMM01–SCMM15 follow the manuscript. Cite the version used. <a href="https://liyc-math.github.io/papers.html?q=SCMM">Browse all 15 in Papers →</a></p>
+ <p class="scmm-flow">SCMM08 uses maximum primal degree four in its main theorem. <a href="../v1-152/monograph.pdf#page=726" target="_blank" rel="noopener">Theorem 93.7 · p. 726</a> here gives degree at most three, and <a href="../v1-152/monograph.pdf#page=728" target="_blank" rel="noopener">Corollary 93.8 · p. 728</a> gives a polynomial construction at degree at most two. The degree counts neighbors in the primal graph. Variable occurrences are a separate constraint.</p>
+ <details class="papers-linked"><summary>15 companion papers</summary><ol class="scmm-ref"><li id="SCMM01"><span>SCMM01</span><div><a href="https://liyc-math.github.io/papers/structural-complexity-of-mathematical-methods-method-bases-certified-interaction-and-sparse-criteria/v1/record.html" class="math-content">Structural Complexity of Mathematical Methods: Method Bases, Certified Interaction, and Sparse Criteria for Short Proofs</a>
+ <p class="scmm-cap">A test on a supplied dictionary · Sections 87, 92</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=662" target="_blank" rel="noopener">Theorem 87.3 · p. 662</a><a href="../v1-152/volume-05.pdf#page=29" target="_blank" rel="noopener">Vol. V · p. 29</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=713" target="_blank" rel="noopener">Theorem 92.3 · p. 713</a><a href="../v1-152/volume-05.pdf#page=80" target="_blank" rel="noopener">Vol. V · p. 80</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#structural-complexity-of-mathematical-methods-method-bases-certified-interaction-and-sparse-criteria">Paper index</a><a href="https://doi.org/10.5281/zenodo.25683189">10.5281/zenodo.25683189</a></div></div></li><li id="SCMM02"><span>SCMM02</span><div><a href="https://liyc-math.github.io/papers/synchronized-algebraic-width-case-rank-and-the-power-of-clause-exchange/v1/record.html" class="math-content">Synchronized Algebraic Width, Case Rank, and the Power of Clause Exchange</a>
+ <p class="scmm-cap">Width and branching · Sections 73, 92</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=535" target="_blank" rel="noopener">Theorem 73.6 · p. 535</a><a href="../v1-152/volume-04.pdf#page=139" target="_blank" rel="noopener">Vol. IV · p. 139</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=714" target="_blank" rel="noopener">Proposition 92.4 · p. 714</a><a href="../v1-152/volume-05.pdf#page=81" target="_blank" rel="noopener">Vol. V · p. 81</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#synchronized-algebraic-width-case-rank-and-the-power-of-clause-exchange">Paper index</a><a href="https://doi.org/10.5281/zenodo.25683363">10.5281/zenodo.25683363</a></div></div></li><li id="SCMM03"><span>SCMM03</span><div><a href="https://liyc-math.github.io/papers/composition-and-local-to-global-bounds-for-synchronized-algebraic-proofs/v1/record.html" class="math-content">Composition and Local-to-Global Bounds for Synchronized Algebraic Proofs</a>
+ <p class="scmm-cap">Composition across an interface · Sections 75, 92</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=551" target="_blank" rel="noopener">Corollary 75.4 · p. 551</a><a href="../v1-152/volume-04.pdf#page=155" target="_blank" rel="noopener">Vol. IV · p. 155</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=715" target="_blank" rel="noopener">Theorem 92.5 · p. 715</a><a href="../v1-152/volume-05.pdf#page=82" target="_blank" rel="noopener">Vol. V · p. 82</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#composition-and-local-to-global-bounds-for-synchronized-algebraic-proofs">Paper index</a><a href="https://doi.org/10.5281/zenodo.25683523">10.5281/zenodo.25683523</a></div></div></li><li id="SCMM04"><span>SCMM04</span><div><a href="https://liyc-math.github.io/papers/method-bases-and-genuine-cooperation-in-polynomial-calculus/v1/record.html" class="math-content">Method Bases and Genuine Cooperation in Polynomial Calculus</a>
+ <p class="scmm-cap">Two laws of feasibility · Sections 74, 92</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=546" target="_blank" rel="noopener">Theorem 74.8 · p. 546</a><a href="../v1-152/volume-04.pdf#page=150" target="_blank" rel="noopener">Vol. IV · p. 150</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=717" target="_blank" rel="noopener">Theorem 92.8 · p. 717</a><a href="../v1-152/volume-05.pdf#page=84" target="_blank" rel="noopener">Vol. V · p. 84</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#method-bases-and-genuine-cooperation-in-polynomial-calculus">Paper index</a><a href="https://doi.org/10.5281/zenodo.25683779">10.5281/zenodo.25683779</a></div></div></li><li id="SCMM05"><span>SCMM05</span><div><a href="https://liyc-math.github.io/papers/the-order-of-clause-exchange-in-polynomial-calculus/v1/record.html" class="math-content">The Order of Clause Exchange in Polynomial Calculus</a>
+ <p class="scmm-cap">Order and number of batches · Sections 82, 92</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=608" target="_blank" rel="noopener">Theorem 82.3 · p. 608</a><a href="../v1-152/volume-04.pdf#page=212" target="_blank" rel="noopener">Vol. IV · p. 212</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=719" target="_blank" rel="noopener">Theorem 92.10 · p. 719</a><a href="../v1-152/volume-05.pdf#page=86" target="_blank" rel="noopener">Vol. V · p. 86</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#the-order-of-clause-exchange-in-polynomial-calculus">Paper index</a><a href="https://doi.org/10.5281/zenodo.25685386">10.5281/zenodo.25685386</a></div></div></li><li id="SCMM06"><span>SCMM06</span><div><a href="https://liyc-math.github.io/papers/boolean-definition-depth-in-polynomial-calculus/v1/record.html" class="math-content">Boolean Definition Depth in Polynomial Calculus</a>
+ <p class="scmm-cap">Depth of Boolean definitions · Sections 89, 93</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=688" target="_blank" rel="noopener">Theorem 89.9 · p. 688</a><a href="../v1-152/volume-05.pdf#page=55" target="_blank" rel="noopener">Vol. V · p. 55</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=720" target="_blank" rel="noopener">Theorem 93.1 · p. 720</a><a href="../v1-152/volume-05.pdf#page=87" target="_blank" rel="noopener">Vol. V · p. 87</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#boolean-definition-depth-in-polynomial-calculus">Paper index</a><a href="https://doi.org/10.5281/zenodo.25716223">10.5281/zenodo.25716223</a></div></div></li><li id="SCMM07"><span>SCMM07</span><div><a href="https://liyc-math.github.io/papers/clause-exchange-between-polynomial-calculus-and-sums-of-squares/v1/record.html" class="math-content">Clause Exchange between Polynomial Calculus and Sums of Squares</a>
+ <p class="scmm-cap">Real and modular certificates · Sections 83, 93</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=620" target="_blank" rel="noopener">Theorem 83.12 · p. 620</a><a href="../v1-152/volume-04.pdf#page=224" target="_blank" rel="noopener">Vol. IV · p. 224</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=724" target="_blank" rel="noopener">Theorem 93.5 · p. 724</a><a href="../v1-152/volume-05.pdf#page=91" target="_blank" rel="noopener">Vol. V · p. 91</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#clause-exchange-between-polynomial-calculus-and-sums-of-squares">Paper index</a><a href="https://doi.org/10.5281/zenodo.25716472">10.5281/zenodo.25716472</a></div></div></li><li id="SCMM08"><span>SCMM08</span><div><a href="https://liyc-math.github.io/papers/finding-short-proofs-with-clause-exchange-across-finite-fields/v1/record.html" class="math-content">Finding Short Proofs with Clause Exchange across Finite Fields</a>
+ <p class="scmm-cap">Finding a short proof · Sections 91, 93</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=710" target="_blank" rel="noopener">Theorem 91.7 · p. 710</a><a href="../v1-152/volume-05.pdf#page=77" target="_blank" rel="noopener">Vol. V · p. 77</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=726" target="_blank" rel="noopener">Theorem 93.7 · p. 726</a><a href="../v1-152/volume-05.pdf#page=93" target="_blank" rel="noopener">Vol. V · p. 93</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#finding-short-proofs-with-clause-exchange-across-finite-fields">Paper index</a><a href="https://doi.org/10.5281/zenodo.25716733">10.5281/zenodo.25716733</a></div></div></li><li id="SCMM09"><span>SCMM09</span><div><a href="https://liyc-math.github.io/papers/recovering-minimal-method-bases-from-clause-structure/v1/record.html" class="math-content">Recovering Minimal Method Bases from Clause Structure</a>
+ <p class="scmm-cap">Recognition from clauses · Sections 90, 93</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=703" target="_blank" rel="noopener">Theorem 90.12 · p. 703</a><a href="../v1-152/volume-05.pdf#page=70" target="_blank" rel="noopener">Vol. V · p. 70</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=729" target="_blank" rel="noopener">Proposition 93.10 · p. 729</a><a href="../v1-152/volume-05.pdf#page=96" target="_blank" rel="noopener">Vol. V · p. 96</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#recovering-minimal-method-bases-from-clause-structure">Paper index</a><a href="https://doi.org/10.5281/zenodo.25717365">10.5281/zenodo.25717365</a></div></div></li><li id="SCMM10"><span>SCMM10</span><div><a href="https://liyc-math.github.io/papers/field-characteristics-for-short-proofs-of-finite-group-coset-contradictions/v1/record.html" class="math-content">Field Characteristics for Short Proofs of Finite Group Coset Contradictions</a>
+ <p class="scmm-cap">Characteristics for a whole class · Sections 70, 84</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=509" target="_blank" rel="noopener">Theorem 70.5 · p. 509</a><a href="../v1-152/volume-04.pdf#page=113" target="_blank" rel="noopener">Vol. IV · p. 113</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=625" target="_blank" rel="noopener">Proposition 84.1 · p. 625</a><a href="../v1-152/volume-04.pdf#page=229" target="_blank" rel="noopener">Vol. IV · p. 229</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#field-characteristics-for-short-proofs-of-finite-group-coset-contradictions">Paper index</a><a href="https://doi.org/10.5281/zenodo.25717529">10.5281/zenodo.25717529</a></div></div></li><li id="SCMM11"><span>SCMM11</span><div><a href="https://liyc-math.github.io/papers/size-lower-bounds-for-polynomial-calculus-with-boolean-auxiliary-variables/v1/record.html" class="math-content">Size Lower Bounds for Polynomial Calculus with Boolean Auxiliary Variables</a>
+ <p class="scmm-cap">Boolean auxiliary variables · Sections 22, 23</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=111" target="_blank" rel="noopener">Theorem 22.2 · p. 111</a><a href="../v1-152/volume-01.pdf#page=105" target="_blank" rel="noopener">Vol. I · p. 105</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=116" target="_blank" rel="noopener">Theorem 23.1 · p. 116</a><a href="../v1-152/volume-01.pdf#page=110" target="_blank" rel="noopener">Vol. I · p. 110</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#size-lower-bounds-for-polynomial-calculus-with-boolean-auxiliary-variables">Paper index</a><a href="https://doi.org/10.5281/zenodo.25787963">10.5281/zenodo.25787963</a></div></div></li><li id="SCMM12"><span>SCMM12</span><div><a href="https://liyc-math.github.io/papers/an-exponential-hierarchy-for-intersection-queries-on-polynomial-zero-sets/v1/record.html" class="math-content">An Exponential Hierarchy for Intersection Queries on Polynomial Zero Sets</a>
+ <p class="scmm-cap">Queries on zero sets · Sections 53, 55</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=364" target="_blank" rel="noopener">Theorem 53.3 · p. 364</a><a href="../v1-152/volume-03.pdf#page=44" target="_blank" rel="noopener">Vol. III · p. 44</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=374" target="_blank" rel="noopener">Theorem 55.1 · p. 374</a><a href="../v1-152/volume-03.pdf#page=54" target="_blank" rel="noopener">Vol. III · p. 54</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#an-exponential-hierarchy-for-intersection-queries-on-polynomial-zero-sets">Paper index</a><a href="https://doi.org/10.5281/zenodo.25789502">10.5281/zenodo.25789502</a></div></div></li><li id="SCMM13"><span>SCMM13</span><div><a href="https://liyc-math.github.io/papers/local-consistency-and-proof-complexity-for-finite-group-coset-constraints/v1/record.html" class="math-content">Local Consistency and Proof Complexity for Finite Group Coset Constraints</a>
+ <p class="scmm-cap">Local tests and proof costs · Sections 59, 84</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=409" target="_blank" rel="noopener">Theorem 59.5 · p. 409</a><a href="../v1-152/volume-04.pdf#page=13" target="_blank" rel="noopener">Vol. IV · p. 13</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=627" target="_blank" rel="noopener">Theorem 84.3 · p. 627</a><a href="../v1-152/volume-04.pdf#page=231" target="_blank" rel="noopener">Vol. IV · p. 231</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#local-consistency-and-proof-complexity-for-finite-group-coset-constraints">Paper index</a><a href="https://doi.org/10.5281/zenodo.25790733">10.5281/zenodo.25790733</a></div></div></li><li id="SCMM14"><span>SCMM14</span><div><a href="https://liyc-math.github.io/papers/tseitin-refutations-and-recovery-at-critical-carving-width/v1/record.html" class="math-content">Tseitin Refutations and Recovery at Critical Carving Width</a>
+ <p class="scmm-cap">Recovery at a critical cut · Sections 103, 104</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=807" target="_blank" rel="noopener">Theorem 103.2 · p. 807</a><a href="../v1-152/volume-05.pdf#page=174" target="_blank" rel="noopener">Vol. V · p. 174</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=814" target="_blank" rel="noopener">Theorem 104.1 · p. 814</a><a href="../v1-152/volume-05.pdf#page=181" target="_blank" rel="noopener">Vol. V · p. 181</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#tseitin-refutations-and-recovery-at-critical-carving-width">Paper index</a><a href="https://doi.org/10.5281/zenodo.25790942">10.5281/zenodo.25790942</a></div></div></li><li id="SCMM15"><span>SCMM15</span><div><a href="https://liyc-math.github.io/papers/two-binary-coset-relations-for-prescribed-field-requirements-in-polynomial-calculus/v1/record.html" class="math-content">Two Binary Coset Relations for Prescribed Field Requirements in Polynomial Calculus</a>
+ <p class="scmm-cap">Selecting a law by edge directions · Sections 71, 84</p><div class="scmm-nav"><span>Start</span><a href="../v1-152/monograph.pdf#page=518" target="_blank" rel="noopener">Theorem 71.8 · p. 518</a><a href="../v1-152/volume-04.pdf#page=122" target="_blank" rel="noopener">Vol. IV · p. 122</a></div><div class="scmm-nav"><span>Related result</span><a href="../v1-152/monograph.pdf#page=631" target="_blank" rel="noopener">Theorem 84.7 · p. 631</a><a href="../v1-152/volume-04.pdf#page=235" target="_blank" rel="noopener">Vol. IV · p. 235</a></div><div class="scmm-nav"><a href="https://liyc-math.github.io/papers.html#two-binary-coset-relations-for-prescribed-field-requirements-in-polynomial-calculus">Paper index</a><a href="https://doi.org/10.5281/zenodo.25791169">10.5281/zenodo.25791169</a></div></div></li></ol></details></section>
+<section id="cite" class="chapter-block">
+ <h2>How to cite</h2><p>Yangcheng Li, <em>Structural Complexity of Mathematical Methods</em>, edition w001 (v1.152), January 2027. Include the volume and result number, e.g. Vol. V, Theorem 87.3.</p>
+ <p class="meta">School of Mathematical Sciences, South China Normal University · <a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a></p>
+ <div class="scmm-nav"><a href="./citation.bib" download>Book BibTeX</a><a href="../v1-152/SCMM-v1-152.bib" download>Book and nine volumes · BibTeX</a><a href="https://liyc-math.github.io/scmm.html?edition=r000001-587b33a0eca2#edition">Permanent link to w001</a><a href="./SHA256SUMS.txt">SHA-256 checksums</a></div>
+ <details class="bib"><summary>BibTeX</summary><pre class="bibtex">@misc{LiSCMM152,
+  author = {Li, Yangcheng},
+  affiliation = {School of Mathematical Sciences, South China Normal University},
+  email = {liyc@m.scnu.edu.cn},
+  title = {Structural Complexity of Mathematical Methods},
+  year = {2027},
+  note = {Research monograph, web edition w001, version 1.152, nine volumes},
+  url = {https://liyc-math.github.io/scmm.html?edition=r000001-587b33a0eca2}
+}
+</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+ <p class="meta scmm-note">When reporting a correction, give the edition, result number and step in question.</p>
+</section>
+
+
+    </div>
+  </section>
+  <section id="history" class="chapter-block" aria-labelledby="history-heading">
+    <h2 id="history-heading">Version history</h2>
+    
+      <details class="revision" data-edition="r000001-587b33a0eca2">
+        <summary>w001 <span>2027-01-02 · Current</span></summary>
+        <p class="release-notes">First web edition, based on revision v1.152. Nine volumes examine proof cost, cooperation between methods and the search for short proofs. Section 397 collects open problems in the complete book.</p>
+        <p><a href="https://liyc-math.github.io/scmm.html?edition=r000001-587b33a0eca2#edition">Permanent link to this edition →</a></p>
+        <a href="https://liyc-math.github.io/scmm.html#edition">View current files ↑</a>
+        
+      </details>
+    
+  </section>
+  <div class="end-links"><a href="https://liyc-math.github.io/projects.html">← Research projects</a><a href="https://liyc-math.github.io/papers.html#series">Research Series →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-wrap"><span>Yangcheng Li · Mathematics and Theoretical Physics</span><span><a href="https://github.com/liyc-math/liyc-math.github.io">Repository</a> · GitHub Pages</span></div></footer>
+
+
+
+
+</body></html>

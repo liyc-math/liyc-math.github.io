@@ -348,3 +348,14 @@
  .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(3):after{display:none}
  .portal .shelf-grid.featured-three:not(:has([hidden])):has(>.shelf-item:nth-child(3n+1):last-child)>.shelf-item:nth-last-child(2):after{display:block}
 }
+
+/* Structural Complexity */
+[data-book="scmm"]{--tone:#64203e;--ground:#49182c;--shine:#792b4a;--pale:#f7edf0;--type:#fbe0b5}
+[data-book="scmm"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="scmm"] .project-hero h1{color:#541b32;font-size:clamp(34px,3.55vw,48px)}
+[data-book="scmm"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="scmm"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="scmm"] .cover-title{font-size:9px}[data-book="scmm"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="scmm"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="scmm"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="scmm"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}

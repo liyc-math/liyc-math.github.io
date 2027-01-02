@@ -4,7 +4,7 @@
 <p class="meta">{{ groups.size }} distinct paper{% if groups.size != 1 %}s{% endif %} · Latest archive record per paper</p>
 <div class="paper-filter" hidden>
  <div class="filter-grid">
-  <div class="filter-field filter-search"><label for="paper-search">Search papers</label><input id="paper-search" type="search" placeholder="Title, author, keyword, abstract or MSC…" autocomplete="off"></div>
+  <div class="filter-field filter-search"><label for="paper-search">Search papers</label><input id="paper-search" type="search" placeholder="Title, author, project, keyword or MSC…" autocomplete="off"></div>
   <div class="filter-field"><label for="paper-topic">Research area</label><select id="paper-topic"><option value="all">All subjects</option></select></div>
   <div class="filter-field"><label for="paper-status">Publication status</label><select id="paper-status"><option value="all">All papers</option><option value="journal">Published articles</option><option value="preprint">Preprints</option></select></div>
   <div class="filter-field"><label for="paper-kind">Platform / source</label><select id="paper-kind"><option value="all">All sources</option><option value="local">Independent</option><option value="arxiv">arXiv</option><option value="journal">Journal</option><option value="zenodo">Zenodo</option><option value="hexagon">Hexagon</option></select></div>
@@ -25,6 +25,8 @@
     <p class="authors">{{ r.authors | escape }}</p>{% if r.journal and r.journal != '' %}<p class="metadata">{{ r.journal | escape }}</p>{% endif %}
     <p class="paper-links links">{% if r.layout != 'paper' %}{% if pdf_file %}<a href="{{ pdf_path | escape }}">Read PDF</a><a href="{{ pdf_path | escape }}" download>Download PDF</a>{% endif %}{% if tex_file %}<a href="{{ tex_path | escape }}" download>LaTeX source</a>{% endif %}{% include paper-external-links.html record=r %}{% else %}{% if r.layout == 'paper' %}<a href="{{ r.url | escape }}">Details</a>{% endif %}{% if r.kind == 'journal' and r.doi and r.doi != '' %}<a href="https://doi.org/{{ r.doi | escape }}">DOI / Journal</a>{% elsif r.kind == 'journal' and r.external_url and r.external_url != '' %}<a href="{{ r.external_url | escape }}">Journal</a>{% elsif pdf_file %}<a href="{{ pdf_path | escape }}">Read PDF</a>{% elsif r.kind == 'arxiv' and r.arxiv_id and r.arxiv_id != '' %}<a href="https://arxiv.org/abs/{{ r.arxiv_id | escape }}">arXiv</a>{% elsif r.kind == 'zenodo' and r.zenodo_id and r.zenodo_id != '' %}<a href="https://zenodo.org/records/{{ r.zenodo_id | escape }}">Zenodo</a>{% elsif r.kind == 'zenodo' and r.zenodo_doi and r.zenodo_doi != '' %}<a href="https://doi.org/{{ r.zenodo_doi | escape }}">Zenodo</a>{% elsif r.kind == 'hexagon' and r.hexagon_id and r.hexagon_id != '' %}<a href="https://hexagonmath.org/{{ r.hexagon_id | escape }}">Hexagon</a>{% elsif tex_file %}<a href="{{ tex_path | escape }}" download>LaTeX source</a>{% else %}{% include paper-external-links.html record=r %}{% endif %}{% endif %}</p>
     {% for item in project_list %}{% if item.papers contains r.paper_id %}
+    {% assign related_project_page = project_pages | where: 'project_slug', item.slug | first %}
+    <span data-search-extra hidden> {{ item.title | escape }} {{ item.slug | escape }} {{ related_project_page.project_code | escape }} </span>
     <p class="meta project-paper"><a href="/{{ item.slug | escape }}.html">Research project · {{ item.short | escape }} →</a></p>
     {% endif %}{% endfor %}
     <p class="category-line" data-category-line hidden></p>
