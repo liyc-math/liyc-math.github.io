@@ -317,3 +317,14 @@
  .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4){grid-column:span 3}
  .featured-three:has(>.shelf-item:nth-child(5):last-child):not(:has([hidden]))>.shelf-item:nth-child(n+4) .book-link{grid-template-rows:auto minmax(78px,auto) 1fr auto}
 }
+
+/* Compatibility Theory */
+[data-book="compatibility"]{--tone:#095e58;--ground:#073a39;--shine:#136b62;--pale:#e8f2ee;--type:#f9db9f}
+[data-book="compatibility"] .project-hero>img{max-width:426px;justify-self:center}
+[data-book="compatibility"] .project-hero h1{color:#103e3b;font-size:clamp(34px,3.55vw,48px)}
+[data-book="compatibility"] .cover-title{font-size:13px;overflow-wrap:normal}
+@media(max-width:1040px){[data-book="compatibility"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="compatibility"] .cover-title{font-size:9px}[data-book="compatibility"] .project-hero h1{font-size:clamp(31px,7.5vw,39px)}}
+@media(max-width:375px){[data-book="compatibility"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="compatibility"] .cover-title{font-size:9px}}
+@media(max-width:760px){.monograph[data-book="compatibility"] .project-hero>img{display:block;width:min(90%,315px);margin:20px auto 0}}

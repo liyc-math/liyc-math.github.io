@@ -6,7 +6,8 @@
   {%- include project-source.html -%}
   {%- if book_head and book_meta.slug == book_id -%}
     {%- assign project_list = project_list | push: book_meta -%}
-    {%- assign dated_slug = book_head.date | append: '|' | append: book_id -%}
+    {%- assign tie_breaker = pp.project_order | default: 0 | prepend: '000000' | slice: -6, 6 -%}
+    {%- assign dated_slug = book_head.date | append: '|' | append: tie_breaker | append: '|' | append: book_id -%}
     {%- assign project_dates = project_dates | push: dated_slug -%}
   {%- endif -%}
 {%- endfor -%}

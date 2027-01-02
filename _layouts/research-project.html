@@ -6,7 +6,13 @@
 <title>{{ book_meta.title | escape }} | Yangcheng Li</title>
 <meta name="description" content="{{ book_meta.question | escape }}">
 <meta name="author" content="Yangcheng Li"><link rel="canonical" href="{{ proj_url | escape }}">
-<meta property="og:title" content="{{ book_meta.title | escape }}"><meta property="og:type" content="website">
+{% if page.project_citation and book_head.files.monograph %}<meta name="citation_title" content="{{ book_meta.title | escape }}">
+<meta name="citation_author" content="Yangcheng Li">
+<meta name="citation_author_institution" content="School of Mathematical Sciences, South China Normal University">
+<meta name="citation_author_email" content="liyc@m.scnu.edu.cn">
+<meta name="citation_language" content="en">
+{% assign citation_url = book_head.files.monograph.url %}{% assign first_char = citation_url | slice: 0, 1 %}<meta name="citation_pdf_url" content="{% if first_char == '/' %}https://liyc-math.github.io{% endif %}{{ citation_url | escape }}">
+{% endif %}<meta property="og:title" content="{{ book_meta.title | escape }}"><meta property="og:type" content="website">
 <meta property="og:url" content="{{ proj_url | escape }}"><meta property="og:description" content="{{ book_meta.question | escape }}">
 <link rel="stylesheet" href="/assets/archive.css"><link rel="stylesheet" href="/assets/projects.css">
 <script src="/assets/project.js" defer></script>{% include v7-math.html %}</head>

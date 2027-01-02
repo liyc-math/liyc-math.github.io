@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 201" role="img" aria-labelledby="t d">
+<title id="t">Three projections of the even words</title>
+<desc id="d">Follow the four rows 000, 011, 101 and 110 through the projections XY, YZ and XZ. Every pair occurs exactly once in each projection.</desc>
+<path d="M22 17C74.4 17 83.6 17 136 17" stroke="#a3d7cf" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M136 17C188.9 17 198.1 17 251 17" stroke="#a3d7cf" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M251 17C303.9 17 313.1 17 366 17" stroke="#a3d7cf" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<circle cx="22" cy="17" r="12" fill="#a3d7cf" stroke="#173d3f" stroke-width="3"/>
+<circle cx="136" cy="17" r="12" fill="#a3d7cf" stroke="#173d3f" stroke-width="3"/>
+<circle cx="251" cy="17" r="12" fill="#a3d7cf" stroke="#173d3f" stroke-width="3"/>
+<circle cx="366" cy="17" r="12" fill="#a3d7cf" stroke="#173d3f" stroke-width="3"/>
+<path d="M22 73C74.4 73 83.6 73 136 73" stroke="#ffd98f" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M136 73C188.9 73 198.1 185 251 185" stroke="#ffd98f" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M251 185C293.9 185 303.1 73 366 73" stroke="#ffd98f" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<circle cx="22" cy="73" r="12" fill="#ffd98f" stroke="#173d3f" stroke-width="3"/>
+<circle cx="136" cy="73" r="12" fill="#ffd98f" stroke="#173d3f" stroke-width="3"/>
+<circle cx="251" cy="185" r="12" fill="#ffd98f" stroke="#173d3f" stroke-width="3"/>
+<circle cx="366" cy="73" r="12" fill="#ffd98f" stroke="#173d3f" stroke-width="3"/>
+<path d="M22 129C74.4 129 83.6 129 136 129" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M22 129C74.4 129 83.6 129 136 129" stroke="#f1aa84" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M136 129C188.9 129 198.1 73 251 73" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M136 129C188.9 129 198.1 73 251 73" stroke="#f1aa84" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M251 73C313.9 73 323.1 185 366 185" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M251 73C313.9 73 323.1 185 366 185" stroke="#f1aa84" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<circle cx="22" cy="129" r="12" fill="#f1aa84" stroke="#173d3f" stroke-width="3"/>
+<circle cx="136" cy="129" r="12" fill="#f1aa84" stroke="#173d3f" stroke-width="3"/>
+<circle cx="251" cy="73" r="12" fill="#f1aa84" stroke="#173d3f" stroke-width="3"/>
+<circle cx="366" cy="185" r="12" fill="#f1aa84" stroke="#173d3f" stroke-width="3"/>
+<path d="M22 185C74.4 185 83.6 185 136 185" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M22 185C74.4 185 83.6 185 136 185" stroke="#fff8dd" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M136 185C188.9 185 198.1 129 251 129" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M136 185C188.9 185 198.1 129 251 129" stroke="#fff8dd" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<path d="M251 129C303.9 129 313.1 129 366 129" stroke="#133a38" stroke-width="17.25" fill="none"/>
+<path d="M251 129C303.9 129 313.1 129 366 129" stroke="#fff8dd" stroke-width="6.9" stroke-linecap="round" fill="none"/>
+<circle cx="22" cy="185" r="12" fill="#fff8dd" stroke="#173d3f" stroke-width="3"/>
+<circle cx="136" cy="185" r="12" fill="#fff8dd" stroke="#173d3f" stroke-width="3"/>
+<circle cx="251" cy="129" r="12" fill="#fff8dd" stroke="#173d3f" stroke-width="3"/>
+<circle cx="366" cy="129" r="12" fill="#fff8dd" stroke="#173d3f" stroke-width="3"/>
+</svg>
