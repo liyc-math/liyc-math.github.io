@@ -21,12 +21,13 @@ permalink: /projects.html
 <main id="main" class="wrap directory">
   <div class="dir-title"><p class="eyebrow">Research manuscripts</p><h1>Research projects</h1>
   <p class="intro">Read the complete manuscripts, explore individual volumes or find related papers.</p></div>
+  <div id="project-filter" hidden><label for="project-query">Find a project</label><input id="project-query" type="search" placeholder="Title, topic or version" autocomplete="off"><span aria-live="polite" role="status"></span></div>
   {% if by_area.size > 1 %}<div class="area-links links">{% for section in by_area %}<a href="#field-{{ forloop.index }}">{{ section.name | escape }} ↓</a>{% endfor %}</div>{% endif %}
   {% for section in by_area %}
   <section class="shelf" aria-labelledby="field-{{ forloop.index }}">
     <div class="shelf-title"><h2 id="field-{{ forloop.index }}">{{ section.name | escape }}</h2>
     <span class="meta">{{ section.items.size }} project{% if section.items.size != 1 %}s{% endif %}</span></div>
-    <div class="shelf-grid{% if section.items.size >= 3 %} featured-three{% endif %}">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}
+    <div class="shelf-grid{% if section.items.size == 3 or section.items.size >= 5 %} featured-three{% endif %}">{% for item in section.items %}{% assign book_id = item.slug %}{% include project-card.html %}{% endfor %}
     {% if section.items.size == 1 %}{% assign single = section.items | first %}{% assign single_page = project_pages | where: 'project_slug', single.slug | first %}
       {% if single_page.project_figure %}<div class="field-figure"><img src="{{ single_page.project_figure | escape }}" alt="{{ single_page.figure_alt | escape }}"></div>{% endif %}
     {% endif %}
@@ -35,4 +36,26 @@ permalink: /projects.html
   {% endfor %}
   <div class="end-links"><a href="/papers.html#series">Browse papers by research area →</a><a href="/papers.html">Complete paper index →</a></div>
 </main>
+<script>
+(() => {
+ const form=document.getElementById('project-filter'), field=form.querySelector('input'), status=form.querySelector('span');
+ const entries=[...document.querySelectorAll('.shelf-item')], shelves=[...document.querySelectorAll('.shelf')];
+ const text=entries.map(el=>(el.dataset.book+' '+el.dataset.area+' '+el.textContent).toLowerCase());
+ function filter(){
+  const terms=field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  entries.forEach((el,i)=>{el.hidden=!terms.every(t=>text[i].includes(t))});
+  const count=entries.filter(el=>!el.hidden).length;
+  status.textContent=count+' of '+entries.length+' projects';
+  for (const group of shelves){
+   const n=group.querySelectorAll('.shelf-item:not([hidden])').length;
+   group.hidden=!n;
+   group.querySelector('.shelf-title .meta').textContent=n+' project'+(n===1?'':'s');
+   group.querySelector('.shelf-grid').classList.toggle('featured-three',n===3||n>=5);
+   const anchor=document.querySelector('.area-links a[href="#'+group.getAttribute('aria-labelledby')+'"]');
+   if(anchor)anchor.hidden=!n;
+  }
+ }
+ field.addEventListener('input',filter);form.hidden=false;filter();
+})();
+</script>
 {% include v7-footer.html %}{% include analytics.html %}</body></html>

@@ -273,3 +273,28 @@
  .asr-controls form button{grid-column:1/-1;padding-top:5px;padding-bottom:5px}
  .asr-controls select{font-size:13px}
 }
+
+/* Subject shelves and project lookup */
+.subject-heading{display:flex;gap:15px;align-items:baseline;padding-top:23px}
+.subject-heading h3{font:600 12px/1.6 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--wine)}
+.subject-heading span,.more-news summary,#project-filter{color:var(--muted);font:14px/1.6 var(--sans)}
+.shelf-grid+.subject-heading{border-top:1px solid var(--line)}
+.subject-heading+.shelf-grid .shelf-item{padding-top:19px}
+.more-news summary{cursor:pointer;color:var(--wine);padding:13px 0;border-block:1px solid var(--line)}
+#project-filter{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:-7px 0 24px}
+#project-filter label{font-weight:600;color:var(--wine)}
+#project-filter input{border:1px solid #c5bbb2;border-radius:4px;padding:10px 13px;background:#fffdfb;flex:1;min-width:0;max-width:450px}
+@media(max-width:600px){#project-filter input{order:3;flex:1 0 100%;max-width:none;font-size:16px}#project-filter{justify-content:space-between}.subject-heading h3{font-size:10px}.subject-heading span{font-size:12px}.directory .shelf-title h2{font-size:21px}.directory .shelf-title .meta{white-space:nowrap}}
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3){border-top:none}
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3n):after{display:none}
+ .directory .shelf-grid:has([hidden]) .shelf-item:after{display:none}
+}
+.shelf-item[data-book="qtt"],.monograph[data-book="qtt"]{--tone:#145963;--ground:#142c42;--shine:#195f68;--pale:#ecf3f1;--type:#ffdfb6}
+[data-book="qtt"] .cover-title{font-size:13px}
+@media(max-width:1040px){[data-book="qtt"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="qtt"] .cover-title{font-size:9px}}
+@media(max-width:375px){[data-book="qtt"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="qtt"] .cover-title{font-size:8.8px}}
+[data-book="qtt"] .project-hero>img{max-width:385px;justify-self:center}
+[data-book="qtt"] .project-hero h1{color:#142c42}

@@ -30,7 +30,8 @@ permalink: /
   <div class="shelf-title"><h2 id="projects">Research projects</h2><a class="more" href="/projects.html">All projects <span aria-hidden="true">→</span></a></div>
   {% assign subjects = project_list | sort: 'area' | group_by: 'area' %}
   {% for subject in subjects %}
-  <div class="shelf-grid{% if subject.items.size >= 3 %} featured-three{% endif %}" role="group" aria-label="{{ subject.name | escape }}">
+  <div class="subject-heading"><h3>{{ subject.name | escape }}</h3><span>{{ subject.items.size }} project{% unless subject.items.size == 1 %}s{% endunless %}</span></div>
+  <div class="shelf-grid{% if subject.items.size == 3 or subject.items.size >= 5 %} featured-three{% endif %}" role="group" aria-label="{{ subject.name | escape }}">
     {% for stamped in project_dates %}{% assign ident = stamped | split: '|' | last %}
       {% for item in subject.items %}{% if item.slug == ident %}
         {% assign book_id = ident %}{% include project-card.html %}
@@ -47,13 +48,13 @@ permalink: /
 </section>
 <div class="twin-feeds">
   <section aria-labelledby="project-news"><h2 id="project-news">Project updates</h2>
-  {% for stamped in project_dates limit:5 %}
+  {% for stamped in project_dates %}{% if forloop.index == 6 %}<details class="more-news"><summary>All other project updates ({{ project_dates.size | minus: 5 }})</summary>{% endif %}
     {% assign book_id = stamped | split: '|' | last %}{% include project-source.html %}
     <article><time datetime="{{ book_head.date | escape }}">{{ book_head.date | date: '%b %-d, %Y' }}</time>
       <h3><a href="/{{ book_id | escape }}.html#edition">{{ book_meta.short | escape }} · {{ book_head.version | escape }}</a></h3>
       {% if book_head.notes != '' %}<p>{{ book_head.notes | truncatewords: 26, '…' | escape }}</p>{% endif %}
     </article>
-  {% endfor %}
+  {% if forloop.last and project_dates.size > 5 %}</details>{% endif %}{% endfor %}
   </section>
   <section aria-labelledby="updates-title"><h2 id="updates-title">Recent papers</h2>
   {% for group in groups limit:5 %}{% assign versions = group.items | sort: 'version_number' | reverse %}{% assign r = versions | first %}

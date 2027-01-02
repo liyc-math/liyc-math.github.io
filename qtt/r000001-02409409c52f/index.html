@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantitative Transfer Theory · v0.157 | Yangcheng Li</title>
+<meta name="description" content="Which observations can a single representation preserve together? If one representation cannot meet every request, how many must we prepare in advance?">
+<meta name="author" content="Yangcheng Li"><link rel="canonical" href="https://liyc-math.github.io/qtt.html">
+<meta property="og:title" content="Quantitative Transfer Theory"><meta property="og:type" content="website">
+<meta property="og:url" content="https://liyc-math.github.io/qtt.html"><meta property="og:description" content="Which observations can a single representation preserve together? If one representation cannot meet every request, how many must we prepare in advance?">
+<style>:root{color-scheme:light;--bg:#fcfaf7;--wine:#59323e;--accent:#884c5b;--ink:#262626;--muted:#6d6465;--line:#e8e0dd;--soft:#f3eeea;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans)}[hidden]{display:none!important}.wrap{width:min(100% - 64px,1000px);margin-inline:auto}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--wine)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}h1,h2,h3{font-family:var(--serif);color:var(--wine);font-weight:400;margin:0;overflow-wrap:anywhere}h1{font-size:clamp(42px,6vw,65px);line-height:1.12;letter-spacing:-.035em}h2{font-size:30px;line-height:1.25;letter-spacing:-.02em}h3{font-size:21px;line-height:1.4}p{margin:0 0 10px}.site-header{border-bottom:1px solid var(--line)}.nav-wrap{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 20px/1.2 var(--serif);text-decoration:none;color:var(--wine);white-space:nowrap}.brand span{font:400 13px var(--sans);color:var(--muted);margin-left:5px}nav{display:flex;align-items:center;gap:27px}nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:10px 0}nav a[aria-current=page]{color:var(--wine);box-shadow:inset 0 -2px var(--wine)}.eyebrow{font:650 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px}.meta,.metadata,time{font:13px/1.6 var(--sans);color:var(--muted)}.intro{font-size:17px;color:var(--muted);line-height:1.6}.profile{padding:76px 0 45px}.chinese-name{font:400 clamp(22px,3vw,31px)/1.5 var(--sans);letter-spacing:0;white-space:nowrap;vertical-align:middle;color:var(--muted);margin-left:12px}.affiliation{font-size:17px;line-height:1.6;margin:19px 0 12px}.profile-links,.links,.paper-links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font:14px/1.6 var(--sans)}.profile-links{margin-top:26px}.primary-link{background:var(--wine);color:white;text-decoration:none;padding:11px 18px;border:1px solid var(--wine);border-radius:4px;font-weight:550;display:inline-flex;gap:18px;align-items:center}.primary-link:hover{background:#744454;color:#fff}.archive-overview{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--soft);border-block:1px solid var(--line);padding:24px 27px;margin:0 0 43px}.archive-overview p{margin:0}.archive-overview .eyebrow{margin-bottom:6px}.archive-number{font:400 46px/1.1 var(--serif);color:var(--wine)}.archive-number span{font:400 20px var(--serif)}.archive-overview .meta{margin-top:6px}.text-link,.all-link{font-size:14px;font-weight:550}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:15px}.update-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;padding:17px 0;border-top:1px solid var(--line)}.update-row time{padding-top:4px}.update-row h3{font-size:19px}.update-row h3 a,.paper-title{color:var(--wine);text-decoration:none}.update-row h3 a:hover,.paper-title:hover{text-decoration:underline}.update-row p{margin:3px 0 0}.all-link{margin:15px 0 40px}.contact{padding:27px 0 42px;border-top:1px solid var(--line)}.contact h2{font-size:26px;margin:0 0 12px}.sep{margin:0 8px;color:var(--muted)}.site-footer{border-top:1px solid var(--line);padding:21px 0 28px;font:12px/1.6 var(--sans);color:var(--muted)}.footer-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.page-intro{padding:49px 0 18px}.page-intro h1{font-size:48px;margin-bottom:10px}.library-main{padding-bottom:45px}.paper-filter{background:var(--soft);border:1px solid var(--line);padding:18px;border-radius:4px;margin:18px 0 17px}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.filter-search{grid-column:1/-1}.filter-field{display:grid;gap:5px;min-width:0}.filter-field label{font-size:12px;color:var(--muted);font-weight:600}.paper-filter input,.paper-filter select{width:100%;min-width:0;max-width:100%;border:1px solid #d3c8c5;border-radius:4px;background:#fff;color:var(--ink);padding:10px 11px;font-size:14px}.filter-bottom,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filter-bottom{margin-top:14px}.filter-bottom p{margin:0}.small-button,.copy-bibtex,.pager button{background:transparent;color:var(--wine);border:1px solid #d3c8c5;border-radius:4px;padding:7px 12px;font:13px/1.5 var(--sans)}.paper{padding:19px 0;border-top:1px solid var(--line);scroll-margin-top:20px}.paper:target{background:var(--soft)}.paper .metadata{margin-bottom:5px}.paper h3{font-size:21px;font-weight:400}.paper .authors{font-size:14px;color:var(--ink);margin:6px 0 3px}.paper .paper-links{margin:7px 0 0;gap:8px 15px;font-size:13px}.paper .paper-links a:first-child{font-weight:550}.paper .category-line{font-size:12px;color:var(--muted);margin:5px 0 0}.pager{border-top:1px solid var(--line);padding:18px 0 0;margin-top:12px}.pager .meta{margin:0}.pager-buttons{display:flex;gap:8px}.detail-main{max-width:880px;padding-top:26px;padding-bottom:48px}.breadcrumb{margin:0 0 25px;font-size:13px;color:var(--muted)}.detail-main h1{font-size:clamp(32px,4.7vw,48px);line-height:1.2;margin:8px 0 15px}.detail-main .detail-authors{font-size:17px;color:var(--ink);margin:0 0 5px}.detail-main .links{margin:19px 0 25px}.detail-main h2{margin:23px 0 10px;font-size:27px}.abstract{font:17px/1.7 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}.abstract-section{border-top:1px solid var(--line);padding-top:5px;margin-bottom:24px}.detail-main details{border-top:1px solid var(--line);padding:14px 0;margin:0}.detail-main details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--wine);font-size:14px;font-weight:600}details p{margin:10px 0}.citation,.versions{overflow-wrap:anywhere}.versions{padding-left:20px}.bibtex{background:var(--soft);padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;border:1px solid var(--line)}.keywords{font-size:14px}.archive-note{margin:20px 0 0}.empty{padding:25px 0;color:var(--muted)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}.math-content{min-width:0}.no-math{overflow-wrap:anywhere}@media(max-width:760px){.wrap{width:calc(100% - 40px)}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{padding:48px 0 35px}.archive-overview{padding:19px;gap:14px}.update-row{grid-template-columns:100px minmax(0,1fr);gap:12px}}@media(max-width:480px){.wrap{width:calc(100% - 32px)}.nav-wrap{min-height:64px;gap:8px}.brand{font-size:16px}.brand span{display:none}nav{gap:15px}nav a{font-size:13px}.profile{padding:38px 0 28px}.chinese-name{display:block;margin:6px 0 0}.archive-overview{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-heading{align-items:flex-start}.section-heading h2{font-size:26px}.section-heading .meta{font-size:11px}.update-row{grid-template-columns:1fr;gap:3px;padding:13px 0}.update-row time{padding:0;font-size:12px}.page-intro{padding:30px 0 9px}.page-intro h1{font-size:42px}.paper-filter{padding:12px}.filter-grid{gap:9px}.paper-filter select,.paper-filter input{font-size:13px;padding:8px}.paper h3{font-size:20px}.footer-wrap{flex-direction:column;gap:5px}}
+
+/* Research navigation, v9 */
+.v9-home{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.v9-tabs{display:flex;gap:clamp(12px,3vw,34px);border-bottom:1px solid var(--line);margin:0 0 19px}
+.v9-tabs a{padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:14px}
+.v9-tabs a[aria-current],.v9-tabs a:hover{color:var(--wine);box-shadow:inset 0 -2px var(--accent)}
+.v9-tabs a[aria-current]{font-weight:600}
+.series-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+#series-search{border:1px solid #d3c8c5;border-radius:4px;background:white;font:14px var(--sans);padding:9px 12px;width:min(320px,55%)}
+.area-row,.area-return{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--wine);transition:background .16s}
+.area-row{border-top:1px solid var(--line);padding:17px 0;font:22px/1.32 var(--serif)}
+.area-row:last-child{border-bottom:1px solid var(--line)}
+.area-row .meta{margin-left:auto;white-space:nowrap}
+.area-row:after,.area-return:before{content:"";width:28px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18' fill='none' stroke='%23834b5a' stroke-width='1.5'%3E%3Cpath d='M1 9h29m-8-8 8 8-8 8'/%3E%3C/svg%3E");transition:transform .18s}
+.area-row:hover,.area-return:hover{background:var(--soft)}
+.area-row:hover:after{transform:translateX(4px)}
+.area-return:before{transform:rotate(180deg)}
+.area-return{width:fit-content;min-height:44px;font:500 15px var(--sans);gap:12px;color:var(--accent)}
+.area-return:last-child{width:100%;margin-top:32px;border-block:1px solid var(--line);padding:17px 0}
+.area-page h2{font-size:clamp(29px,4vw,39px);margin:15px 0 12px}
+.area-page>p{max-width:75ch;color:var(--muted);font-size:16px;line-height:1.65}
+.area-page h3{font:600 14px var(--sans);color:var(--accent);margin:32px 0 12px}
+.area-page ul{list-style:none;padding:0;margin:18px 0;counter-reset:paper}
+.area-page li{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.area-page li:before{counter-increment:paper;content:counter(paper,decimal-leading-zero);font:13px var(--sans);color:var(--muted)}
+.area-page li a{font:19px/1.4 var(--serif);text-decoration:none;color:var(--wine)}
+.area-page li a:hover{text-decoration:underline}
+@media(max-width:620px){.series-toolbar{flex-direction:column-reverse;align-items:stretch;gap:7px;margin-bottom:9px}#series-search{width:100%}.area-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:19px;padding:14px 0}.area-row .meta{margin:0}.area-row:after{grid-column:2;grid-row:1/3}.area-page li a{font-size:17px}.area-page li{gap:10px}}
+
+.project-lines{padding:10px 0 4px}.project-lines a,.project-paper a{font-weight:550;text-underline-offset:3px}.project-paper{margin:9px 0 4px}
+</style><style>/* Shared project shelf, reading rooms and home page. */
+.portal{--line:#ded8d0;--wine:#532735;--muted:#655f5d;--accent:#814252;--paper:#fcfaf7;--gold:#ac8852}
+.portal .wrap{width:min(1080px,100% - 72px)}
+.portal a{text-decoration:none}
+.portal a:hover{text-decoration:underline}
+.portal .brand:hover,.portal nav a:hover{text-decoration:none;color:var(--wine)}
+.portal a:focus-visible{outline-offset:4px}
+.portal .primary-link,.outline-link{font:550 14px/1.4 var(--sans);padding:12px 19px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:13px}
+.portal .primary-link:hover,.portal .outline-link:hover{text-decoration:none}
+.outline-link{border:1px solid #bdaaae;color:var(--wine)}
+.outline-link:hover{background:#f4eeeb}
+.portal .eyebrow{letter-spacing:.16em;font-size:11px;line-height:1.6}
+.portal .contact a,.portal .site-footer a,.portal .chapter-block p a{text-decoration:underline}
+.skip{position:absolute;left:-200vw}.skip:focus{top:0;left:0;background:white;z-index:5;padding:10px}
+.identity,.project-hero{display:grid;grid-template-columns:1.23fr 1fr;gap:30px;align-items:center;padding:47px 0 46px}
+.identity h1{font-size:clamp(54px,5.7vw,76px);letter-spacing:-.046em}
+.identity .chinese-name{font-size:clamp(22px,2vw,29px);margin-left:10px}
+.identity .affiliation{margin:16px 0;line-height:1.65;font-size:17px}
+.identity .profile-links{gap:13px;margin-top:24px}
+.identity-figure,.project-hero>img{width:100%;height:auto;display:block}
+.shelf-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:0 0 14px}
+.shelf-title h2,.chapter-block h2,.volume-section h2,.twin-feeds h2{font-size:clamp(26px,2.4vw,32px)}
+.more,.view-book{font:550 14px/1.45 var(--sans);color:var(--accent)}
+.more{white-space:nowrap}
+.more span,.view-book span{margin-left:3px}
+.shelf-grid,.twin-feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}
+.shelf-item{display:flex;flex-direction:column;padding:29px 0 30px;min-width:0}
+.shelf-item:nth-child(n+3){border-top:1px solid var(--line)}
+.shelf-item:nth-child(odd){position:relative}
+.shelf-item:nth-child(odd):not(:last-child):after{position:absolute;content:"";right:-25px;top:29px;bottom:29px;width:1px;background:var(--line)}
+.book-link{display:flex;align-items:flex-start;gap:24px;flex:1}
+.book-copy{min-width:0;flex:1;align-self:stretch;display:flex;flex-direction:column}
+.book-copy h3{color:var(--ink);font:400 clamp(22px,1.95vw,26px)/1.15 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.book-spec,.vol-name{text-transform:uppercase;font:650 11px/1.5 var(--sans);letter-spacing:.1em;color:var(--tone);margin:0 0 8px}
+.book-spec span{margin:0 3px}
+.book-question{font-size:14px;color:var(--muted);line-height:1.55;margin:10px 0 14px}
+.view-book{margin-top:auto;font-size:13px;color:var(--tone)}
+.portal .book-link:hover,.portal .volume:hover{text-decoration:none}
+.book-link:hover h3,.volume:hover .vol-title{color:var(--tone);text-decoration:underline;text-decoration-thickness:1px}
+.book-link:hover .folio{transform:translateY(-3px)}
+[data-book]{--tone:#2e5c51;--ground:#194339;--shine:#376657;--pale:#f0f3ef;--type:#f9e5b6}
+[data-book="unification"]{--tone:#733347;--ground:#512033;--shine:#7c4051;--pale:#f4efeb}
+[data-book="quantum-reconstruction"]{--tone:#295373;--ground:#183650;--shine:#375f7f;--pale:#eef2f5}
+.folio{flex:none;display:flex;position:relative;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;width:120px;aspect-ratio: .70;padding:14px 9px 12px 13px;overflow:hidden;color:var(--type);background:linear-gradient(90deg,#0004,#fff3 2.6%,#0003 4%,#0004 5%,#fff1 6%,transparent 8%),repeating-linear-gradient(108deg,#fff0 0 1.7px,#ffffff09 1.7px 2.4px),linear-gradient(115deg,var(--shine),var(--ground) 80%);border-radius:3px 1px 2px 3px;box-shadow:inset 0 0 0 1px #26151e33,1px 1px 0 #e4d2ba,2px 2px 0 #fff7e8,3px 3px 0 #b8a896,3px 4px 0 var(--ground),5px 7px 11px -3px #2e242456;transition:transform .18s ease;text-align:center}
+.folio:before{position:absolute;content:"";inset:5.7% 6% 5.5% 10%;border:1px solid currentColor;opacity:.4;pointer-events:none}
+.cover-label,.cover-base{font:500 6px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.195em;position:relative;white-space:nowrap}
+.cover-label{padding-top:5px}
+.cover-base{margin:0 0 4px}
+.cover-title{margin:13% 0 0;font:400 14px/1.12 var(--serif);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.folio img{width:75%;height:38%;object-fit:contain;margin:auto 0}
+.archive-strip{display:flex;gap:4%;align-items:center;justify-content:space-between;padding:18px 26px;background:#f2ede7;border-block:1px solid var(--line)}
+.archive-strip a:not(.more){display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px}
+.archive-strip strong{font:400 34px/1.2 var(--serif);color:var(--wine)}
+.twin-feeds{padding:44px 0 36px}
+.twin-feeds h2{padding-bottom:12px}.twin-feeds article{padding:14px 0 17px;border-top:1px solid var(--line)}
+.twin-feeds article h3{font-size:19px;line-height:1.35;margin-top:3px}.twin-feeds article h3 a{color:var(--wine)}
+.twin-feeds article p{font:14px/1.6 var(--sans);margin:6px 0 0;color:var(--muted)}
+.dir-title{padding:56px 0 37px}.dir-title h1{font-size:clamp(41px,5vw,57px);margin-bottom:14px}
+.dir-title .intro{max-width:62ch;margin-bottom:0}
+.directory .shelf{margin-bottom:26px}.area-links{margin-bottom:28px}
+.quick,.end-links{display:flex;gap:10px 21px;flex-wrap:wrap;font:500 13px/1.5 var(--sans)}
+.quick{padding:18px 0 0;margin-top:21px;border-top:1px solid var(--line)}
+.quick a{color:var(--tone);text-decoration:underline;text-decoration-color:#bbaea1}
+.end-links{margin:12px 0 34px;padding-top:23px;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}
+.back-index{display:inline-block;font-size:14px;margin-top:24px}
+.project-hero{grid-template-columns:1.44fr 1fr;padding:24px 0 39px;gap:34px}
+.project-hero h1{font-size:clamp(36px,3.8vw,49px);line-height:1.09;letter-spacing:-.029em;color:var(--tone);text-wrap:balance}
+.project-hero .eyebrow{color:var(--tone);margin-bottom:10px}
+.lede{font:16px/1.6 var(--sans);max-width:61ch;color:var(--muted);margin:17px 0 21px}
+.front-cover{display:grid;place-content:center}
+.front-cover .folio{transform:scale(1.18)}
+.hero-links{gap:11px 22px}
+.monograph a,.monograph h2,.monograph h3{color:var(--tone)}
+.monograph .primary-link{background:var(--tone);border-color:var(--tone);color:white;font-size:14px;padding:12px 17px;gap:9px}
+.monograph .primary-link:hover{opacity:.9}
+.edition-meta{color:var(--muted);font:14px/1.6 var(--sans);margin:14px 0 18px}
+.edition-meta strong{color:var(--tone)}.edition-meta a{display:inline-block;margin-left:13px}
+#edition-alert{background:var(--pale);font-size:15px;padding:14px 18px;border-left:2px solid var(--tone);margin-bottom:20px}
+#current-files>.inline-guide{display:none}
+.reading{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:26px 28px;gap:52px}
+.reading-item{display:flex;gap:23px;align-items:center}
+.reading-item+.reading-item{position:relative}
+.reading-item+.reading-item:before{content:"";width:1px;position:absolute;top:2px;bottom:2px;left:-26px;background:var(--tone);opacity:.18}
+.reading-item h3{font-size:24px;line-height:1.17}
+.reading-item p{color:var(--muted);font-size:14px;line-height:1.54;margin:7px 0 10px}
+.reading-item .links{gap:7px 16px;font-size:13px}.reading-item .links a:first-child{font-weight:650}
+.reading-item .folio{width:92px;padding:10px 7px 8px 10px}
+.reading-item .cover-title{font-size:11px}.reading-item .cover-label,.reading-item .cover-base{font-size:5px}
+.light-book .folio{--type:var(--tone);--shine:#fff8e9;--ground:#eee1c9}
+.light-book .folio img{filter:brightness(.52) saturate(.55)}
+.volumes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding:0;margin:16px 0 0;list-style:none}
+.volume-section{padding:37px 0 28px}
+.volumes li{border-top:1px solid var(--line);display:flex;align-items:flex-start;position:relative}
+.volume{flex:1;min-width:0;display:flex;flex-direction:column;padding:19px 0 23px;align-self:stretch}
+.vol-name{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-right:6px}.vol-name span{letter-spacing:0;font-weight:500;color:var(--muted)}
+.vol-title{font:19px/1.3 var(--serif);color:var(--ink)}
+.vol-download{display:grid;place-content:center;width:32px;height:42px;margin:6px -4px 0 0}
+.vol-download:hover{background:var(--pale)}
+.research-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,318px),1fr));gap:20px 48px;padding:28px 30px 16px;background:var(--pale);margin-bottom:12px}
+.research-notes h2{font-size:26px;margin-bottom:13px}.research-notes p{margin-bottom:15px}
+.chapter-block{padding:25px 0 18px}.chapter-block h2{margin:0 0 14px}
+.chapter-block p{max-width:82ch}.monograph .meta{font-size:14px}
+.monograph summary{color:var(--tone);min-height:44px;line-height:1.5;padding:12px 0}
+.monograph details{border-top:1px solid var(--line)}.monograph details:last-child{border-bottom:1px solid var(--line)}
+.papers-linked ol{padding-left:30px;margin:0 0 16px}.papers-linked li{padding:8px 0 8px 6px;font:18px/1.35 var(--serif)}.papers-linked li::marker{font:13px var(--sans);color:var(--muted)}
+.bibtex{background:var(--pale);line-height:1.6}.bib button{margin-bottom:16px}
+.revision summary span{margin-left:1em;font-weight:400;color:var(--muted)}.release-notes{white-space:pre-line}
+.revision[open]{padding-bottom:20px}.past-files{padding-top:12px}
+@media(max-width:1040px){
+ .portal .wrap{width:calc(100% - 52px)}
+ .shelf-grid,.twin-feeds{column-gap:36px}.shelf-item:nth-child(odd):not(:last-child):after{right:-18px}
+ .folio{width:101px;padding:10px 6px 9px 10px}.cover-title{font-size:12px}.cover-base,.cover-label{font-size:5.5px}
+ .book-link{gap:19px}.identity{grid-template-columns:1.28fr 1fr}.reading{padding:22px 20px;gap:34px}.reading-item+.reading-item:before{left:-17px}
+ .reading-item{gap:16px}.reading-item h3{font-size:22px}.hero-links{font-size:13px;gap:11px 17px}
+ .archive-strip{gap:2%}.project-hero{gap:18px}
+}
+@media(max-width:860px){
+ .shelf-grid{grid-template-columns:1fr}.shelf-item{padding:24px 0}.shelf-item:nth-child(n+2){border-top:1px solid var(--line)}.shelf-item:after{display:none}
+ .shelf-item .folio{width:110px}.cover-title{font-size:13px}.book-link{gap:24px}.book-copy h3{font-size:25px}
+ .shelf-item .book-question{margin-bottom:12px}
+ .identity .chinese-name{margin:6px 0 0;display:block;font-size:22px}.identity{padding:36px 0}
+ .archive-strip{padding:16px;flex-wrap:wrap;gap:8px 20px}.archive-strip strong{font-size:28px}.archive-strip .more{font-size:13px}
+ .project-hero{grid-template-columns:1.6fr 1fr}.reading{grid-template-columns:1fr;gap:22px}.reading-item+.reading-item{padding-top:20px;border-top:1px solid var(--line)}.reading-item+.reading-item:before{display:none}
+ .volumes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reading-item .folio{width:81px}.reading-item .cover-title{font-size:10px}
+}
+@media(max-width:660px){
+ .portal .wrap{width:calc(100% - 36px)}.twin-feeds,.identity,.project-hero{grid-template-columns:1fr}
+ .identity-figure,.project-hero>img,.front-cover{display:none}
+ .identity{padding:39px 0 40px}.identity h1{font-size:clamp(39px,9.6vw,52px)}.identity .chinese-name{display:inline-block;margin:0 0 0 4px;font-size:19px}
+ .portal .eyebrow{font-size:10px;letter-spacing:.135em}.identity .affiliation{font-size:16px}
+ .portal .primary-link,.outline-link{font-size:13px;padding:12px 14px;gap:8px}.identity .profile-links{margin-top:20px;gap:10px}
+ .shelf-title h2,.twin-feeds h2{font-size:25px}.shelf-title{gap:9px;padding-bottom:11px}.more{font-size:12px}
+ .book-link{gap:18px}.shelf-item{padding:23px 0}.shelf-item .folio{width:84px}.cover-title{font-size:10px}.cover-base,.cover-label{font-size:4.5px}
+ .book-copy h3{font-size:21px}.book-question{font-size:13px;line-height:1.55}.view-book{font-size:13px}.book-spec{font-size:10px}
+ .archive-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 7px;text-align:center;padding:17px 8px}
+ .archive-strip a:not(.more){display:block;font-size:12px}.archive-strip strong{display:block}
+ .archive-strip .more{grid-column:1/-1;font-size:13px}.twin-feeds{gap:29px;padding:35px 0}.twin-feeds article h3{font-size:18px}
+ .dir-title{padding:37px 0 29px}.dir-title .intro{font-size:16px}.quick{gap:10px 17px;margin-top:15px;padding-top:13px}
+ .project-hero{padding:18px 0 32px}.project-hero h1{font-size:clamp(32px,7.8vw,39px)}.lede{font-size:15px}
+ .hero-links{gap:14px}.edition-meta{font-size:13px}.edition-meta time{font-size:13px}.edition-meta a{display:block;margin:7px 0 0}
+ .reading{padding:19px 16px}.reading-item h3{font-size:20px}.reading-item p{font-size:13px}.reading-item .links{gap:6px 13px}
+ .reading-item .folio{width:76px}.reading-item .cover-title{font-size:9px}.reading-item .cover-label,.reading-item .cover-base{font-size:4px}
+ .volumes{grid-template-columns:1fr}.vol-title{font-size:18px}.volume{padding:14px 0 17px}.vol-download{margin-top:1px}
+ .research-notes{padding:21px 17px 9px;gap:14px}.research-notes h2{font-size:23px}.research-notes p{font-size:14px}
+ .chapter-block h2,.volume-section h2{font-size:25px}.monograph .meta{font-size:13px}.volume-section{padding:26px 0 20px}
+}
+@media(max-width:360px){
+ .identity .chinese-name{display:block;margin:4px 0}.portal .primary-link,.outline-link{padding:11px 10px}
+ .book-copy h3{font-size:19px}.book-link{gap:14px}.shelf-item .folio{width:74px}.cover-title{font-size:9px}.shelf-title h2{font-size:22px}.reading-item .folio{width:66px}
+}
+@media(prefers-reduced-motion:reduce){.folio{transition:none}}
+.book-spec .label-version{margin:0;text-transform:none}
+.external{vertical-align:-.06em}
+.portal .hero-links .primary-link{white-space:nowrap}
+@media(max-width:490px){
+ .portal .hero-links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 21px}
+ .portal .hero-links .primary-link{grid-column:1/-1;justify-self:start}
+ .portal .hero-links a:not(.primary-link){font-size:14px}
+}
+
+/* Observation and Reconstruction, first web edition */
+[data-book="observation"]{--tone:#6e3347;--ground:#532133;--shine:#814055;--pale:#f4eeea}
+[data-book="observation"] .folio.or-cover{height:auto;aspect-ratio:298/421;padding:0;object-fit:cover}
+[data-book="observation"] .project-hero>img{max-width:326px;justify-self:center}
+[data-book="observation"] .project-hero{padding-bottom:30px}
+.obs-lookup{margin-top:24px;scroll-margin-top:20px}
+.obs-lookup .or-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;justify-content:space-between}
+.obs-lookup h2{font-size:clamp(23px,2.25vw,29px)}
+.obs-lookup form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;margin:14px 0}
+.obs-lookup input,.obs-lookup select,.obs-lookup button{color:var(--ink);background:#fffdfb;border:1px solid #cfc2ba;border-radius:4px;font:14px/1.55 var(--sans);padding:10px 14px;min-width:0}
+.obs-lookup form button{font-weight:570;color:var(--tone)}
+.obs-lookup .or-try{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.obs-lookup .or-try button{border:none;background:var(--pale);color:var(--tone);padding:3px 9px;font-size:13px}
+.obs-lookup button:hover{background:var(--tone);color:white}
+.obs-lookup summary{cursor:pointer;color:var(--tone);font:600 14px/1.5 var(--sans);padding:14px 0 4px}
+.obs-lookup .entry{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;font:18px/1.45 var(--serif);overflow-wrap:anywhere}
+.obs-lookup .entry span{margin-right:10px;color:var(--tone);font:620 14px/1.5 var(--sans)}
+.obs-lookup .rowlinks{display:flex;gap:8px 18px;flex-wrap:wrap;font:550 13px/1.6 var(--sans)}
+.obs-lookup .rowlinks a,.obs-lookup .or-heading a,.obs-reading a{text-decoration:underline;text-underline-offset:3px}
+.obs-lookup .or-heading a{font-size:14px}
+.obs-reading{margin:13px 0 3px;color:var(--muted);font-size:14px}
+.obs-pair{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--muted)}
+.obs-pair a{white-space:nowrap}
+.or-code{font:620 .75em/1.7 var(--sans);letter-spacing:.035em}
+@media(max-width:760px){
+ .obs-lookup form{grid-template-columns:minmax(0,1fr) auto}
+ .obs-lookup input{grid-column:1/-1;font-size:16px}
+ .obs-lookup .entry{grid-template-columns:1fr}
+ .obs-lookup .rowlinks{gap:5px 15px}
+ .obs-lookup .or-heading{display:block}
+}
+.obs-reading a{white-space:nowrap}
+.shelf-item[data-book="observation"]{--tone:#674064;--ground:#422846;--shine:#774d70}
+.shelf-item[data-book="observation"] .cover-title{font-size:12.5px;overflow-wrap:normal}
+@media(max-width:1040px){.shelf-item[data-book="observation"] .cover-title{font-size:10.8px}}
+@media(max-width:600px){.shelf-item[data-book="observation"] .cover-title{font-size:8.5px}}
+@media(max-width:375px){.shelf-item[data-book="observation"] .cover-title{font-size:7.6px}}
+@media(min-width:940px){.featured-three [data-book="observation"] .cover-title{font-size:8.2px}}
+
+@media(min-width:940px){
+ .featured-three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}
+ .featured-three .shelf-item{border:0;position:relative}
+ .featured-three .shelf-item:nth-child(odd):not(:last-child):after,.featured-three .shelf-item:not(:last-child):after{position:absolute;content:"";right:clamp(-20px,-1.5vw,-12px);top:29px;bottom:29px;width:1px;background:var(--line)}
+ .featured-three .book-copy{display:contents}
+ .featured-three .book-link{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto minmax(100px,auto) 1fr auto;gap:0 16px;align-items:start}
+ .featured-three .folio{width:80px;grid-row:1/3;padding:9px 5px 8px 8px}
+ .featured-three .cover-title{font-size:10px}
+ .featured-three .cover-base,.featured-three .cover-label{font-size:4.5px}
+ .featured-three .book-copy h3{font-size:clamp(19px,1.8vw,22px);text-wrap:balance}
+ .featured-three .book-spec{font-size:10px;margin-bottom:6px}
+ .featured-three .book-question,.featured-three .view-book{grid-column:1/-1}
+ .featured-three .book-question{margin:14px 0;line-height:1.58}
+}
+@media(max-width:939px){
+ .featured-three{grid-template-columns:1fr}
+ .featured-three .shelf-item:nth-child(n+2){border-top:1px solid var(--line)}
+ .featured-three .shelf-item:after{display:none}
+}
+
+/* Subject shelves and arithmetic edition */
+.home-main .shelf-grid+.shelf-grid{border-top:1px solid var(--line)}
+.portal .shelf-grid.featured-three .quick{align-items:center;gap:7px 14px;flex-wrap:wrap;font-size:12px}
+.shelf-item[data-book="arithmetic-realizability"],.monograph[data-book="arithmetic-realizability"]{--tone:#805125;--ground:#654320;--shine:#a07137;--pale:#f5efe5;--type:#fff1ca}
+.monograph[data-book="arithmetic-realizability"] .project-hero>img{width:100%;max-width:430px;justify-self:center}
+.monograph[data-book="arithmetic-realizability"] .reading-item img.folio{padding:0;height:auto;aspect-ratio:612/792;object-fit:contain}
+.asr-front{background:#fff;border:1px solid #e4d9cc}
+.asr-finder{margin:24px 0 6px;scroll-margin-top:20px}
+.asr-finder h2{font-size:clamp(23px,2.3vw,29px)}
+.asr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.asr-top>a,.asr-ref small,.asr-try,.asr-status,.asr-links,.asr-meta{font:14px/1.6 var(--sans)}
+.asr-top>a,.asr-links a,.asr-meta a,.asr-nav a{text-decoration:underline;text-underline-offset:3px}
+.asr-controls form{display:grid;grid-template-columns:minmax(0,1fr) 175px 165px auto;gap:10px;margin:13px 0}
+.asr-controls input,.asr-controls select,.asr-controls button{font:14px/1.55 var(--sans);padding:10px 13px;border:1px solid #cec2b2;border-radius:4px;background:#fffdfa;color:var(--ink);min-width:0}
+.asr-controls button{color:var(--tone);font-weight:580}
+.asr-try{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.asr-try button{font-size:13px;padding:4px 10px;background:var(--pale);border:none;font-weight:530}
+.asr-controls button:hover{background:var(--tone);color:white}
+.asr-status{color:var(--tone);font-weight:600;margin:14px 0 6px}
+.asr-status:empty{display:none}
+.asr-hit{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font:17px/1.45 var(--serif)}
+.asr-ref{font:14px/1.5 var(--sans);color:var(--tone)}
+.asr-ref small{display:block;color:var(--muted);font-size:12px}
+.asr-title{overflow-wrap:anywhere}
+.asr-links{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:13px;font-weight:560}
+.asr-links a{white-space:nowrap}
+.asr-nav{display:flex;gap:5px 20px;flex-wrap:wrap;font-size:14px;margin:17px 0 5px}
+.asr-meta{margin:10px 0;color:var(--muted)}
+.asr-paper-code{font:600 13px var(--sans)}
+.asr-nav+.asr-meta{font-size:13px;margin:6px 0 0}
+.asr-more{margin:8px 0}
+.asr-series{list-style:none;padding-left:0!important}
+.asr-series li{display:grid;grid-template-columns:66px 1fr;align-items:baseline;gap:5px}
+@media(max-width:940px){
+ .asr-controls form{grid-template-columns:1fr 1fr auto;gap:8px}
+ .asr-controls input{grid-column:1/-1;font-size:16px}
+ .asr-hit{grid-template-columns:155px minmax(0,1fr);gap:4px 10px}.asr-links{grid-column:2}
+}
+@media(max-width:620px){
+ .asr-hit{grid-template-columns:1fr}.asr-links{grid-column:1}
+ .asr-controls form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+ .asr-controls select,.asr-controls button{font-size:13px;padding:8px 6px}
+ .asr-try{gap:5px 7px}.asr-try button{padding:4px 7px}
+ .asr-top>a{font-size:13px}.asr-series li{grid-template-columns:1fr}
+ .asr-nav{gap:5px 12px}
+}
+@media(min-width:940px){
+ .featured-three .shelf-item:nth-child(3n):after{display:none}
+ .featured-three .shelf-item:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:385px){
+ .asr-controls form{grid-template-columns:1fr 1fr}
+ .asr-controls form button{grid-column:1/-1;padding-top:5px;padding-bottom:5px}
+ .asr-controls select{font-size:13px}
+}
+
+/* Subject shelves and project lookup */
+.subject-heading{display:flex;gap:15px;align-items:baseline;padding-top:23px}
+.subject-heading h3{font:600 12px/1.6 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--wine)}
+.subject-heading span,.more-news summary,#project-filter{color:var(--muted);font:14px/1.6 var(--sans)}
+.shelf-grid+.subject-heading{border-top:1px solid var(--line)}
+.subject-heading+.shelf-grid .shelf-item{padding-top:19px}
+.more-news summary{cursor:pointer;color:var(--wine);padding:13px 0;border-block:1px solid var(--line)}
+#project-filter{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:-7px 0 24px}
+#project-filter label{font-weight:600;color:var(--wine)}
+#project-filter input{border:1px solid #c5bbb2;border-radius:4px;padding:10px 13px;background:#fffdfb;flex:1;min-width:0;max-width:450px}
+@media(max-width:600px){#project-filter input{order:3;flex:1 0 100%;max-width:none;font-size:16px}#project-filter{justify-content:space-between}.subject-heading h3{font-size:10px}.subject-heading span{font-size:12px}.directory .shelf-title h2{font-size:21px}.directory .shelf-title .meta{white-space:nowrap}}
+@media(min-width:940px){
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3){border-top:none}
+ .portal .shelf-grid.featured-three .shelf-item:nth-child(3n):after{display:none}
+ .directory .shelf-grid:has([hidden]) .shelf-item:after{display:none}
+}
+.shelf-item[data-book="qtt"],.monograph[data-book="qtt"]{--tone:#145963;--ground:#142c42;--shine:#195f68;--pale:#ecf3f1;--type:#ffdfb6}
+[data-book="qtt"] .cover-title{font-size:13px}
+@media(max-width:1040px){[data-book="qtt"] .cover-title{font-size:11px}}
+@media(max-width:660px){[data-book="qtt"] .cover-title{font-size:9px}}
+@media(max-width:375px){[data-book="qtt"] .cover-title{font-size:8px}}
+@media(min-width:940px){.featured-three [data-book="qtt"] .cover-title{font-size:8.8px}}
+[data-book="qtt"] .project-hero>img{max-width:385px;justify-self:center}
+[data-book="qtt"] .project-hero h1{color:#142c42}
+</style>
+<script>document.addEventListener('DOMContentLoaded',function(){
+(() => {
+  'use strict';
+  const root = document.querySelector('.monograph');
+  const current = root.dataset.current;
+  const id = new URLSearchParams(location.search).get('edition');
+  const get = key => document.getElementById(key);
+  const message = get('edition-alert');
+  if (id && id !== current) {
+    const record = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === id);
+    const archive = record?.querySelector('.past-files');
+    message.hidden = false;
+    if (archive) {
+      const prefix = id + '-';
+      const files = get('current-files');
+      files.replaceChildren(...[...archive.children].map(el => el.cloneNode(true)));
+      for (const el of files.querySelectorAll('[id]')) el.id = el.id.slice(prefix.length);
+      for (const link of files.querySelectorAll('a[href^="#"]')) link.hash = link.hash.replace('#'+prefix,'#');
+      const {title,question} = files.querySelector('.edition-meta').dataset;
+      get('project-title').textContent = title;
+      document.title = title + ' | Yangcheng Li';
+      root.querySelector('.lede').textContent = question;
+      root.querySelector('a[href="#volumes"]').hidden = !get('volumes');
+      const guide = files.querySelector('.inline-guide');
+      get('guide-link').hidden = !guide;
+      if (guide) get('guide-link').href = guide.href;
+      get('edition-heading').textContent = 'Archived edition';
+      message.textContent = 'You are reading an earlier edition. ';
+      const back = document.createElement('a');
+      back.href = location.pathname + '#edition';
+      back.textContent = 'Return to the current edition →';
+      message.append(back);
+      const nav = root.querySelector('.hero-links a[href="#related"]');
+      if (nav) nav.hidden = !get('related');
+    } else message.textContent = 'The requested edition could not be found. The current edition is shown below.';
+  }
+  function reveal() {
+    if (location.hash === '#related') {
+      const list = get('related')?.querySelector('details');
+      if (list) list.open = true;
+    }
+    if (location.hash === '#history') {
+      const item = [...root.querySelectorAll('.revision')].find(el => el.dataset.edition === (id||current));
+      if (item) item.open = true;
+    }
+  }
+  reveal();
+  addEventListener('hashchange', reveal);
+  if (navigator.clipboard?.writeText) for (const btn of document.querySelectorAll('.bib button')) {
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.previousElementSibling.textContent);
+        btn.nextElementSibling.textContent = ' Copied.';
+      } catch (_) {
+        btn.nextElementSibling.textContent = ' Select and copy the citation above.';
+      }
+    });
+  }
+})();
+
+});</script>
+
+</head>
+<body class="portal"><a href="#main" class="skip">Skip to the manuscript</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="https://liyc-math.github.io/">Yangcheng Li <span lang="zh-CN">李阳成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="https://liyc-math.github.io/">Home</a>
+      <a href="https://liyc-math.github.io/projects.html" aria-current="page">Projects</a>
+      <a href="https://liyc-math.github.io/papers.html">Papers</a>
+      <a href="https://liyc-math.github.io/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<style>
+@media(max-width:620px){
+.site-header .nav-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0 0}
+.site-header .brand{font-size:19px}.site-header .brand span{display:inline;font-size:12px}
+.site-header nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-header nav a{font-size:clamp(13px,3.6vw,14px);padding:7px 0 12px}
+}
+</style>
+
+
+<main class="wrap monograph" id="main" data-book="qtt" data-area="Mathematics" data-current="r000001-02409409c52f">
+  <a class="back-index" href="https://liyc-math.github.io/projects.html">← All projects</a>
+  <header class="project-hero">
+    <div><p class="eyebrow">Mathematics · Research manuscript</p>
+      <h1 id="project-title">Quantitative Transfer Theory</h1>
+      <p class="lede">Which observations can a single representation preserve together? If one representation cannot meet every request, how many must we prepare in advance?</p>
+      <div class="links hero-links">
+        <a class="primary-link" id="guide-link" href="./guide.pdf">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"></path></svg>Reading guide</a>
+        <a href="#volumes">Browse volumes ↓</a>
+        <a href="#related">Related papers ↓</a>
+      </div>
+    </div>
+    <img src="./curves.svg" alt="Seven intertwined loops from the cover of Quantitative Transfer Theory.">
+    
+  </header>
+  <p id="edition-alert" class="meta" role="status" hidden></p>
+  <section id="edition" aria-labelledby="edition-heading">
+    <div class="shelf-title"><h2 id="edition-heading">Current edition</h2>
+      <a class="more" href="#history">Version history ↓</a></div>
+    <div id="current-files">
+      
+<link rel="stylesheet" href="./book.css">
+<div class="edition-meta" data-title="Quantitative Transfer Theory" data-question="Which observations can a single representation preserve together? If one representation cannot meet every request, how many must we prepare in advance?">
+<strong>v0.157</strong> · <time datetime="2027-01-02">January 2, 2027</time> · 7 of 7 volumes available
+<a href="#finder">Search the book ↓</a><a href="#results">Main results ↓</a><a href="#questions">Open questions ↓</a><a href="#cite">Cite ↓</a></div>
+<a class="inline-guide" href="./guide.pdf">Reading guide</a>
+<div class="reading"><div class="reading-item"><img class="folio q-cover" src="./overview.png" alt="" width="88" height="114">
+ <div><h3><a href="./overview.pdf">Research overview</a></h3><p>A seven-by-seven array introduces the problem. Follow 28 principal theorems and the questions they leave open.</p><div class="links">
+ <a href="./overview.pdf" target="_blank" rel="noopener" aria-label="Read Research overview">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="./overview.pdf" download="QTT-overview-v0.157.pdf">Download · 7 pages</a></div></div></div><div class="reading-item"><img class="folio q-cover" src="./monograph.png" alt="" width="88" height="114">
+ <div><h3><a href="./monograph.pdf">Complete monograph</a></h3><p>All seven volumes in one PDF, with 31 chapters, 351 sections and a register of research problems.</p><div class="links">
+ <a href="./monograph.pdf" target="_blank" rel="noopener" aria-label="Read Complete monograph">Read PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a>
+ <a href="./monograph.pdf" download="QTT-monograph-v0.157.pdf">Download · 2,218 pages</a></div></div></div></div>
+<section class="q-find" id="finder" data-root="./" aria-label="Search the book">
+ <div class="q-head"><h2>Find a result</h2><a href="./guide.pdf" download="QTT-guide-v0.157.pdf">Reading guide · 24 pages ↓</a></div>
+ <div class="q-controls" hidden>
+ <form role="search" aria-label="Search Quantitative Transfer Theory">
+ <input type="search" maxlength="160" autocomplete="off" aria-label="Number, title or keyword" placeholder="Number, title or keyword">
+ <select aria-label="Entry type"><option value="">All entries</option></select>
+ <select aria-label="Volume"><option value="">All volumes</option><option value="1">Volume I</option><option value="2">Volume II</option><option value="3">Volume III</option><option value="4">Volume IV</option><option value="5">Volume V</option><option value="6">Volume VI</option><option value="7">Volume VII</option><option value="0">Book only</option></select>
+ <button type="reset">Clear</button>
+ </form>
+ <div class="q-try">Try <button data-query="VI.172.3">VI.172.3</button><button data-query="core">28 core theorems</button><button data-query="C28">C28</button><button data-query="Fano">Fano</button><button data-query="Problem">Problems</button><button data-query="QTT13">QTT13</button></div>
+ <div class="q-count" role="status" aria-live="polite"></div><div class="q-hits"></div>
+ <button type="button" class="small-button q-more" hidden>Show more</button>
+ </div>
+ <p class="q-tip">5,372 entries · Search by identifier, title or selected keywords. A number may identify both a statement and a subsection. Links use PDF page numbers.</p>
+ <div class="q-nav"><a href="./monograph.pdf#page=5">Chapter map</a><a href="./monograph.pdf#page=9">Principal theorems</a><a href="./monograph.pdf#page=16">Paper concordance</a><a href="./monograph.pdf#page=2178">Research questions</a><a href="https://liyc-math.github.io/qtt.html">Current project page</a></div>
+ <noscript><p>Use the reading guide for both sets of page numbers. Interactive search requires JavaScript.</p></noscript>
+</section>
+<script defer src="./catalogue.js"></script><script defer src="./finder.js"></script>
+<section class="q-opening" aria-label="The opening example">
+ <div><h2>How many rows are enough?</h2><p>Mark the diagonal of a seven-by-seven array. When a reader names two columns, choose a row with neither square marked. After hearing the request, one row suffices. If you must choose in advance, two rows can both be ruled out, while three always suffice.</p>
+ <p>In Section I.1, a row becomes a matrix and the request specifies ranks of subsets of a fourteen-point matroid. The matrix must preserve the total rank, decrease no rank and attain equality on every requested subset. The seven volumes study which requests can be met, how much a cover costs and which objects realize a prescribed cost.</p><div class="q-nav"><a href="./monograph.pdf#page=3">Preface · p. 3</a><a href="./monograph.pdf#page=21">Section I.1 · p. 21</a></div></div>
+ <div class="q-demo" hidden><p>Choose two columns</p><div class="q-grid"></div><p role="status"></p></div>
+</section>
+<section class="volume-section" id="volumes"><h2>Individual volumes</h2><ol class="volumes"><li id="volume-01"><a class="volume" href="./volume-01.pdf"><span class="vol-name">Volume I <span>73 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Foundations of transfer</span><span class="q-blurb">How many witnesses must we choose before we know the request? A fourteen-point example compares a list of matrices, a fractional cover and one approximate matrix.</span></a>
+ <a class="vol-download" href="./volume-01.pdf" download="QTT-Volume-I-v0.157.pdf" aria-label="Download volume 01"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-02"><a class="volume" href="./volume-02.pdf"><span class="vol-name">Volume II <span>260 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Interpolation, inequalities and certificates</span><span class="q-blurb">Four prescribed subset ranks can always be matched over an infinite field. The fifth test leads to the Vámos matroid, Ingleton’s inequality and a finite search for obstructions.</span></a>
+ <a class="vol-download" href="./volume-02.pdf" download="QTT-Volume-II-v0.157.pdf" aria-label="Download volume 02"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-03"><a class="volume" href="./volume-03.pdf"><span class="vol-name">Volume III <span>293 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Realization spaces and spectra</span><span class="q-blurb">Which dimensions realize every entry of a rank table? The volume studies singularities of realization spaces and the limits of computing an eventual period from the table.</span></a>
+ <a class="vol-download" href="./volume-03.pdf" download="QTT-Volume-III-v0.157.pdf" aria-label="Download volume 03"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-04"><a class="volume" href="./volume-04.pdf"><span class="vol-name">Volume IV <span>244 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Transfer between fields</span><span class="q-blurb">Start with a matrix over one field. How many chosen ranks can a rational matrix preserve while retaining the total rank and decreasing no other rank?</span></a>
+ <a class="vol-download" href="./volume-04.pdf" download="QTT-Volume-IV-v0.157.pdf" aria-label="Download volume 04"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-05"><a class="volume" href="./volume-05.pdf"><span class="vol-name">Volume V <span>269 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Exact covers and distortion</span><span class="q-blurb">A single matrix can mix several copies of a matroid. How fast must a list of matrices grow as the number of copies increases, and how does an error allowance change that growth?</span></a>
+ <a class="vol-download" href="./volume-05.pdf" download="QTT-Volume-V-v0.157.pdf" aria-label="Download volume 05"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-06"><a class="volume" href="./volume-06.pdf"><span class="vol-name">Volume VI <span>1,014 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Resolution, mixing and limits</span><span class="q-blurb">Compare bounded and subexponential lists as the number of columns per element varies. For a fixed target the length limit comes first, followed by the limit in the number of simultaneous tests.</span></a>
+ <a class="vol-download" href="./volume-06.pdf" download="QTT-Volume-VI-v0.157.pdf" aria-label="Download volume 06"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li><li id="volume-07"><a class="volume" href="./volume-07.pdf"><span class="vol-name">Volume VII <span>99 pp. · PDF <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></span></span><span class="vol-title">Inverse problems and realizations</span><span class="q-blurb">Given the cost of each possible request, which groups or graphs realize it? The answer depends on whether one may rescale the prices, add a linear term or must preserve every price exactly.</span></a>
+ <a class="vol-download" href="./volume-07.pdf" download="QTT-Volume-VII-v0.157.pdf" aria-label="Download volume 07"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></a></li></ol></section><div class="research-notes q-claims"><section id="results"><h2>Main results</h2><details open><summary>Four prescribed ranks</summary><p>For any ordinary matroid over the given ground set and any four subsets, a matrix over each infinite field matches those four ranks, preserves total rank and decreases no subset rank. Five prescribed ranks can already fail in the Vámos matroid.</p><div class="q-nav"><a href="./monograph.pdf#page=100">C06 · Theorem II.6.1</a><a href="./volume-02.pdf#page=19">Vol. II · p. 19</a><a href="./monograph.pdf#page=104">Proof · p. 104</a></div></details><details><summary>Five tests through sixteen points</summary><p>On at most sixteen elements, Ingleton’s inequality characterizes when every five-test request can be met over an infinite field. The universal converse remains open.</p><div class="q-nav"><a href="./monograph.pdf#page=184">C08 · Theorem II.19.1</a><a href="./volume-02.pdf#page=103">Vol. II · p. 103</a><a href="./monograph.pdf#page=185">Proof · p. 185</a></div></details><details><summary>Exact dimensions</summary><p>For every additive subset of the positive integers, including the empty set, one simple rank-three matroid has precisely that set as its exact dimension spectrum over every infinite field.</p><div class="q-nav"><a href="./monograph.pdf#page=520">C13 · Theorem III.26.9</a><a href="./volume-03.pdf#page=197">Vol. III · p. 197</a><a href="./monograph.pdf#page=520">Proof · p. 520</a></div></details><details><summary>Changing the field</summary><p>For a matrix over any field, a rational matrix of the same size can preserve its total rank and six chosen subset ranks without decreasing any other rank. Seven Fano lines obstruct a general extension.</p><div class="q-nav"><a href="./monograph.pdf#page=656">C16 · Theorem IV.10.1</a><a href="./volume-04.pdf#page=58">Vol. IV · p. 58</a><a href="./monograph.pdf#page=657">Proof · p. 657</a></div></details><details><summary>Five simultaneous Fano tests</summary><p>Over a field of characteristic different from two, the fifth fractional width of t Fano copies at total rank 3t is (7/2)ᵗ, even when matrices can mix the copies.</p><div class="q-nav"><a href="./monograph.pdf#page=1076">C22 · Theorem V.39.6</a><a href="./volume-05.pdf#page=241">Vol. V · p. 241</a><a href="./monograph.pdf#page=1080">Proof · p. 1080</a></div></details><details><summary>Separating two list sizes</summary><p>For each finite J ≥ 2, one target over the complex numbers separates the error thresholds for bounded and subexponential lists at every order from 2 through J on every unbounded set of resolutions. The target can depend on J.</p><div class="q-nav"><a href="./monograph.pdf#page=1300">C25 · Theorem VI.30.1</a><a href="./volume-06.pdf#page=211">Vol. VI · p. 211</a><a href="./monograph.pdf#page=1305">Proof · p. 1305</a></div></details><details><summary>One multiplier for every demand</summary><p>For a fixed graph, a single computable positive integer scales every integral demand so that the integer coloring cost attains the scaled fractional optimum. The proof on page 2111 explains why testing only the boundary rays can miss an interior lattice point.</p><div class="q-nav"><a href="./monograph.pdf#page=2109">C28 · Theorem VII.4.1</a><a href="./volume-07.pdf#page=28">Vol. VII · p. 28</a><a href="./monograph.pdf#page=2112">Proof · p. 2112</a><a href="./monograph.pdf#page=2111">Uniform dilation · p. 2111</a><a href="./volume-07.pdf#page=30">Vol. VII · p. 30</a></div></details></section><section id="questions"><h2>Open questions</h2><details open><summary>Does Ingleton’s inequality suffice for five ordinary tests over every infinite field?</summary><p>The first undecided size in this edition is seventeen elements, with rank six, seven or eight up to duality.</p><div class="q-nav"><a href="./monograph.pdf#page=2178">Full question · p. 2178</a></div></details><details><summary>Can a matrix in odd characteristic fail to transfer seven prescribed ranks to the rationals?</summary><p>Both rank and corank of a counterexample must be at least six.</p><div class="q-nav"><a href="./monograph.pdf#page=2178">Full question · p. 2178</a></div></details><details><summary>What is the sixth fractional width of arbitrary powers of the Fano matroid?</summary><p>The question allows mixing at scalar total rank 3t in characteristic different from two, with zero error. Orders one through five have exact formulas.</p><div class="q-nav"><a href="./monograph.pdf#page=2179">Full question · p. 2179</a></div></details><details><summary>Can the two limiting error thresholds differ for one fixed target?</summary><p>Fix a target of zero closed-linear distance, an infinite field and a nonempty set of resolutions. Take the length limit before increasing the order. A gap over a prescribed finite range leaves this question open.</p><div class="q-nav"><a href="./monograph.pdf#page=2179">Full question · p. 2179</a></div></details><details><summary>Can the two optimized posterior bounds differ at a fixed width?</summary><p>Theorem VI.165.1 separates both bounds from the cost of a common list action. Their comparison with each other remains open.</p><div class="q-nav"><a href="./monograph.pdf#page=2181">Full question · p. 2181</a></div></details></section></div>
+<section id="related" class="chapter-block">
+ <h2>Related papers</h2>
+ <p class="meta">The codes follow the <a href="./monograph.pdf#page=16">concordance on page 16</a>. Each title opens the paper record. The three references point to a starting result and two related statements in the book. QTT13 treats up to fifteen elements and QTT09 gives the first three Fano widths. For the extensions, see <a href="./monograph.pdf#page=184">Theorem II.19.1</a> and <a href="./monograph.pdf#page=1076">Theorem V.39.6</a>.</p>
+ <details class="papers-linked"><summary>15 companion papers</summary><ol class="q-ref"><li id="QTT01"><span>QTT01</span><div><a href="https://liyc-math.github.io/papers/foundations-of-quantitative-transfer-theory-obstruction-depth-covering-width-and-sharp-rank-interpol/v1/record.html" class="math-content">Foundations of Quantitative Transfer Theory: Obstruction Depth, Covering Width, and Sharp Rank Interpolation</a><div class="q-nav"><a href="./monograph.pdf#page=25" title="Theorem I.2.1, page 25">I.2.1</a><a href="./monograph.pdf#page=100" title="Theorem II.6.1, page 100">II.6.1</a><a href="./monograph.pdf#page=46" title="Proposition I.11.3, page 46">I.11.3</a><a href="https://liyc-math.github.io/papers.html#foundations-of-quantitative-transfer-theory-obstruction-depth-covering-width-and-sharp-rank-interpol">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT02"><span>QTT02</span><div><a href="https://liyc-math.github.io/papers/universality-of-transfer-complexes-exact-coordinate-lifts-and-local-global-separation/v1/record.html" class="math-content">Universality of Transfer Complexes: Exact Coordinate Lifts and Local-Global Separation</a><div class="q-nav"><a href="./monograph.pdf#page=54" title="Theorem I.14.2, page 54">I.14.2</a><a href="./monograph.pdf#page=66" title="Theorem I.15.13, page 66">I.15.13</a><a href="./monograph.pdf#page=67" title="Theorem I.15.15, page 67">I.15.15</a><a href="https://liyc-math.github.io/papers.html#universality-of-transfer-complexes-exact-coordinate-lifts-and-local-global-separation">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT03"><span>QTT03</span><div><a href="https://liyc-math.github.io/papers/five-positive-terms-in-information-inequalities-a-sharp-threshold-and-a-four-variable-reduction/v1/record.html" class="math-content">Five Positive Terms in Information Inequalities: A Sharp Threshold and a Four-Variable Reduction</a><div class="q-nav"><a href="./monograph.pdf#page=216" title="Theorem II.25.2, page 216">II.25.2</a><a href="./monograph.pdf#page=223" title="Theorem II.27.1, page 223">II.27.1</a><a href="./monograph.pdf#page=228" title="Theorem II.27.7, page 228">II.27.7</a><a href="https://liyc-math.github.io/papers.html#five-positive-terms-in-information-inequalities-a-sharp-threshold-and-a-four-variable-reduction">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT04"><span>QTT04</span><div><a href="https://liyc-math.github.io/papers/exponential-obstruction-depth-and-rank-query-complexity-for-matroid-representability/v1/record.html" class="math-content">Exponential Obstruction Depth and Rank-Query Complexity for Matroid Representability</a><div class="q-nav"><a href="./monograph.pdf#page=301" title="Theorem II.41.1, page 301">II.41.1</a><a href="./monograph.pdf#page=305" title="Theorem II.42.2, page 305">II.42.2</a><a href="./monograph.pdf#page=309" title="Theorem II.42.7, page 309">II.42.7</a><a href="https://liyc-math.github.io/papers.html#exponential-obstruction-depth-and-rank-query-complexity-for-matroid-representability">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT05"><span>QTT05</span><div><a href="https://liyc-math.github.io/papers/universal-dimension-spectra-and-undecidable-periods-of-multilinear-matroid-representations/v1/record.html" class="math-content">Universal Dimension Spectra and Undecidable Periods of Multilinear Matroid Representations</a><div class="q-nav"><a href="./monograph.pdf#page=520" title="Theorem III.26.9, page 520">III.26.9</a><a href="./monograph.pdf#page=516" title="Theorem III.26.4, page 516">III.26.4</a><a href="./monograph.pdf#page=521" title="Theorem III.26.10, page 521">III.26.10</a><a href="https://liyc-math.github.io/papers.html#universal-dimension-spectra-and-undecidable-periods-of-multilinear-matroid-representations">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT06"><span>QTT06</span><div><a href="https://liyc-math.github.io/papers/universality-and-singularities-of-rank-two-q-matroid-realization-spaces/v1/record.html" class="math-content">Universality and Singularities of Rank-Two q-Matroid Realization Spaces</a><div class="q-nav"><a href="./monograph.pdf#page=369" title="Theorem III.7.1, page 369">III.7.1</a><a href="./monograph.pdf#page=377" title="Theorem III.7.6, page 377">III.7.6</a><a href="./monograph.pdf#page=380" title="Proposition III.7.10, page 380">III.7.10</a><a href="https://liyc-math.github.io/papers.html#universality-and-singularities-of-rank-two-q-matroid-realization-spaces">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT07"><span>QTT07</span><div><a href="https://liyc-math.github.io/papers/strict-separation-of-covering-thresholds-at-every-prescribed-finite-order/v1/record.html" class="math-content">Strict Separation of Covering Thresholds at Every Prescribed Finite Order</a><div class="q-nav"><a href="./monograph.pdf#page=1185" title="Theorem VI.14.1, page 1185">VI.14.1</a><a href="./monograph.pdf#page=1300" title="Theorem VI.30.1, page 1300">VI.30.1</a><a href="./monograph.pdf#page=1312" title="Theorem VI.31.1, page 1312">VI.31.1</a><a href="https://liyc-math.github.io/papers.html#strict-separation-of-covering-thresholds-at-every-prescribed-finite-order">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT08"><span>QTT08</span><div><a href="https://liyc-math.github.io/papers/preserving-all-multichromatic-numbers-on-cayley-expanders-of-logarithmic-girth/v1/record.html" class="math-content">Preserving All Multichromatic Numbers on Cayley Expanders of Logarithmic Girth</a><div class="q-nav"><a href="./monograph.pdf#page=2125" title="Theorem VII.7.1, page 2125">VII.7.1</a><a href="./monograph.pdf#page=2128" title="Theorem VII.7.4, page 2128">VII.7.4</a><a href="./monograph.pdf#page=2128" title="Corollary VII.7.3, page 2128">VII.7.3</a><a href="https://liyc-math.github.io/papers.html#preserving-all-multichromatic-numbers-on-cayley-expanders-of-logarithmic-girth">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT09"><span>QTT09</span><div><a href="https://liyc-math.github.io/papers/exponential-growth-of-exact-rank-covers-under-arbitrary-mixing/v1/record.html" class="math-content">Exponential Growth of Exact Rank Covers under Arbitrary Mixing</a><div class="q-nav"><a href="./monograph.pdf#page=853" title="Theorem V.3.4, page 853">V.3.4</a><a href="./monograph.pdf#page=1050" title="Theorem V.37.4, page 1050">V.37.4</a><a href="./monograph.pdf#page=1076" title="Theorem V.39.6, page 1076">V.39.6</a><a href="https://liyc-math.github.io/papers.html#exponential-growth-of-exact-rank-covers-under-arbitrary-mixing">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT10"><span>QTT10</span><div><a href="https://liyc-math.github.io/papers/distortion-rates-and-two-thresholds-for-rank-covers-under-arbitrary-mixing/v1/record.html" class="math-content">Distortion Rates and Two Thresholds for Rank Covers under Arbitrary Mixing</a><div class="q-nav"><a href="./monograph.pdf#page=895" title="Theorem V.13.1, page 895">V.13.1</a><a href="./monograph.pdf#page=911" title="Theorem V.17.1, page 911">V.17.1</a><a href="./monograph.pdf#page=914" title="Theorem V.17.5, page 914">V.17.5</a><a href="https://liyc-math.github.io/papers.html#distortion-rates-and-two-thresholds-for-rank-covers-under-arbitrary-mixing">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT11"><span>QTT11</span><div><a href="https://liyc-math.github.io/papers/an-inverse-theorem-for-graph-multicoloring-with-several-demands/v1/record.html" class="math-content">An Inverse Theorem for Graph Multicoloring with Several Demands</a><div class="q-nav"><a href="./monograph.pdf#page=2109" title="Theorem VII.4.1, page 2109">VII.4.1</a><a href="./monograph.pdf#page=2107" title="Theorem VII.3.8, page 2107">VII.3.8</a><a href="./monograph.pdf#page=2118" title="Theorem VII.5.5, page 2118">VII.5.5</a><a href="https://liyc-math.github.io/papers.html#an-inverse-theorem-for-graph-multicoloring-with-several-demands">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT12"><span>QTT12</span><div><a href="https://liyc-math.github.io/papers/three-subspace-interpolation-for-q-matroids/v1/record.html" class="math-content">Three-Subspace Interpolation for q-Matroids</a><div class="q-nav"><a href="./monograph.pdf#page=105" title="Theorem II.7.1, page 105">II.7.1</a><a href="./monograph.pdf#page=111" title="Theorem II.7.8, page 111">II.7.8</a><a href="./monograph.pdf#page=114" title="Theorem II.7.11, page 114">II.7.11</a><a href="https://liyc-math.github.io/papers.html#three-subspace-interpolation-for-q-matroids">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT13"><span>QTT13</span><div><a href="https://liyc-math.github.io/papers/five-rank-interpolation-and-the-ingleton-inequality/v1/record.html" class="math-content">Five-Rank Interpolation and the Ingleton Inequality</a><div class="q-nav"><a href="./monograph.pdf#page=145" title="Theorem II.11.3, page 145">II.11.3</a><a href="./monograph.pdf#page=184" title="Theorem II.19.1, page 184">II.19.1</a><a href="./monograph.pdf#page=201" title="Corollary II.21.5, page 201">II.21.5</a><a href="https://liyc-math.github.io/papers.html#five-rank-interpolation-and-the-ingleton-inequality">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT14"><span>QTT14</span><div><a href="https://liyc-math.github.io/papers/undecidable-covering-rates-for-matroids-without-exact-multilinear-representations/v1/record.html" class="math-content">Undecidable Covering Rates for Matroids without Exact Multilinear Representations</a><div class="q-nav"><a href="./monograph.pdf#page=586" title="Theorem III.34.8, page 586">III.34.8</a><a href="./monograph.pdf#page=588" title="Theorem III.34.10, page 588">III.34.10</a><a href="./monograph.pdf#page=591" title="Theorem III.34.13, page 591">III.34.13</a><a href="https://liyc-math.github.io/papers.html#undecidable-covering-rates-for-matroids-without-exact-multilinear-representations">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li><li id="QTT15"><span>QTT15</span><div><a href="https://liyc-math.github.io/papers/an-exact-variable-hierarchy-for-information-and-linear-rank-inequalities/v1/record.html" class="math-content">An Exact Variable Hierarchy for Information and Linear Rank Inequalities</a><div class="q-nav"><a href="./monograph.pdf#page=287" title="Theorem II.39.1, page 287">II.39.1</a><a href="./monograph.pdf#page=293" title="Theorem II.39.4, page 293">II.39.4</a><a href="./monograph.pdf#page=294" title="Corollary II.39.5, page 294">II.39.5</a><a href="https://liyc-math.github.io/papers.html#an-exact-variable-hierarchy-for-information-and-linear-rank-inequalities">Paper index <svg width="11" height="11" aria-hidden="true" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10l8-8H3m7 0v7"></path></svg></a></div></div></li></ol></details>
+</section>
+<section id="cite" class="chapter-block">
+ <h2>How to cite</h2><p>Yangcheng Li, <em>Quantitative Transfer Theory</em>, Vols. I–VII, edition 0.157 (2027). For a specific result, include its identifier and specify which PDF the page number refers to.</p>
+ <p class="meta">School of Mathematical Sciences, South China Normal University · <a href="mailto:liyc@m.scnu.edu.cn">liyc@m.scnu.edu.cn</a></p>
+ <div class="q-nav"><a href="./citation.bib" download>Download BibTeX</a><a href="https://liyc-math.github.io/qtt.html?edition=r000001-02409409c52f#edition">Permanent link to v0.157</a><a href="./SHA256SUMS.txt">SHA-256 checksums</a></div>
+ <details class="bib"><summary>BibTeX</summary><pre class="bibtex">@book{LiQTT157,
+  author  = {Li, Yangcheng},
+  title   = {Quantitative Transfer Theory},
+  affiliation = {School of Mathematical Sciences, South China Normal University},
+  email   = {liyc@m.scnu.edu.cn},
+  year    = {2027},
+  edition = {0.157},
+  volumes = {7},
+  note    = {Research monograph in seven volumes},
+  url     = {https://liyc-math.github.io/qtt.html?edition=r000001-02409409c52f}
+}
+</pre><button class="small-button" type="button" hidden>Copy BibTeX</button><span role="status" class="meta"></span></details>
+</section>
+
+
+    </div>
+  </section>
+  <section id="history" class="chapter-block" aria-labelledby="history-heading">
+    <h2 id="history-heading">Version history</h2>
+    
+      <details class="revision" data-edition="r000001-02409409c52f">
+        <summary>v0.157 <span>2027-01-02 · Current</span></summary>
+        <p class="release-notes">The seven volumes bring together 31 chapters and 351 sections. The index links 28 principal theorems to their statements and proofs in both formats.</p>
+        <p><a href="https://liyc-math.github.io/qtt.html?edition=r000001-02409409c52f#edition">Permanent link to this edition →</a></p>
+        <a href="https://liyc-math.github.io/qtt.html#edition">View current files ↑</a>
+        
+      </details>
+    
+  </section>
+  <div class="end-links"><a href="https://liyc-math.github.io/projects.html">← Research projects</a><a href="https://liyc-math.github.io/papers.html#series">Research Series →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-wrap"><span>Yangcheng Li · Mathematics and Theoretical Physics</span><span><a href="https://github.com/liyc-math/liyc-math.github.io">Repository</a> · GitHub Pages</span></div></footer>
+
+
+
+
+</body></html>
