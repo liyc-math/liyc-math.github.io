@@ -1,4 +1,7 @@
-{% if book_id == 'qtt' and ed.id == 'r000001-02409409c52f' %}
+{% assign edition_include = page.project_panels[ed.id] %}
+{% if edition_include %}
+  {% include {{ edition_include }} %}
+{% elsif book_id == 'qtt' and ed.id == 'r000001-02409409c52f' %}
 {% include qtt-157.html %}
 {% elsif book_id == 'arithmetic-realizability' and ed.id == 'r000001-dc8398df1d9b' %}
 {% include asr-w001.html %}

@@ -40,7 +40,8 @@ permalink: /projects.html
 (() => {
  const form=document.getElementById('project-filter'), field=form.querySelector('input'), status=form.querySelector('span');
  const entries=[...document.querySelectorAll('.shelf-item')], shelves=[...document.querySelectorAll('.shelf')];
- const text=entries.map(el=>(el.dataset.book+' '+el.dataset.area+' '+el.textContent).toLowerCase());
+ const keywords={ {% for entry in project_pages %}{{ entry.project_slug | jsonify }}:{{ entry.project_keywords | default: '' | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %} };
+ const text=entries.map(el=>(el.dataset.book+' '+(keywords[el.dataset.book]||'')+' '+el.dataset.area+' '+el.textContent).toLowerCase());
  function filter(){
   const terms=field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   entries.forEach((el,i)=>{el.hidden=!terms.every(t=>text[i].includes(t))});

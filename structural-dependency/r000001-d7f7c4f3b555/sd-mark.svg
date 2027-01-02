@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 250" role="img" aria-labelledby="title desc">
+<title id="title">Subsets of four labels</title>
+<desc id="desc">Each edge adds one label upwards. The gold chain runs from the empty set through a, ab and abc to abcd.</desc>
+<path d="M205,228.24L113.39,176.62 M205,228.24L174.47,176.62 M205,228.24L235.53,176.62 M205,228.24L296.61,176.62 M113.39,176.62L52.32,125 M113.39,176.62L113.39,125 M113.39,176.62L174.47,125 M174.47,176.62L52.32,125 M174.47,176.62L235.53,125 M174.47,176.62L296.61,125 M235.53,176.62L113.39,125 M235.53,176.62L235.53,125 M235.53,176.62L357.68,125 M296.61,176.62L174.47,125 M296.61,176.62L296.61,125 M296.61,176.62L357.68,125 M52.32,125L113.39,73.38 M52.32,125L174.47,73.38 M113.39,125L113.39,73.38 M113.39,125L235.53,73.38 M174.47,125L174.47,73.38 M174.47,125L235.53,73.38 M235.53,125L113.39,73.38 M235.53,125L296.61,73.38 M296.61,125L174.47,73.38 M296.61,125L296.61,73.38 M357.68,125L235.53,73.38 M357.68,125L296.61,73.38 M113.39,73.38L205,21.76 M174.47,73.38L205,21.76 M235.53,73.38L205,21.76 M296.61,73.38L205,21.76" fill="none" stroke="#dbd4f7" stroke-width="3.4"/>
+<polyline fill="none" stroke="#ffce79" stroke-width="8" stroke-linejoin="round" points="205,228.24 113.39,176.62 52.32,125 113.39,73.38 205,21.76"/>
+<circle cx="205" cy="228.24" r="14" fill="#ffda93" stroke="#332552" stroke-width="3"/>
+<circle cx="113.39" cy="176.62" r="14" fill="#ffda93" stroke="#332552" stroke-width="3"/>
+<circle cx="174.47" cy="176.62" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="235.53" cy="176.62" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="296.61" cy="176.62" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="52.32" cy="125" r="14" fill="#ffda93" stroke="#332552" stroke-width="3"/>
+<circle cx="113.39" cy="125" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="174.47" cy="125" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="235.53" cy="125" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="296.61" cy="125" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="357.68" cy="125" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="113.39" cy="73.38" r="14" fill="#ffda93" stroke="#332552" stroke-width="3"/>
+<circle cx="174.47" cy="73.38" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="235.53" cy="73.38" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="296.61" cy="73.38" r="10" fill="#f5eef9" stroke="#332552" stroke-width="3"/>
+<circle cx="205" cy="21.76" r="14" fill="#ffda93" stroke="#332552" stroke-width="3"/>
+</svg>
